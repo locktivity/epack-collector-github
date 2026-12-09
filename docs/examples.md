@@ -9,7 +9,7 @@ stream: myorg/github-posture
 
 collectors:
   github:
-    source: locktivity/epack-collector-github@^0.1
+    source: locktivity/epack-collector-github@^0.4
     config:
       organization: myorg
       app_id: 123456
@@ -34,7 +34,7 @@ stream: myorg/github-posture
 
 collectors:
   github:
-    source: locktivity/epack-collector-github@^0.1
+    source: locktivity/epack-collector-github@^0.4
     config:
       organization: myorg
     secrets:
@@ -57,7 +57,7 @@ epack collect
 ```yaml
 collectors:
   github:
-    source: locktivity/epack-collector-github@^0.1
+    source: locktivity/epack-collector-github@^0.4
     config:
       organization: myorg
       app_id: 123456
@@ -75,7 +75,7 @@ collectors:
 ```yaml
 collectors:
   github:
-    source: locktivity/epack-collector-github@^0.1
+    source: locktivity/epack-collector-github@^0.4
     config:
       organization: myorg
       app_id: 123456
@@ -194,13 +194,18 @@ jobs:
       - name: Collect evidence
         run: epack collect --frozen
         env:
-          GITHUB_APP_PRIVATE_KEY: ${{ secrets.GITHUB_APP_PRIVATE_KEY }}
+          GITHUB_APP_PRIVATE_KEY: ${{ secrets.EPACK_GITHUB_APP_PRIVATE_KEY }}
 
       - name: Upload pack
         uses: actions/upload-artifact@v4
         with:
           name: evidence-pack
-          path: "*.pack"
+          path: packs/*.epack
 ```
 
-Store the GitHub App private key as a repository secret named `GITHUB_APP_PRIVATE_KEY`.
+GitHub doesn't allow repository secret names that start with `GITHUB_`, so store
+the GitHub App private key as a repository secret named
+`EPACK_GITHUB_APP_PRIVATE_KEY`. The `env` block of the collect step maps it to
+`GITHUB_APP_PRIVATE_KEY`, the variable in the collector's `secrets` list. With
+token auth, map `GITHUB_TOKEN` the same way, from a secret such as
+`EPACK_GITHUB_TOKEN`.
