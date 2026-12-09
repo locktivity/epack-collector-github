@@ -15,7 +15,7 @@ GitHub Apps provide the best security posture:
 ```yaml
 collectors:
   github:
-    source: locktivity/epack-collector-github@^0.1
+    source: locktivity/epack-collector-github@^0.4
     config:
       organization: myorg
       app_id: 123456
@@ -31,11 +31,10 @@ collectors:
    - **GitHub App name**: `epack-posture-collector` (or your preferred name)
    - **Homepage URL**: Your organization's URL
    - **Webhook**: Uncheck "Active" (not needed)
-3. Set **Permissions**:
+3. Set **Permissions**. These are what the default `trust` level reads with, the same as [Required GitHub App Permissions](#required-github-app-permissions). For `audit` or `internal`, also grant the ones in [Additional permissions for audit and internal levels](#additional-permissions-for-audit-and-internal-levels).
    - **Repository permissions**:
      - Administration: Read-only
      - Code scanning alerts: Read-only
-     - Contents: Read-only
      - Dependabot alerts: Read-only
      - Metadata: Read-only
    - **Organization permissions**:
@@ -72,7 +71,7 @@ The collector recognizes an installation token by its `ghs_` prefix and applies 
 ```yaml
 collectors:
   github:
-    source: locktivity/epack-collector-github@^0.1
+    source: locktivity/epack-collector-github@^0.4
     config:
       organization: myorg
     secrets:
@@ -146,12 +145,15 @@ A fine-grained token limited to some repositories has the same limit, but GitHub
 For `trust`-level collection (the default), the app needs:
 
 **Repository permissions:**
-- Administration: Read-only (for security settings and `security_and_analysis` field)
-- Contents: Read-only (for repository metadata)
-- Metadata: Read-only (always required; also covers the rulesets that apply to each default branch)
+- Administration: Read-only (for security settings and the `security_and_analysis` field, which holds the secret scanning status)
+- Metadata: Read-only (always required; covers the repository list and the rulesets that apply to each default branch)
 - Code scanning alerts: Read-only (for code scanning status)
-- Secret scanning alerts: Read-only (for secret scanning status)
 - Dependabot alerts: Read-only (for dependabot status)
+
+A trust run reads no file contents and no secret scanning alerts. Contents (for
+CODEOWNERS) and Secret scanning alerts (for the alert counts) are needed only
+from `audit`, as listed in
+[Additional permissions for audit and internal levels](#additional-permissions-for-audit-and-internal-levels).
 
 **Organization permissions:**
 - Administration: Read-only (for 2FA settings, and for the organization's repository count when the app is installed on selected repositories)

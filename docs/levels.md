@@ -20,7 +20,7 @@ Set the level in your epack.yaml under the collector's `config` block:
 ```yaml
 collectors:
   github:
-    source: locktivity/epack-collector-github@^0.2
+    source: locktivity/epack-collector-github@^0.4
     config:
       organization: myorg
       level: audit
