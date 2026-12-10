@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v0.4.11
+
+- The collector is built on Go 1.27.5.
+- The collector is built with Go 1.27.5, which fixes GO-2026-7038 in encoding/json and GO-2026-7049, GO-2026-7051 and GO-2026-7052 in net/http.
+
 ## v0.4.10
 
 - The collector is built on epack v0.14.1 and Go 1.27.4. The test suites declare each check they turn off or soften as a waiver with a reason and an expiry date, and `make check` runs what CI runs.
