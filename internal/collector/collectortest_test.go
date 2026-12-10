@@ -244,7 +244,6 @@ func kitSuite() collectortest.Suite {
 		Config:      kitConfig(),
 		Secrets:     kitSecrets(),
 		Clock:       kitClock,
-		FieldFaults: true,
 		Populations: kitPopulations(),
 		Omissions:   kitOmissions(),
 		Scenarios: []collectortest.Scenario{
@@ -513,9 +512,18 @@ func kitSuite() collectortest.Suite {
 				Expect: map[string]map[string]any{DetailedPath: {"/tokens": nil}},
 			},
 		},
-		Operations:  kitOperations,
-		Insensitive: []string{"github.installation_token.create"},
+		Operations: kitOperations,
+		Waivers: []collectortest.Waiver{
+			kitInsensitive("github.installation_token.create", "This call is the App's sign-in. Its answer decides only whether the run starts and which token later calls send, so no value in the artifacts changes with it. The token rejected scenario checks that a refusal fails the run with auth_failed."),
+		},
 	}
+}
+
+// kitWaiverExpires is when the suites' waivers lapse and are read again.
+const kitWaiverExpires = "2027-12-09"
+
+func kitInsensitive(op, reason string) collectortest.Waiver {
+	return collectortest.Waiver{Check: collectortest.WaiveInsensitive, Subject: op, Reason: reason, Expires: kitWaiverExpires}
 }
 
 // kitRecorded says why an empty list is an answer when the sandbox
@@ -695,8 +703,19 @@ func TestCollectorKitTokenAuth(t *testing.T) {
 		},
 		Required:   []string{"github.orgs.get"},
 		Operations: kitTokenOperations(),
-		SkipChecks: []string{"faults", "sensitivity", "levels"},
+		Waivers: tokenSuiteWaivers(),
 	})
+}
+
+// tokenSuiteWaivers turn off the checks that change the answers of calls
+// both sign-in paths share. The App suite runs them on the same calls.
+func tokenSuiteWaivers() []collectortest.Waiver {
+	const reason = "A token run makes the same calls as an App run after the sign-in, and the App suite runs this check on them, so running it here repeats that suite's work."
+	var waivers []collectortest.Waiver
+	for _, check := range []string{"faults", "field_faults", "sensitivity", "levels"} {
+		waivers = append(waivers, collectortest.Waiver{Check: check, Reason: reason, Expires: kitWaiverExpires})
+	}
+	return waivers
 }
 
 // kitTokenOperations are the operations a token run can call: all but the

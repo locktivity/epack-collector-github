@@ -17,6 +17,7 @@ func Spec(version, commit string) componentsdk.CollectorSpec {
 		Description: "Collects GitHub organization security posture metrics",
 		Schemas:     map[string][]byte{DetailedPath: schema.Detailed},
 		TraceMap:    schema.TraceMap,
+		Levels:      schema.Levels,
 		Timeout:     30 * time.Minute,
 		Methods:     schema.Methods(),
 		Writes:      []string{NormalizedSchema, AccessSchema, VulnSchema},

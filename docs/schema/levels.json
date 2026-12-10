@@ -1,0 +1,17 @@
+{
+  "trust": {
+    "question": "Do they pass?",
+    "summary": "Organization-level pass/fail flags and percentages for branch protection, security features, repository coverage, the two-factor requirement, members, credentials, and scanner coverage. No repository names, member names, configurations, or findings.",
+    "access": ["administration: read", "contents: read", "metadata: read", "security_events: read", "secret_scanning_alerts: read", "vulnerability_alerts: read", "organization_administration: read", "organization_custom_org_roles: read", "members: read", "organization_personal_access_tokens: read"]
+  },
+  "audit": {
+    "question": "Where is the gap?",
+    "summary": "Per-repository configuration and rule detail, member and repository inventories, open security-finding counts, organization access settings, CODEOWNERS presence, and environment protection detail. It also counts webhooks, deploy keys, self-hosted runners, installed Apps, fine-grained tokens, and audit-log events by category, and gives the counts behind each percentage.",
+    "access": ["repository_hooks: read", "organization_hooks: read", "actions: read", "organization_self_hosted_runners: read", "organization_secrets: read"]
+  },
+  "internal": {
+    "question": "Who or what specifically?",
+    "summary": "Per-member two-factor status and last activity, full security-finding inventories, CODEOWNERS content hashes, and a row per webhook, deploy key, runner, installed App, and fine-grained token. It also holds a seven-day slice of audit-log events.",
+    "access": []
+  }
+}

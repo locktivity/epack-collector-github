@@ -1250,11 +1250,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "condition",
@@ -1306,11 +1306,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "condition",
@@ -3603,11 +3603,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "condition",
@@ -3641,11 +3641,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "condition",
@@ -3913,11 +3913,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "condition",
@@ -3951,11 +3951,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "condition",
@@ -3993,11 +3993,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "condition",
@@ -4405,7 +4405,7 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -6036,11 +6036,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -6128,11 +6128,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -6220,11 +6220,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -6307,11 +6307,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -6394,11 +6394,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -6481,11 +6481,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -10796,11 +10796,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "assign",
@@ -14731,11 +14731,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:38"
+            "line": "internal/collector/handler.go:39"
           }
         ]
       },
@@ -14759,11 +14759,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:38"
+            "line": "internal/collector/handler.go:39"
           }
         ]
       },
@@ -14989,11 +14989,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -18762,7 +18762,7 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -18937,7 +18937,7 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -19112,7 +19112,7 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -19248,11 +19248,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -19546,11 +19546,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -19959,7 +19959,7 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
@@ -20479,11 +20479,11 @@
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:30"
+            "line": "internal/collector/handler.go:31"
           },
           {
             "role": "input",
-            "line": "internal/collector/handler.go:32"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "assign",
@@ -22549,9 +22549,9 @@
     "internal/collector/findings.go:108": "\t\tc.gaps.partial(unread[list], reasons[list], \"/security_features/findings/\"+list)",
     "internal/collector/findings.go:113": "\tp.posture.SecurityFeatures.Findings = findings",
     "internal/collector/gaps.go:37": "\terrOrgSettingsHidden = componentsdk.CodeError(componentsdk.CodePermissionDenied,",
-    "internal/collector/handler.go:30": "\tcfg := ctx.Config()",
-    "internal/collector/handler.go:32": "\t\tOrganization:    getString(cfg, \"organization\"),",
-    "internal/collector/handler.go:38": "\t\tExcludePatterns: getStringSlice(cfg, \"exclude_patterns\"),",
+    "internal/collector/handler.go:31": "\tcfg := ctx.Config()",
+    "internal/collector/handler.go:33": "\t\tOrganization:    getString(cfg, \"organization\"),",
+    "internal/collector/handler.go:39": "\t\tExcludePatterns: getStringSlice(cfg, \"exclude_patterns\"),",
     "internal/collector/lists.go:131": "\tif l.keysRead {",
     "internal/collector/lists.go:135": "\tfor _, r := range m.repos.included {",
     "internal/collector/lists.go:136": "\t\tkeys, more, err := c.client.ListRepoDeployKeys(ctx, r.Owner.Login, r.Name)",
@@ -23409,5 +23409,250 @@
     "internal/github/surfaces.go:1522": "\t\t\tTokenName:   p.TokenName,",
     "internal/github/surfaces.go:1523": "\t\t\tPermissions: perms,",
     "internal/github/surfaces.go:1525": "\t\t\tExpiresAt:   p.TokenExpiresAt,"
-  }
+  },
+  "suites": [
+    {
+      "name": "github",
+      "operations": [
+        "github.audit_log.list",
+        "github.branch_rules.list",
+        "github.code_scanning_alerts.list",
+        "github.code_scanning_analyses.list",
+        "github.code_scanning_default_setup.get",
+        "github.dependabot_alerts.list",
+        "github.deploy_keys.list",
+        "github.environment_branch_policies.list",
+        "github.environment_protection_rules.list",
+        "github.environments.list",
+        "github.installation_repositories.list",
+        "github.installation_token.create",
+        "github.member_names.list",
+        "github.org_actions_secrets.list",
+        "github.org_admins.list",
+        "github.org_hooks.list",
+        "github.org_installations.list",
+        "github.org_invitations.list",
+        "github.org_members.list",
+        "github.org_members_2fa_disabled.list",
+        "github.org_personal_access_tokens.list",
+        "github.org_role_users.list",
+        "github.org_roles.list",
+        "github.org_runners.list",
+        "github.org_settings.get",
+        "github.orgs.get",
+        "github.outside_collaborators.list",
+        "github.outside_collaborators_2fa_disabled.list",
+        "github.repo_contents.get",
+        "github.repo_hooks.list",
+        "github.repo_runners.list",
+        "github.repos.get",
+        "github.repositories.list",
+        "github.rulesets.get",
+        "github.saml_identities.list",
+        "github.secret_scanning_alerts.list",
+        "github.users.get"
+      ],
+      "scenarios": 19,
+      "recordings": 2,
+      "waivers": [
+        {
+          "check": "insensitive",
+          "subject": "github.installation_token.create",
+          "reason": "This call is the App's sign-in. Its answer decides only whether the run starts and which token later calls send, so no value in the artifacts changes with it. The token rejected scenario checks that a refusal fails the run with auth_failed.",
+          "expires": "2027-12-09"
+        }
+      ]
+    },
+    {
+      "name": "github-selected",
+      "operations": [
+        "github.audit_log.list",
+        "github.branch_rules.list",
+        "github.code_scanning_alerts.list",
+        "github.code_scanning_analyses.list",
+        "github.code_scanning_default_setup.get",
+        "github.dependabot_alerts.list",
+        "github.deploy_keys.list",
+        "github.environment_branch_policies.list",
+        "github.environment_protection_rules.list",
+        "github.environments.list",
+        "github.installation_repositories.list",
+        "github.installation_token.create",
+        "github.member_names.list",
+        "github.org_actions_secrets.list",
+        "github.org_admins.list",
+        "github.org_hooks.list",
+        "github.org_installations.list",
+        "github.org_invitations.list",
+        "github.org_members.list",
+        "github.org_members_2fa_disabled.list",
+        "github.org_personal_access_tokens.list",
+        "github.org_role_users.list",
+        "github.org_roles.list",
+        "github.org_runners.list",
+        "github.org_settings.get",
+        "github.orgs.get",
+        "github.outside_collaborators.list",
+        "github.outside_collaborators_2fa_disabled.list",
+        "github.repo_contents.get",
+        "github.repo_hooks.list",
+        "github.repo_runners.list",
+        "github.repos.get",
+        "github.repositories.list",
+        "github.rulesets.get",
+        "github.saml_identities.list",
+        "github.secret_scanning_alerts.list",
+        "github.users.get"
+      ],
+      "scenarios": 1,
+      "recordings": 0,
+      "waivers": [
+        {
+          "check": "insensitive",
+          "subject": "github.installation_token.create",
+          "reason": "This call is the App's sign-in. Its answer decides only whether the run starts and which token later calls send, so no value in the artifacts changes with it. The token rejected scenario checks that a refusal fails the run with auth_failed.",
+          "expires": "2027-12-09"
+        }
+      ]
+    },
+    {
+      "name": "github-simulated",
+      "operations": [
+        "github.audit_log.list",
+        "github.branch_rules.list",
+        "github.code_scanning_alerts.list",
+        "github.code_scanning_analyses.list",
+        "github.code_scanning_default_setup.get",
+        "github.dependabot_alerts.list",
+        "github.deploy_keys.list",
+        "github.environments.list",
+        "github.installation_repositories.list",
+        "github.installation_token.create",
+        "github.member_names.list",
+        "github.org_actions_secrets.list",
+        "github.org_admins.list",
+        "github.org_hooks.list",
+        "github.org_installations.list",
+        "github.org_invitations.list",
+        "github.org_members.list",
+        "github.org_members_2fa_disabled.list",
+        "github.org_personal_access_tokens.list",
+        "github.org_role_users.list",
+        "github.org_roles.list",
+        "github.org_runners.list",
+        "github.org_settings.get",
+        "github.orgs.get",
+        "github.outside_collaborators.list",
+        "github.outside_collaborators_2fa_disabled.list",
+        "github.repo_contents.get",
+        "github.repo_hooks.list",
+        "github.repo_runners.list",
+        "github.repos.get",
+        "github.repositories.list",
+        "github.rulesets.get",
+        "github.saml_identities.list",
+        "github.secret_scanning_alerts.list",
+        "github.users.get"
+      ],
+      "scenarios": 14,
+      "recordings": 0,
+      "waivers": [
+        {
+          "check": "insensitive",
+          "subject": "github.code_scanning_default_setup.get",
+          "reason": "The simulated answers to this call are copies of recorded ones in which the collector reads only strings, so the sensitivity check, which flips booleans, adds to numbers and empties lists, has nothing to change.",
+          "expires": "2027-12-09"
+        },
+        {
+          "check": "insensitive",
+          "subject": "github.installation_token.create",
+          "reason": "This call is the App's sign-in. Its answer decides only whether the run starts and which token later calls send, so no value in the artifacts changes with it. The token rejected scenario checks that a refusal fails the run with auth_failed.",
+          "expires": "2027-12-09"
+        },
+        {
+          "check": "insensitive",
+          "subject": "github.member_names.list",
+          "reason": "The simulated answers to this call are copies of recorded ones in which the collector reads only strings, so the sensitivity check, which flips booleans, adds to numbers and empties lists, has nothing to change.",
+          "expires": "2027-12-09"
+        },
+        {
+          "check": "insensitive",
+          "subject": "github.repos.get",
+          "reason": "The simulated answers to this call are copies of recorded ones in which the collector reads only strings, so the sensitivity check, which flips booleans, adds to numbers and empties lists, has nothing to change.",
+          "expires": "2027-12-09"
+        },
+        {
+          "check": "insensitive",
+          "subject": "github.rulesets.get",
+          "reason": "The simulated answers to this call are copies of recorded ones in which the collector reads only strings, so the sensitivity check, which flips booleans, adds to numbers and empties lists, has nothing to change.",
+          "expires": "2027-12-09"
+        }
+      ]
+    },
+    {
+      "name": "github-token",
+      "operations": [
+        "github.audit_log.list",
+        "github.branch_rules.list",
+        "github.code_scanning_alerts.list",
+        "github.code_scanning_analyses.list",
+        "github.code_scanning_default_setup.get",
+        "github.dependabot_alerts.list",
+        "github.deploy_keys.list",
+        "github.environment_branch_policies.list",
+        "github.environment_protection_rules.list",
+        "github.environments.list",
+        "github.installation_repositories.list",
+        "github.member_names.list",
+        "github.org_actions_secrets.list",
+        "github.org_admins.list",
+        "github.org_hooks.list",
+        "github.org_installations.list",
+        "github.org_invitations.list",
+        "github.org_members.list",
+        "github.org_members_2fa_disabled.list",
+        "github.org_personal_access_tokens.list",
+        "github.org_role_users.list",
+        "github.org_roles.list",
+        "github.org_runners.list",
+        "github.org_settings.get",
+        "github.orgs.get",
+        "github.outside_collaborators.list",
+        "github.outside_collaborators_2fa_disabled.list",
+        "github.repo_contents.get",
+        "github.repo_hooks.list",
+        "github.repo_runners.list",
+        "github.repos.get",
+        "github.repositories.list",
+        "github.rulesets.get",
+        "github.saml_identities.list",
+        "github.secret_scanning_alerts.list",
+        "github.users.get"
+      ],
+      "scenarios": 5,
+      "recordings": 0,
+      "waivers": [
+        {
+          "check": "faults",
+          "reason": "A token run makes the same calls as an App run after the sign-in, and the App suite runs this check on them, so running it here repeats that suite's work.",
+          "expires": "2027-12-09"
+        },
+        {
+          "check": "field_faults",
+          "reason": "A token run makes the same calls as an App run after the sign-in, and the App suite runs this check on them, so running it here repeats that suite's work.",
+          "expires": "2027-12-09"
+        },
+        {
+          "check": "levels",
+          "reason": "A token run makes the same calls as an App run after the sign-in, and the App suite runs this check on them, so running it here repeats that suite's work.",
+          "expires": "2027-12-09"
+        },
+        {
+          "check": "sensitivity",
+          "reason": "A token run makes the same calls as an App run after the sign-in, and the App suite runs this check on them, so running it here repeats that suite's work.",
+          "expires": "2027-12-09"
+        }
+      ]
+    }
+  ]
 }

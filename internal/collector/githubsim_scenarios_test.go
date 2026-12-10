@@ -482,7 +482,10 @@ func TestSimulatedOrgsKit(t *testing.T) {
 	// only strings, such as a ruleset's enforcement, the default setup's
 	// state and the security_and_analysis statuses, and the members' names,
 	// which the simulated members leave unset.
-	s.Insensitive = append(slices.Clone(s.Insensitive), "github.repos.get", "github.code_scanning_default_setup.get", "github.rulesets.get", "github.member_names.list")
+	s.Waivers = slices.Clone(s.Waivers)
+	for _, op := range []string{"github.repos.get", "github.code_scanning_default_setup.get", "github.rulesets.get", "github.member_names.list"} {
+		s.Waivers = append(s.Waivers, kitInsensitive(op, "The simulated answers to this call are copies of recorded ones in which the collector reads only strings, so the sensitivity check, which flips booleans, adds to numbers and empties lists, has nothing to change."))
+	}
 	s.Config = simKitConfig()
 	s.Scenarios = scenarios
 	// The first simulated organization's answers hold no alerts, webhooks,
