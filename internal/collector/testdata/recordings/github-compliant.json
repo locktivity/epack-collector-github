@@ -1,6 +1,6 @@
 {
   "name": "recording",
-  "recorded_at": "2026-11-01T06:18:43Z",
+  "recorded_at": "2026-12-01T06:28:24Z",
   "collector": "github",
   "collector_version": "record",
   "config": {
@@ -21,15 +21,16 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"fe41acb04a2c07708dbbb99bba53c71548512e4bdc8232c0594a28d21a4f4524\""
+          "\"0f351cd6c70e3c0764e231e3447260964bd7a227c7484eb394e82e0c5b76c9a3\""
         ]
       },
       "body": {
         "token": "REDACTED",
-        "expires_at": "2026-11-01T07:18:43Z",
+        "expires_at": "2026-12-01T07:28:24Z",
         "permissions": {
           "members": "read",
           "organization_administration": "read",
+          "organization_custom_org_roles": "read",
           "administration": "read",
           "contents": "read",
           "metadata": "read",
@@ -50,27 +51,27 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"53b2eb372272c168ebffb95d136d5ddd2329476085d6853b1fce9132a4b3132f\""
+          "W/\"5a23ff8f7f9daf8a4d39534c70cd7e21aceff672f98642bacd427fbd20f976b0\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4991"
+          "4990"
         ],
         "X-Ratelimit-Reset": [
-          "1793517521"
+          "1796110098"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "9"
+          "10"
         ]
       },
       "body": {
         "login": "test-org",
-        "id": 900000002,
+        "id": 900000004,
         "node_id": "node-1",
         "url": "https://api.github.com/orgs/test-org",
         "repos_url": "https://api.github.com/orgs/test-org/repos",
@@ -79,7 +80,7 @@
         "issues_url": "https://api.github.com/orgs/test-org/issues",
         "members_url": "https://api.github.com/orgs/test-org/members{/member}",
         "public_members_url": "https://api.github.com/orgs/test-org/public_members{/member}",
-        "avatar_url": "https://avatars.githubusercontent.com/u/900000002?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
         "description": null,
         "is_verified": false,
         "has_organization_projects": true,
@@ -159,16 +160,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4998"
+          "4997"
         ],
         "X-Ratelimit-Reset": [
-          "1793517521"
+          "1796110098"
         ],
         "X-Ratelimit-Resource": [
           "graphql"
         ],
         "X-Ratelimit-Used": [
-          "2"
+          "3"
         ]
       },
       "body": {
@@ -287,22 +288,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"92a29ca3c8c9f34d23adcf51d927a6cb21392619fe258d5cf43fb33bf3a58826\""
+          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4990"
+          "4989"
         ],
         "X-Ratelimit-Reset": [
-          "1793517521"
+          "1796110098"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "10"
+          "11"
         ]
       },
       "body": []
@@ -317,22 +318,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"fb9b206d4fddec9b5de4852d8516e4eda3c42b84ac16effd1b99cf8685966e3a\""
+          "W/\"11f6dd2b86e8510807526e3234d1c7d3ba66ea1a03ecf8121ff32f7c5c358e59\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4989"
+          "4988"
         ],
         "X-Ratelimit-Reset": [
-          "1793517521"
+          "1796110098"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "11"
+          "12"
         ]
       },
       "body": [
@@ -340,13 +341,13 @@
           "type": "deletion",
           "ruleset_source_type": "Repository",
           "ruleset_source": "test-org/ruleset-protected",
-          "ruleset_id": 90000001
+          "ruleset_id": 90000002
         },
         {
           "type": "required_signatures",
           "ruleset_source_type": "Repository",
           "ruleset_source": "test-org/ruleset-protected",
-          "ruleset_id": 90000001
+          "ruleset_id": 90000002
         },
         {
           "type": "pull_request",
@@ -370,7 +371,7 @@
           },
           "ruleset_source_type": "Repository",
           "ruleset_source": "test-org/ruleset-protected",
-          "ruleset_id": 90000001
+          "ruleset_id": 90000002
         },
         {
           "type": "required_status_checks",
@@ -385,46 +386,46 @@
           },
           "ruleset_source_type": "Repository",
           "ruleset_source": "test-org/ruleset-protected",
-          "ruleset_id": 90000001
+          "ruleset_id": 90000002
         },
         {
           "type": "non_fast_forward",
           "ruleset_source_type": "Repository",
           "ruleset_source": "test-org/ruleset-protected",
-          "ruleset_id": 90000001
+          "ruleset_id": 90000002
         }
       ]
     },
     {
       "operation": "github.rulesets.get",
       "method": "GET",
-      "url": "https://api.github.com/repos/test-org/ruleset-protected/rulesets/90000001?includes_parents=true",
+      "url": "https://api.github.com/repos/test-org/ruleset-protected/rulesets/90000002?includes_parents=true",
       "status": 200,
       "header": {
         "Content-Type": [
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"35171d1df9fc0b191e6429bf9c3f3e044254cf4bb3e1aaa1b70708d73b8071ad\""
+          "W/\"0e78e5848ac9963aabf363e6687b4f954a2de273c833c3fb3b8a3af9c8314094\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4988"
+          "4987"
         ],
         "X-Ratelimit-Reset": [
-          "1793517521"
+          "1796110098"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "12"
+          "13"
         ]
       },
       "body": {
-        "id": 90000001,
+        "id": 90000002,
         "name": "protect-default-branch",
         "target": "branch",
         "source_type": "Repository",
@@ -488,10 +489,10 @@
         "current_user_can_bypass": "never",
         "_links": {
           "self": {
-            "href": "https://api.github.com/repos/test-org/ruleset-protected/rulesets/90000001"
+            "href": "https://api.github.com/repos/test-org/ruleset-protected/rulesets/90000002"
           },
           "html": {
-            "href": "https://github.com/test-org/ruleset-protected/rules/90000001"
+            "href": "https://github.com/test-org/ruleset-protected/rules/90000002"
           }
         }
       }
@@ -506,35 +507,35 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"ed1f0e425ac5fee872499cde3826ad60a7bef7bb8a994ba443cada22cc71332a\""
+          "W/\"9479c22feed3ac92db8e819af4904c78b08c1ce8281c0bff761d91b3ae31b638\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4987"
+          "4986"
         ],
         "X-Ratelimit-Reset": [
-          "1793517521"
+          "1796110098"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "13"
+          "14"
         ]
       },
       "body": {
-        "id": 9000000003,
+        "id": 9000000005,
         "node_id": "node-4",
         "name": "classic-protected",
         "full_name": "test-org/classic-protected",
         "private": false,
         "owner": {
           "login": "test-org",
-          "id": 900000002,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000002?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -637,9 +638,9 @@
         "custom_properties": {},
         "organization": {
           "login": "test-org",
-          "id": 900000002,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000002?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -687,7 +688,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"76071784024e7d21efb2b21c79a9dc1787450d09f044f5b040ccf5afd58738b3\""
+          "W/\"98f36981ce274fa082f41a824945959e9ebc50b40708c6dee20bc417319ab6fc\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
@@ -696,7 +697,7 @@
           "4986"
         ],
         "X-Ratelimit-Reset": [
-          "1793517521"
+          "1796110099"
         ],
         "X-Ratelimit-Resource": [
           "core"
@@ -728,7 +729,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"9a6730dfd1c45603fc8490cfd2478252cca2e49085cdc3e5d6639685aeec8ff1\""
+          "W/\"38fa26486f995109ebe8cf83877c9807834389160ef0ae2db1c1c5070e7baf09\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
@@ -737,7 +738,7 @@
           "4985"
         ],
         "X-Ratelimit-Reset": [
-          "1793517521"
+          "1796110098"
         ],
         "X-Ratelimit-Resource": [
           "core"
@@ -747,16 +748,16 @@
         ]
       },
       "body": {
-        "id": 9000000004,
+        "id": 9000000006,
         "node_id": "node-3",
         "name": "ruleset-protected",
         "full_name": "test-org/ruleset-protected",
         "private": false,
         "owner": {
           "login": "test-org",
-          "id": 900000002,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000002?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -859,9 +860,9 @@
         "custom_properties": {},
         "organization": {
           "login": "test-org",
-          "id": 900000002,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000002?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -909,22 +910,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"2bb45858430b36d9ad299cce7f7bc9f324b9452eef03295cdf409b723203526e\""
+          "W/\"864fabadcd8ada825eaa7ceda848d709aa01d180c801ff53b3f6acce839c1ba5\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4984"
+          "4985"
         ],
         "X-Ratelimit-Reset": [
-          "1793517521"
+          "1796110099"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "16"
+          "15"
         ]
       },
       "body": {
@@ -938,6 +939,716 @@
         "schedule": "weekly",
         "runner_type": "standard",
         "runner_label": ""
+      }
+    },
+    {
+      "operation": "github.code_scanning_alerts.list",
+      "method": "GET",
+      "url": "https://api.github.com/repos/test-org/classic-protected/code-scanning/alerts?per_page=100&state=open",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4984"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110099"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "16"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.dependabot_alerts.list",
+      "method": "GET",
+      "url": "https://api.github.com/repos/test-org/classic-protected/dependabot/alerts?per_page=100&state=open",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4984"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110098"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "16"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.code_scanning_alerts.list",
+      "method": "GET",
+      "url": "https://api.github.com/repos/test-org/ruleset-protected/code-scanning/alerts?per_page=100&state=open",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4983"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110099"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "17"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.dependabot_alerts.list",
+      "method": "GET",
+      "url": "https://api.github.com/repos/test-org/ruleset-protected/dependabot/alerts?per_page=100&state=open",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4983"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110098"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "17"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.deploy_keys.list",
+      "method": "GET",
+      "url": "https://api.github.com/repos/test-org/classic-protected/keys?per_page=100",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4982"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110099"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "18"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.deploy_keys.list",
+      "method": "GET",
+      "url": "https://api.github.com/repos/test-org/ruleset-protected/keys?per_page=100",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4981"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110099"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "19"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.org_installations.list",
+      "method": "GET",
+      "url": "https://api.github.com/orgs/test-org/installations?per_page=100",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "W/\"c2319a7fbfc93df09e315943eb0a24402b7e92ad6e3f882fe410b5750ffb2609\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4980"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110099"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "20"
+        ]
+      },
+      "body": {
+        "total_count": 1,
+        "installations": [
+          {
+            "id": 78901234,
+            "client_id": "client-id-1",
+            "account": {
+              "login": "test-org",
+              "id": 900000004,
+              "node_id": "node-1",
+              "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/test-org",
+              "html_url": "https://github.com/test-org",
+              "followers_url": "https://api.github.com/users/test-org/followers",
+              "following_url": "https://api.github.com/users/test-org/following{/other_user}",
+              "gists_url": "https://api.github.com/users/test-org/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/test-org/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/test-org/subscriptions",
+              "organizations_url": "https://api.github.com/users/test-org/orgs",
+              "repos_url": "https://api.github.com/users/test-org/repos",
+              "events_url": "https://api.github.com/users/test-org/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/test-org/received_events",
+              "type": "Organization",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "repository_selection": "all",
+            "access_tokens_url": "https://api.github.com/app/installations/78901234/access_tokens",
+            "repositories_url": "https://api.github.com/installation/repositories",
+            "html_url": "https://github.com/organizations/test-org/settings/installations/78901234",
+            "app_id": 123456,
+            "app_slug": "sandbox-app-1",
+            "target_id": 900000004,
+            "target_type": "Organization",
+            "permissions": {
+              "members": "read",
+              "contents": "read",
+              "metadata": "read",
+              "administration": "read",
+              "security_events": "read",
+              "vulnerability_alerts": "read",
+              "secret_scanning_alerts": "read",
+              "organization_administration": "read",
+              "organization_custom_org_roles": "read"
+            },
+            "events": [],
+            "created_at": "2026-10-21T14:59:24.000Z",
+            "updated_at": "2026-11-13T19:21:12.000Z",
+            "single_file_name": null,
+            "has_multiple_single_files": false,
+            "single_file_paths": [],
+            "suspended_by": null,
+            "suspended_at": null
+          }
+        ]
+      }
+    },
+    {
+      "operation": "github.org_personal_access_tokens.list",
+      "method": "GET",
+      "url": "https://api.github.com/orgs/test-org/personal-access-tokens?per_page=100",
+      "status": 403,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4979"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110099"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "21"
+        ]
+      },
+      "body": {
+        "message": "Resource not accessible by integration",
+        "documentation_url": "https://docs.github.com/rest/orgs/personal-access-tokens#list-fine-grained-personal-access-tokens-with-access-to-organization-resources",
+        "status": "403"
+      }
+    },
+    {
+      "operation": "github.org_members.list",
+      "method": "GET",
+      "url": "https://api.github.com/orgs/test-org/members?per_page=100",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "W/\"fa72be7eef7fe6f4d87900599047315617292b0742a6ef8822510fd6383330d3\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4978"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110099"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "22"
+        ]
+      },
+      "body": [
+        {
+          "login": "member-1",
+          "id": 900000003,
+          "node_id": "node-5",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/member-1",
+          "html_url": "https://github.com/member-1",
+          "followers_url": "https://api.github.com/users/member-1/followers",
+          "following_url": "https://api.github.com/users/member-1/following{/other_user}",
+          "gists_url": "https://api.github.com/users/member-1/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/member-1/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/member-1/subscriptions",
+          "organizations_url": "https://api.github.com/users/member-1/orgs",
+          "repos_url": "https://api.github.com/users/member-1/repos",
+          "events_url": "https://api.github.com/users/member-1/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/member-1/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      ]
+    },
+    {
+      "operation": "github.org_admins.list",
+      "method": "GET",
+      "url": "https://api.github.com/orgs/test-org/members?per_page=100&role=admin",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "W/\"fa72be7eef7fe6f4d87900599047315617292b0742a6ef8822510fd6383330d3\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4977"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110099"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "23"
+        ]
+      },
+      "body": [
+        {
+          "login": "member-1",
+          "id": 900000003,
+          "node_id": "node-5",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/member-1",
+          "html_url": "https://github.com/member-1",
+          "followers_url": "https://api.github.com/users/member-1/followers",
+          "following_url": "https://api.github.com/users/member-1/following{/other_user}",
+          "gists_url": "https://api.github.com/users/member-1/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/member-1/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/member-1/subscriptions",
+          "organizations_url": "https://api.github.com/users/member-1/orgs",
+          "repos_url": "https://api.github.com/users/member-1/repos",
+          "events_url": "https://api.github.com/users/member-1/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/member-1/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      ]
+    },
+    {
+      "operation": "github.outside_collaborators.list",
+      "method": "GET",
+      "url": "https://api.github.com/orgs/test-org/outside_collaborators?per_page=100",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4982"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110098"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "18"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.org_members_2fa_disabled.list",
+      "method": "GET",
+      "url": "https://api.github.com/orgs/test-org/members?filter=2fa_disabled&per_page=100",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4976"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110099"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "24"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.org_roles.list",
+      "method": "GET",
+      "url": "https://api.github.com/orgs/test-org/organization-roles?",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "W/\"a4f11070535671f2031b4cf128fb42575cc2f1a2e3f5f4252e158ff3f5b7a82b\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4975"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110099"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "25"
+        ]
+      },
+      "body": {
+        "total_count": 10,
+        "roles": [
+          {
+            "id": 8136,
+            "name": "all_repo_admin",
+            "description": "Grants admin access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2023-06-29T16:47:29Z",
+            "updated_at": "2023-06-29T16:47:29Z",
+            "source": "Predefined",
+            "base_role": "admin"
+          },
+          {
+            "id": 8135,
+            "name": "all_repo_maintain",
+            "description": "Grants maintenance access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2023-06-29T16:47:29Z",
+            "updated_at": "2023-06-29T16:47:29Z",
+            "source": "Predefined",
+            "base_role": "maintain"
+          },
+          {
+            "id": 900001,
+            "name": "all_repo_moderate",
+            "description": "Grants Moderate access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2026-11-05T23:09:44Z",
+            "updated_at": "2026-11-05T23:09:44Z",
+            "source": "Predefined",
+            "base_role": "moderate"
+          },
+          {
+            "id": 8132,
+            "name": "all_repo_read",
+            "description": "Grants read access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2023-06-29T16:47:29Z",
+            "updated_at": "2023-06-29T16:47:29Z",
+            "source": "Predefined",
+            "base_role": "read"
+          },
+          {
+            "id": 8133,
+            "name": "all_repo_triage",
+            "description": "Grants triage access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2023-06-29T16:47:29Z",
+            "updated_at": "2023-06-29T16:47:29Z",
+            "source": "Predefined",
+            "base_role": "triage"
+          },
+          {
+            "id": 8134,
+            "name": "all_repo_write",
+            "description": "Grants write access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2023-06-29T16:47:29Z",
+            "updated_at": "2023-06-29T16:47:29Z",
+            "source": "Predefined",
+            "base_role": "write"
+          },
+          {
+            "id": 33679,
+            "name": "app_manager",
+            "description": "Grants the ability to manage all GitHub Apps owned by an organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2025-02-11T14:55:18Z",
+            "updated_at": "2025-02-11T14:55:18Z",
+            "source": "Predefined",
+            "base_role": null
+          },
+          {
+            "id": 26237,
+            "name": "ci_cd_admin",
+            "description": "Grants admin access to manage Actions policies, runners, runner groups, network configurations, secrets, variables, and usage metrics for an organization.",
+            "permissions": [
+              "read_organization_actions_usage_metrics",
+              "write_organization_actions_secrets",
+              "write_organization_actions_settings",
+              "write_organization_actions_variables",
+              "write_organization_network_configurations",
+              "write_organization_runner_custom_images",
+              "write_organization_runners_and_runner_groups"
+            ],
+            "organization": null,
+            "created_at": "2024-09-24T17:57:43Z",
+            "updated_at": "2024-09-24T17:57:43Z",
+            "source": "Predefined",
+            "base_role": null
+          },
+          {
+            "id": 82849,
+            "name": "open_source_license_manager",
+            "description": "Grants the ability to review open-source license compliance closure requests and update repository license policies.",
+            "permissions": [
+              "review_license_compliance_closure_requests",
+              "view_license_compliance_closure_requests",
+              "view_repository_license_policy"
+            ],
+            "organization": null,
+            "created_at": "2026-06-05T15:17:33Z",
+            "updated_at": "2026-06-05T15:17:33Z",
+            "source": "Predefined",
+            "base_role": "read"
+          },
+          {
+            "id": 138,
+            "name": "security_manager",
+            "description": "Grants the ability to manage security policies, security alerts, and security configurations for an organization and all its repositories.",
+            "permissions": [
+              "delete_alerts_code_scanning",
+              "org_bypass_code_scanning_dismissal_requests",
+              "org_bypass_dependabot_alert_dismissal_requests",
+              "org_bypass_secret_scanning_closure_requests",
+              "org_review_and_manage_secret_scanning_bypass_requests",
+              "org_review_and_manage_secret_scanning_closure_requests",
+              "publish_repository_advisories",
+              "read_code_quality",
+              "read_code_scanning",
+              "read_repository_advisories",
+              "resolve_dependabot_alerts",
+              "resolve_secret_scanning_alerts",
+              "review_org_code_scanning_dismissal_requests",
+              "review_org_dependabot_alert_dismissal_requests",
+              "triage_repository_advisories",
+              "view_dependabot_alerts",
+              "view_org_code_scanning_dismissal_requests",
+              "view_org_dependabot_alert_dismissal_requests",
+              "view_secret_scanning_alerts",
+              "write_code_quality",
+              "write_code_scanning",
+              "write_repository_advisories"
+            ],
+            "organization": null,
+            "created_at": "2021-09-10T20:03:57Z",
+            "updated_at": "2024-05-15T23:50:27Z",
+            "source": "Predefined",
+            "base_role": "read"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "github.org_role_users.list",
+      "method": "GET",
+      "url": "https://api.github.com/orgs/test-org/organization-roles/8136/users?per_page=100",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4974"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110099"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "26"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.saml_identities.list",
+      "method": "POST",
+      "url": "https://api.github.com/graphql?",
+      "request_body": {
+        "query": "query($cursor:String$org:String!){organization(login: $org){samlIdentityProvider{externalIdentities(first: 100, after: $cursor, membersOnly: true){nodes{samlIdentity{nameId},scimIdentity{groups},user{login}},pageInfo{hasNextPage,endCursor}}}}}",
+        "variables": {
+          "cursor": null,
+          "org": "test-org"
+        }
+      },
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4996"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110098"
+        ],
+        "X-Ratelimit-Resource": [
+          "graphql"
+        ],
+        "X-Ratelimit-Used": [
+          "4"
+        ]
+      },
+      "body": {
+        "data": {
+          "organization": {
+            "samlIdentityProvider": null
+          }
+        }
       }
     }
   ]

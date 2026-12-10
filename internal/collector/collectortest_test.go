@@ -703,7 +703,7 @@ func TestCollectorKitTokenAuth(t *testing.T) {
 		},
 		Required:   []string{"github.orgs.get"},
 		Operations: kitTokenOperations(),
-		Waivers: tokenSuiteWaivers(),
+		Waivers:    tokenSuiteWaivers(),
 	})
 }
 
@@ -1163,15 +1163,6 @@ var kitRecordingKinds = map[string][]any{
 	"github-noncompliant": {"vcs-posture", "vuln-scanning", "details"},
 }
 
-// kitRecordingAnswers answer the calls a recording lacks because it was made
-// before the collector made them. github-noncompliant was recorded before
-// the detailed artifact took the members' SAML identities. Its organization
-// has no GitHub Enterprise Cloud, as its 404 from the audit log shows, so it
-// has no SAML identity provider. Recording again replaces these.
-var kitRecordingAnswers = map[string][]collectortest.Response{
-	"github-noncompliant": {kitNoSAMLResponse()},
-}
-
 // kitRecordings loads the scenarios TestRecord in record_test.go records
 // from sandboxes, and logs each one not recorded yet.
 func kitRecordings(t *testing.T, names ...string) []collectortest.Scenario {
@@ -1190,7 +1181,6 @@ func kitRecordings(t *testing.T, names ...string) []collectortest.Scenario {
 				sc.Config = maps.Clone(sc.Config)
 				sc.Config["collect"] = kinds
 			}
-			sc.Responses = append(sc.Responses, kitRecordingAnswers[name]...)
 			out = append(out, sc)
 		}
 	}

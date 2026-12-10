@@ -27,11 +27,10 @@ const simMatrixRepo = "matrix-repo"
 
 // simMatrixBase is github-noncompliant with the matrix's member and
 // repository, the terms its axes use, and a collector app that also holds
-// Personal access tokens and Custom organization roles, so the credential
-// and admin values are compared.
+// Personal access tokens, so the credential values are compared.
 func simMatrixBase(t testing.TB) *roster.Roster {
 	t.Helper()
-	r := withBasePermission(withPermission(simSettled(t, "github-noncompliant"), "organization_personal_access_tokens", "organization_custom_org_roles"), "")
+	r := withBasePermission(withPermission(simSettled(t, "github-noncompliant"), "organization_personal_access_tokens"), "")
 	r.Terms.VCSCredentialPermissions = simCredentialTerms
 	r.Terms.ProvisioningFeatures = map[string]string{"scim_create": roster.ProvisionCreate, "scim_deactivate": roster.ProvisionDeactivate}
 	r.Accounts = append(r.Accounts, roster.Account{
@@ -356,7 +355,7 @@ func simAlertPointers(v simulate.Verdict, note string) simulate.Differences {
 }
 
 func TestSimulatedMatrix(t *testing.T) {
-	simHarness(t, simMatrixStanding).Matrix(t, simMatrixBase(t), simMatrixAxes(), simMatrixAlone, simMatrixTogether)
+	simHarness(t, simStanding).Matrix(t, simMatrixBase(t), simMatrixAxes(), simMatrixAlone, simMatrixTogether)
 }
 
 // simRules hold whatever the right values are, so they run on random
@@ -417,10 +416,5 @@ var simRules = []simulate.Rule{
 }
 
 func TestSimulatedRules(t *testing.T) {
-	simHarness(t, simMatrixStanding).Rules(t, simMatrixBase(t), simMatrixAxes(), simRules, 20, 20261112)
+	simHarness(t, simStanding).Rules(t, simMatrixBase(t), simMatrixAxes(), simRules, 20, 20261112)
 }
-
-// simMatrixStanding is simStanding for the matrix, whose rules run on rows
-// of every setting. Its collector app holds Custom organization roles, so
-// the admin values are compared.
-var simMatrixStanding = simStanding.Without(simAdminPointers...)

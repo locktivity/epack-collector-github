@@ -181,18 +181,11 @@ reads:
   - operations: [users/get-by-username]
     collector: github.users.get
     when: a member's display name is not in the GraphQL result
-  - operations: []
-    collector: github.saml_identities.list
-    when: the organization uses SAML single sign-on; a GraphQL query, outside the REST description
-  - operations: [orgs/list-org-roles]
-    collector: github.org_roles.list
-    when: the members' base permission is below admin; the recordings predate this read
-  - operations: [orgs/list-org-role-users]
-    collector: github.org_role_users.list
-    when: an organization role is based on admin; the recordings predate this read
 
 unmatched:
   - operation: github.repositories.list
     reason: A GraphQL query, which the REST API description does not cover.
   - operation: github.member_names.list
+    reason: A GraphQL query, which the REST API description does not cover.
+  - operation: github.saml_identities.list
     reason: A GraphQL query, which the REST API description does not cover.
