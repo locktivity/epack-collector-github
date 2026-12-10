@@ -14,11 +14,11 @@ on:
 permissions: read-all
 
 jobs:
-  # Run tests and conformance checks before building
+  # Tests, lint, and conformance, as on every push to main
   test:
     uses: ./.github/workflows/ci.yaml
 
-  # Compute build arguments (version)
+  # Compute build arguments (version and commit)
   args:
     runs-on: ubuntu-latest
     outputs:
@@ -52,13 +52,18 @@ jobs:
             arch: amd64
           - os: darwin
             arch: arm64
+    # slsa-verifier can check the builder only by its release tag, and a
+    # shorter tag such as v2 fails the build, so this pins the full tag
+    # rather than a commit SHA.
     uses: slsa-framework/slsa-github-generator/.github/workflows/builder_go_slsa3.yml@v2.1.0
     with:
       go-version-file: go.mod
       config-file: .slsa-goreleaser/epack-collector-github-${{ matrix.os }}-${{ matrix.arch }}.yml
       evaluated-envs: "VERSION:${{ needs.args.outputs.version }},COMMIT:${{ needs.args.outputs.commit }}"
-      # The release job attaches the binaries and provenance itself, so the
-      # release can start as a draft.
+      # Each platform's build would otherwise create the release itself, and
+      # builds that finish together fail with already_exists or leave two
+      # releases for one tag. The release job creates it once with every
+      # file, which also lets it start as a draft.
       upload-assets: false
 
   # Create GitHub Release with all artifacts, as a draft while the sandbox
@@ -87,6 +92,10 @@ jobs:
           for f in *.intoto.jsonl; do
             [ -f "$f" ] && cp "$f" "${f%.intoto.jsonl}.sigstore.json"
           done
+          # Save the manifest, which lists what this version collects. The
+          # release fails here if --describe fails.
+          chmod +x ./epack-collector-github-linux-amd64
+          ./epack-collector-github-linux-amd64 --describe > epack-collector-github.manifest.json
           # Create checksums
           sha256sum -- * > checksums.txt
 
