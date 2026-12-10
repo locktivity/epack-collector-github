@@ -126,8 +126,8 @@ func simRecording(t testing.TB) *simulate.Recorded {
 // unless its permissions extra says otherwise: those github-noncompliant's
 // App has (checklist step 8), which leave out Personal access tokens.
 var simPermissions = []string{
-	"actions", "administration", "contents", "members", "metadata", "organization_administration", "organization_hooks",
-	"organization_secrets", "organization_self_hosted_runners", "repository_hooks", "secret_scanning_alerts", "security_events",
+	"actions", "administration", "contents", "members", "metadata", "organization_administration", "organization_custom_org_roles",
+	"organization_hooks", "organization_secrets", "organization_self_hosted_runners", "repository_hooks", "secret_scanning_alerts", "security_events",
 	"vulnerability_alerts",
 }
 
@@ -822,13 +822,17 @@ func (s *githubSim) user(a roster.Account) map[string]any {
 
 // simOrgRoles are the organization roles GitHub predefines that grant a
 // repository role on every repository, by name, with that role. GitHub's
-// changelog of 2024-07-10 added them, and every organization has them.
-var simOrgRoles = []struct{ name, baseRole string }{
-	{"all_repo_read", "read"},
-	{"all_repo_triage", "triage"},
-	{"all_repo_write", "write"},
-	{"all_repo_maintain", "maintain"},
-	{"all_repo_admin", "admin"},
+// changelog of 2024-07-10 added them, and every organization has them,
+// with the IDs GitHub gives them everywhere.
+var simOrgRoles = []struct {
+	id                     int
+	name, baseRole, access string
+}{
+	{8132, "all_repo_read", "read", "read"},
+	{8133, "all_repo_triage", "triage", "triage"},
+	{8134, "all_repo_write", "write", "write"},
+	{8135, "all_repo_maintain", "maintain", "maintenance"},
+	{8136, "all_repo_admin", "admin", "admin"},
 }
 
 // orgRoles answers the organization's roles, which are the ones GitHub
@@ -838,9 +842,9 @@ var simOrgRoles = []struct{ name, baseRole string }{
 func (s *githubSim) orgRoles() {
 	var roles []any
 	for _, role := range simOrgRoles {
-		id := simInt("organization role", role.name)
+		id := role.id
 		roles = append(roles, map[string]any{
-			"id": id, "name": role.name, "description": nil, "permissions": []any{}, "organization": nil,
+			"id": id, "name": role.name, "description": "Grants " + role.access + " access to all repositories in the organization.", "permissions": []any{}, "organization": nil,
 			"source": "Predefined", "base_role": role.baseRole, "created_at": "2024-07-10T00:00:00Z", "updated_at": "2024-07-10T00:00:00Z",
 		})
 		var holders []any

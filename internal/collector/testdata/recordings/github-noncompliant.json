@@ -1,6 +1,6 @@
 {
   "name": "recording",
-  "recorded_at": "2026-11-01T06:19:14Z",
+  "recorded_at": "2026-12-01T06:28:11Z",
   "collector": "github",
   "collector_version": "record",
   "config": {
@@ -24,15 +24,16 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"29c2509a2ceb2cc40e084136b98e29b373ac9ba27bf80e4ab80a2f3a0e90742b\""
+          "\"0e19dc375637ef63f88b725b1bbb83fad75352f48bc946ef098e377deea7dbe7\""
         ]
       },
       "body": {
         "token": "REDACTED",
-        "expires_at": "2026-11-01T07:19:14Z",
+        "expires_at": "2026-12-01T07:28:11Z",
         "permissions": {
           "members": "read",
           "organization_administration": "read",
+          "organization_custom_org_roles": "read",
           "organization_hooks": "read",
           "organization_secrets": "read",
           "organization_self_hosted_runners": "read",
@@ -58,27 +59,27 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"c9c4dda78c3dc28859f2c9db113e9b0068ad4c8639f8234bb9f6d29e32bce5bd\""
+          "W/\"483aa8dbee821c424281fec5ddc2370719259877cd6c08de4bbc167688a474fd\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4971"
+          "4982"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "29"
+          "18"
         ]
       },
       "body": {
         "login": "test-org",
-        "id": 900000003,
+        "id": 900000004,
         "node_id": "node-1",
         "url": "https://api.github.com/orgs/test-org",
         "repos_url": "https://api.github.com/orgs/test-org/repos",
@@ -87,7 +88,7 @@
         "issues_url": "https://api.github.com/orgs/test-org/issues",
         "members_url": "https://api.github.com/orgs/test-org/members{/member}",
         "public_members_url": "https://api.github.com/orgs/test-org/public_members{/member}",
-        "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
         "description": null,
         "is_verified": false,
         "has_organization_projects": true,
@@ -170,7 +171,7 @@
           "4997"
         ],
         "X-Ratelimit-Reset": [
-          "1793517540"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "graphql"
@@ -425,22 +426,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"47f920e5f8af5aee9c4304ad7e83c8b1a79fda15db3da221a0adaaa393d4652c\""
+          "W/\"44cef8de65c28e9ebd5dde41be4dd94d9c9aa350a5a5720b99ba941edaf70c06\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4970"
+          "4981"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "30"
+          "19"
         ]
       },
       "body": {
@@ -448,16 +449,16 @@
         "repository_selection": "selected",
         "repositories": [
           {
-            "id": 9000000004,
+            "id": 9000000005,
             "node_id": "node-3",
             "name": "classic-pr-required",
             "full_name": "test-org/classic-pr-required",
             "private": false,
             "owner": {
               "login": "test-org",
-              "id": 900000003,
+              "id": 900000004,
               "node_id": "node-1",
-              "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
               "gravatar_id": "",
               "url": "https://api.github.com/users/test-org",
               "html_url": "https://github.com/test-org",
@@ -559,16 +560,16 @@
             "custom_properties": {}
           },
           {
-            "id": 9000000005,
+            "id": 9000000006,
             "node_id": "node-4",
             "name": "ruleset-pr-no-approvals",
             "full_name": "test-org/ruleset-pr-no-approvals",
             "private": false,
             "owner": {
               "login": "test-org",
-              "id": 900000003,
+              "id": 900000004,
               "node_id": "node-1",
-              "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
               "gravatar_id": "",
               "url": "https://api.github.com/users/test-org",
               "html_url": "https://github.com/test-org",
@@ -670,16 +671,16 @@
             "custom_properties": {}
           },
           {
-            "id": 9000000006,
+            "id": 9000000007,
             "node_id": "node-5",
             "name": "ruleset-disabled",
             "full_name": "test-org/ruleset-disabled",
             "private": false,
             "owner": {
               "login": "test-org",
-              "id": 900000003,
+              "id": 900000004,
               "node_id": "node-1",
-              "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
               "gravatar_id": "",
               "url": "https://api.github.com/users/test-org",
               "html_url": "https://github.com/test-org",
@@ -781,16 +782,16 @@
             "custom_properties": {}
           },
           {
-            "id": 9000000007,
+            "id": 9000000008,
             "node_id": "node-6",
             "name": "classic-no-pr",
             "full_name": "test-org/classic-no-pr",
             "private": false,
             "owner": {
               "login": "test-org",
-              "id": 900000003,
+              "id": 900000004,
               "node_id": "node-1",
-              "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
               "gravatar_id": "",
               "url": "https://api.github.com/users/test-org",
               "html_url": "https://github.com/test-org",
@@ -892,16 +893,16 @@
             "custom_properties": {}
           },
           {
-            "id": 9000000008,
+            "id": 9000000009,
             "node_id": "node-7",
             "name": "unprotected",
             "full_name": "test-org/unprotected",
             "private": false,
             "owner": {
               "login": "test-org",
-              "id": 900000003,
+              "id": 900000004,
               "node_id": "node-1",
-              "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
               "gravatar_id": "",
               "url": "https://api.github.com/users/test-org",
               "html_url": "https://github.com/test-org",
@@ -1003,16 +1004,16 @@
             "custom_properties": {}
           },
           {
-            "id": 9000000009,
+            "id": 9000000010,
             "node_id": "node-8",
             "name": "scratch-notes",
             "full_name": "test-org/scratch-notes",
             "private": false,
             "owner": {
               "login": "test-org",
-              "id": 900000003,
+              "id": 900000004,
               "node_id": "node-1",
-              "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
               "gravatar_id": "",
               "url": "https://api.github.com/users/test-org",
               "html_url": "https://github.com/test-org",
@@ -1126,22 +1127,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4969"
+          "4980"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "31"
+          "20"
         ]
       },
       "body": []
@@ -1156,22 +1157,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"a132a517bf714ef2a3552a30750e2b4ebcdd42168143788ac3294eed1bf7ae64\""
+          "W/\"e4c4bd2af848b78306de76c5bed179e0c7a52c6f2cee2f5875a1138cd6c7738b\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4968"
+          "4979"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "32"
+          "21"
         ]
       },
       "body": [
@@ -1179,7 +1180,7 @@
           "type": "deletion",
           "ruleset_source_type": "Repository",
           "ruleset_source": "test-org/ruleset-pr-no-approvals",
-          "ruleset_id": 90000001
+          "ruleset_id": 90000002
         },
         {
           "type": "pull_request",
@@ -1203,46 +1204,46 @@
           },
           "ruleset_source_type": "Repository",
           "ruleset_source": "test-org/ruleset-pr-no-approvals",
-          "ruleset_id": 90000001
+          "ruleset_id": 90000002
         },
         {
           "type": "non_fast_forward",
           "ruleset_source_type": "Repository",
           "ruleset_source": "test-org/ruleset-pr-no-approvals",
-          "ruleset_id": 90000001
+          "ruleset_id": 90000002
         }
       ]
     },
     {
       "operation": "github.rulesets.get",
       "method": "GET",
-      "url": "https://api.github.com/repos/test-org/ruleset-pr-no-approvals/rulesets/90000001?includes_parents=true",
+      "url": "https://api.github.com/repos/test-org/ruleset-pr-no-approvals/rulesets/90000002?includes_parents=true",
       "status": 200,
       "header": {
         "Content-Type": [
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"d160bbb21745fd4b448e8f1001bc7cd7add8004315b5733703a459e7e4cca1e2\""
+          "W/\"5eba9a5584a13e76365579d394cd7d3a2a9e7f6ae9028cb27ecbb707f3ab74de\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4967"
+          "4978"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "33"
+          "22"
         ]
       },
       "body": {
-        "id": 90000001,
+        "id": 90000002,
         "name": "require-pull-request",
         "target": "branch",
         "source_type": "Repository",
@@ -1291,10 +1292,10 @@
         "current_user_can_bypass": "never",
         "_links": {
           "self": {
-            "href": "https://api.github.com/repos/test-org/ruleset-pr-no-approvals/rulesets/90000001"
+            "href": "https://api.github.com/repos/test-org/ruleset-pr-no-approvals/rulesets/90000002"
           },
           "html": {
-            "href": "https://github.com/test-org/ruleset-pr-no-approvals/rules/90000001"
+            "href": "https://github.com/test-org/ruleset-pr-no-approvals/rules/90000002"
           }
         }
       }
@@ -1309,22 +1310,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4966"
+          "4977"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "34"
+          "23"
         ]
       },
       "body": []
@@ -1339,22 +1340,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4965"
+          "4976"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "35"
+          "24"
         ]
       },
       "body": []
@@ -1369,22 +1370,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4964"
+          "4975"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "36"
+          "25"
         ]
       },
       "body": []
@@ -1399,35 +1400,35 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"443b1615b46c62a072449d2b1c2baf86cf237a9eaf5cde506bcbdfadf19daea1\""
+          "W/\"79d028d3c77c53c1ce9c1ed50020b1d34f6a7a4f8cf54377a93fa206b1a2cd09\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4963"
+          "4974"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "37"
+          "26"
         ]
       },
       "body": {
-        "id": 9000000004,
+        "id": 9000000005,
         "node_id": "node-3",
         "name": "classic-pr-required",
         "full_name": "test-org/classic-pr-required",
         "private": false,
         "owner": {
           "login": "test-org",
-          "id": 900000003,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -1530,9 +1531,9 @@
         "custom_properties": {},
         "organization": {
           "login": "test-org",
-          "id": 900000003,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -1580,22 +1581,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"3927901b1a006d1093084d025ae29f2caf0daa8e35924c5d1854e0c17acba63c\""
+          "W/\"e1ead91093995329a39e2f8c314992db8a3eb0a43377dc7bf177320460566ee7\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4962"
+          "4933"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "38"
+          "67"
         ]
       },
       "body": {
@@ -1621,35 +1622,35 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"5d8a8ad6901a6a53c67c3546d88e000ea89d625c232a97cc3ea7985003738e39\""
+          "W/\"d2ab74cb3ea798e92034ea9f6d2208b70c1c7e5ef1eb910d6538bb502a228262\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4961"
+          "4973"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "39"
+          "27"
         ]
       },
       "body": {
-        "id": 9000000005,
+        "id": 9000000006,
         "node_id": "node-4",
         "name": "ruleset-pr-no-approvals",
         "full_name": "test-org/ruleset-pr-no-approvals",
         "private": false,
         "owner": {
           "login": "test-org",
-          "id": 900000003,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -1752,9 +1753,9 @@
         "custom_properties": {},
         "organization": {
           "login": "test-org",
-          "id": 900000003,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -1802,22 +1803,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"21559affc48b26a78acfd399ef982f03ed00891e152e06bccc0f7337311c66e5\""
+          "W/\"e4b10c9a3a54db2da5be35a67ce39f46e79f90dbf77177018b33866d34e2ef6a\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4960"
+          "4932"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "40"
+          "68"
         ]
       },
       "body": {
@@ -1844,22 +1845,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"c0d79073ecb73e44a52c7e9ad1d24d8f0fda547a2aec457d50752be3bdcd1e84\""
+          "W/\"3579121a9152684fd0df9e8d9ecbf6d7ed27ea19ec4e59f8b9d50e7ce98cf391\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4959"
+          "4931"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "41"
+          "69"
         ]
       },
       "body": [
@@ -1873,8 +1874,8 @@
           "created_at": "2026-10-21T15:05:02Z",
           "results_count": 0,
           "rules_count": 43,
-          "id": 9000000010,
-          "url": "https://api.github.com/repos/test-org/ruleset-pr-no-approvals/code-scanning/analyses/9000000010",
+          "id": 9000000011,
+          "url": "https://api.github.com/repos/test-org/ruleset-pr-no-approvals/code-scanning/analyses/9000000011",
           "sarif_id": "00000000-0000-4000-8000-000000000001",
           "tool": {
             "name": "CodeQL",
@@ -1896,35 +1897,35 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"c43da3a1cf53932298acb910b2d1a38dff76bb1a6969481ea81c583330e92fbe\""
+          "W/\"aa792b75b109f1ca19f65fd0f3ad2d681b6e5ba4c635af4993dbc9120872e3c4\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4958"
+          "4930"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "42"
+          "70"
         ]
       },
       "body": {
-        "id": 9000000006,
+        "id": 9000000007,
         "node_id": "node-5",
         "name": "ruleset-disabled",
         "full_name": "test-org/ruleset-disabled",
         "private": false,
         "owner": {
           "login": "test-org",
-          "id": 900000003,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -2027,9 +2028,9 @@
         "custom_properties": {},
         "organization": {
           "login": "test-org",
-          "id": 900000003,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -2077,22 +2078,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"3e53793592ba9463396c0454f3e53ad4c59c4a7bc4d5eaf8bfb88e24792053ba\""
+          "W/\"afa517c36c721d1650d04048ab048c0a872bc4ced98b1790c6f634eb01b07dd9\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4957"
+          "4929"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "43"
+          "71"
         ]
       },
       "body": {
@@ -2118,35 +2119,35 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"eb09aa0d598b261ed5c8668cbcb8f0cd5f648bb328ffb306dfea1d73390ff6bf\""
+          "W/\"2722090eb9b4b021d7999a0d1ca624ddd4faf22584b57c9159ed3448a21d5c27\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4951"
+          "4928"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "49"
+          "72"
         ]
       },
       "body": {
-        "id": 9000000007,
+        "id": 9000000008,
         "node_id": "node-6",
         "name": "classic-no-pr",
         "full_name": "test-org/classic-no-pr",
         "private": false,
         "owner": {
           "login": "test-org",
-          "id": 900000003,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -2249,9 +2250,9 @@
         "custom_properties": {},
         "organization": {
           "login": "test-org",
-          "id": 900000003,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -2299,22 +2300,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"65ebe43c13796c41b58e0898dc4bcc02268e0b686559f2408e5c44b7e1140c72\""
+          "W/\"b3b9a46e69df1102eb711fab5adc53cdfe83068930eac0fd8b328eab7b235e0c\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4956"
+          "4927"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "44"
+          "73"
         ]
       },
       "body": {
@@ -2343,16 +2344,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4950"
+          "4926"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "50"
+          "74"
         ]
       },
       "body": {
@@ -2371,35 +2372,35 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"63a97f065a72a9509987f19678a18303dbd42eddb721e52727e34213ca77f282\""
+          "W/\"f309e27aad3aa13c5b7d276bd1e472ac0c289ddd4271ae0383e736bc9b6123ce\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4949"
+          "4925"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "51"
+          "75"
         ]
       },
       "body": {
-        "id": 9000000008,
+        "id": 9000000009,
         "node_id": "node-7",
         "name": "unprotected",
         "full_name": "test-org/unprotected",
         "private": false,
         "owner": {
           "login": "test-org",
-          "id": 900000003,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -2502,9 +2503,9 @@
         "custom_properties": {},
         "organization": {
           "login": "test-org",
-          "id": 900000003,
+          "id": 900000004,
           "node_id": "node-1",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/test-org",
           "html_url": "https://github.com/test-org",
@@ -2552,22 +2553,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"65ebe43c13796c41b58e0898dc4bcc02268e0b686559f2408e5c44b7e1140c72\""
+          "W/\"b3b9a46e69df1102eb711fab5adc53cdfe83068930eac0fd8b328eab7b235e0c\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4955"
+          "4924"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "45"
+          "76"
         ]
       },
       "body": {
@@ -2596,16 +2597,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4948"
+          "4923"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "52"
+          "77"
         ]
       },
       "body": {
@@ -2624,27 +2625,27 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"c9c4dda78c3dc28859f2c9db113e9b0068ad4c8639f8234bb9f6d29e32bce5bd\""
+          "W/\"483aa8dbee821c424281fec5ddc2370719259877cd6c08de4bbc167688a474fd\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4947"
+          "4922"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "53"
+          "78"
         ]
       },
       "body": {
         "login": "test-org",
-        "id": 900000003,
+        "id": 900000004,
         "node_id": "node-1",
         "url": "https://api.github.com/orgs/test-org",
         "repos_url": "https://api.github.com/orgs/test-org/repos",
@@ -2653,7 +2654,7 @@
         "issues_url": "https://api.github.com/orgs/test-org/issues",
         "members_url": "https://api.github.com/orgs/test-org/members{/member}",
         "public_members_url": "https://api.github.com/orgs/test-org/public_members{/member}",
-        "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
         "description": null,
         "is_verified": false,
         "has_organization_projects": true,
@@ -2717,28 +2718,59 @@
       "operation": "github.secret_scanning_alerts.list",
       "method": "GET",
       "url": "https://api.github.com/repos/test-org/classic-pr-required/secret-scanning/alerts",
+      "times": 1,
       "status": 200,
       "header": {
         "Content-Type": [
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4946"
+          "4921"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "54"
+          "79"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.secret_scanning_alerts.list",
+      "method": "GET",
+      "url": "https://api.github.com/repos/test-org/classic-pr-required/secret-scanning/alerts",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4920"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110073"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "80"
         ]
       },
       "body": []
@@ -2753,22 +2785,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4954"
+          "4919"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "46"
+          "81"
         ]
       },
       "body": []
@@ -2783,22 +2815,53 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4953"
+          "4972"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "47"
+          "28"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.secret_scanning_alerts.list",
+      "method": "GET",
+      "url": "https://api.github.com/repos/test-org/ruleset-pr-no-approvals/secret-scanning/alerts",
+      "times": 1,
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4918"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110073"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "82"
         ]
       },
       "body": []
@@ -2813,22 +2876,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4945"
+          "4917"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "55"
+          "83"
         ]
       },
       "body": []
@@ -2843,22 +2906,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4952"
+          "4916"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "48"
+          "84"
         ]
       },
       "body": []
@@ -2873,22 +2936,53 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4951"
+          "4971"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "49"
+          "29"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.secret_scanning_alerts.list",
+      "method": "GET",
+      "url": "https://api.github.com/repos/test-org/ruleset-disabled/secret-scanning/alerts",
+      "times": 1,
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4915"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110073"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "85"
         ]
       },
       "body": []
@@ -2903,22 +2997,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4944"
+          "4914"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "56"
+          "86"
         ]
       },
       "body": []
@@ -2933,22 +3027,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4950"
+          "4913"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "50"
+          "87"
         ]
       },
       "body": []
@@ -2966,16 +3060,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4949"
+          "4970"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "51"
+          "30"
         ]
       },
       "body": {
@@ -2988,28 +3082,59 @@
       "operation": "github.secret_scanning_alerts.list",
       "method": "GET",
       "url": "https://api.github.com/repos/test-org/classic-no-pr/secret-scanning/alerts",
+      "times": 1,
       "status": 200,
       "header": {
         "Content-Type": [
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4943"
+          "4912"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "57"
+          "88"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.secret_scanning_alerts.list",
+      "method": "GET",
+      "url": "https://api.github.com/repos/test-org/classic-no-pr/secret-scanning/alerts",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4911"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110073"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "89"
         ]
       },
       "body": []
@@ -3027,16 +3152,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4948"
+          "4910"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "52"
+          "90"
         ]
       },
       "body": {
@@ -3058,22 +3183,54 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4947"
+          "4969"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "53"
+          "31"
         ]
       },
       "body": {
         "message": "Dependabot alerts are disabled for this repository.",
         "documentation_url": "https://docs.github.com/rest/dependabot/alerts#list-dependabot-alerts-for-a-repository",
         "status": "403"
+      }
+    },
+    {
+      "operation": "github.secret_scanning_alerts.list",
+      "method": "GET",
+      "url": "https://api.github.com/repos/test-org/unprotected/secret-scanning/alerts",
+      "times": 1,
+      "status": 404,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4909"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110073"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "91"
+        ]
+      },
+      "body": {
+        "message": "Secret scanning is disabled on this repository.",
+        "documentation_url": "https://docs.github.com/rest/secret-scanning/secret-scanning#list-secret-scanning-alerts-for-a-repository",
+        "status": "404"
       }
     },
     {
@@ -3089,16 +3246,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4942"
+          "4908"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "58"
+          "92"
         ]
       },
       "body": {
@@ -3120,16 +3277,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4946"
+          "4907"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "54"
+          "93"
         ]
       },
       "body": {
@@ -3151,16 +3308,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4945"
+          "4968"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "55"
+          "32"
         ]
       },
       "body": {
@@ -3182,16 +3339,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4941"
+          "4906"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "59"
+          "94"
         ]
       },
       "body": {
@@ -3213,16 +3370,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4940"
+          "4905"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "60"
+          "95"
         ]
       },
       "body": {
@@ -3244,16 +3401,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4939"
+          "4904"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "61"
+          "96"
         ]
       },
       "body": {
@@ -3275,16 +3432,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4938"
+          "4903"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "62"
+          "97"
         ]
       },
       "body": {
@@ -3306,16 +3463,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4937"
+          "4902"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "63"
+          "98"
         ]
       },
       "body": {
@@ -3337,16 +3494,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4936"
+          "4901"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "64"
+          "99"
         ]
       },
       "body": {
@@ -3368,16 +3525,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4935"
+          "4900"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "65"
+          "100"
         ]
       },
       "body": {
@@ -3399,16 +3556,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4934"
+          "4899"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "66"
+          "101"
         ]
       },
       "body": {
@@ -3430,16 +3587,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4933"
+          "4898"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "67"
+          "102"
         ]
       },
       "body": {
@@ -3461,16 +3618,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4932"
+          "4897"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "68"
+          "103"
         ]
       },
       "body": {
@@ -3492,16 +3649,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4931"
+          "4896"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "69"
+          "104"
         ]
       },
       "body": {
@@ -3523,16 +3680,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4930"
+          "4895"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "70"
+          "105"
         ]
       },
       "body": {
@@ -3554,16 +3711,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4929"
+          "4894"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "71"
+          "106"
         ]
       },
       "body": {
@@ -3585,16 +3742,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4928"
+          "4893"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "72"
+          "107"
         ]
       },
       "body": {
@@ -3616,16 +3773,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4927"
+          "4892"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "73"
+          "108"
         ]
       },
       "body": {
@@ -3644,7 +3801,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "500"
@@ -3653,7 +3810,7 @@
           "493"
         ],
         "X-Ratelimit-Reset": [
-          "1793514009"
+          "1796106544"
         ],
         "X-Ratelimit-Resource": [
           "webhook_deliveries"
@@ -3674,7 +3831,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "500"
@@ -3683,7 +3840,7 @@
           "492"
         ],
         "X-Ratelimit-Reset": [
-          "1793514009"
+          "1796106544"
         ],
         "X-Ratelimit-Resource": [
           "webhook_deliveries"
@@ -3704,7 +3861,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "500"
@@ -3713,7 +3870,7 @@
           "491"
         ],
         "X-Ratelimit-Reset": [
-          "1793514009"
+          "1796106544"
         ],
         "X-Ratelimit-Resource": [
           "webhook_deliveries"
@@ -3734,7 +3891,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "500"
@@ -3743,7 +3900,7 @@
           "490"
         ],
         "X-Ratelimit-Reset": [
-          "1793514009"
+          "1796106544"
         ],
         "X-Ratelimit-Resource": [
           "webhook_deliveries"
@@ -3764,7 +3921,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "500"
@@ -3773,7 +3930,7 @@
           "489"
         ],
         "X-Ratelimit-Reset": [
-          "1793514009"
+          "1796106544"
         ],
         "X-Ratelimit-Resource": [
           "webhook_deliveries"
@@ -3794,7 +3951,7 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "500"
@@ -3803,7 +3960,7 @@
           "488"
         ],
         "X-Ratelimit-Reset": [
-          "1793514009"
+          "1796106544"
         ],
         "X-Ratelimit-Resource": [
           "webhook_deliveries"
@@ -3824,22 +3981,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4926"
+          "4891"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "74"
+          "109"
         ]
       },
       "body": []
@@ -3854,22 +4011,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4925"
+          "4890"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "75"
+          "110"
         ]
       },
       "body": []
@@ -3884,22 +4041,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4924"
+          "4889"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "76"
+          "111"
         ]
       },
       "body": []
@@ -3914,22 +4071,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4923"
+          "4888"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "77"
+          "112"
         ]
       },
       "body": []
@@ -3944,22 +4101,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4922"
+          "4887"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "78"
+          "113"
         ]
       },
       "body": []
@@ -3974,22 +4131,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"e6101eb3996f48aad2d3e40b0d971e59accb0f156338b272f639bb4fe893625d\""
+          "W/\"9935055a0308983f3e026399a2c3165bb2b2ab145ff61f181bdc3c7760f26763\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4944"
+          "4886"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "56"
+          "114"
         ]
       },
       "body": {
@@ -4007,22 +4164,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"be63247adc888d40cef697b7bc27841f169c290bc81da319aedda2257dc9fa00\""
+          "W/\"37c1b2b22314244e0208ed780508b18bdf7d01aa2f31f8849ba2772f6d68a402\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4943"
+          "4967"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "57"
+          "33"
         ]
       },
       "body": {
@@ -4040,22 +4197,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"e6101eb3996f48aad2d3e40b0d971e59accb0f156338b272f639bb4fe893625d\""
+          "W/\"9935055a0308983f3e026399a2c3165bb2b2ab145ff61f181bdc3c7760f26763\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4921"
+          "4885"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "79"
+          "115"
         ]
       },
       "body": {
@@ -4073,22 +4230,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"e6101eb3996f48aad2d3e40b0d971e59accb0f156338b272f639bb4fe893625d\""
+          "W/\"9935055a0308983f3e026399a2c3165bb2b2ab145ff61f181bdc3c7760f26763\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4920"
+          "4884"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "80"
+          "116"
         ]
       },
       "body": {
@@ -4106,22 +4263,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"e6101eb3996f48aad2d3e40b0d971e59accb0f156338b272f639bb4fe893625d\""
+          "W/\"9935055a0308983f3e026399a2c3165bb2b2ab145ff61f181bdc3c7760f26763\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4919"
+          "4883"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "81"
+          "117"
         ]
       },
       "body": {
@@ -4139,22 +4296,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"e6101eb3996f48aad2d3e40b0d971e59accb0f156338b272f639bb4fe893625d\""
+          "W/\"9935055a0308983f3e026399a2c3165bb2b2ab145ff61f181bdc3c7760f26763\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4918"
+          "4882"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "82"
+          "118"
         ]
       },
       "body": {
@@ -4172,22 +4329,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"e6101eb3996f48aad2d3e40b0d971e59accb0f156338b272f639bb4fe893625d\""
+          "W/\"9935055a0308983f3e026399a2c3165bb2b2ab145ff61f181bdc3c7760f26763\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4917"
+          "4881"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "83"
+          "119"
         ]
       },
       "body": {
@@ -4205,22 +4362,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"38f2ee9e118f6d1ddb1a63cbc7d93bf28183dc3f50869a4d10cc85c172030a76\""
+          "W/\"c1d98ff6b31b250c719e6dbfe7db177ad3f6941cf24e5f06668af646f776f61c\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4916"
+          "4880"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "84"
+          "120"
         ]
       },
       "body": {
@@ -4238,22 +4395,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"38f2ee9e118f6d1ddb1a63cbc7d93bf28183dc3f50869a4d10cc85c172030a76\""
+          "W/\"c1d98ff6b31b250c719e6dbfe7db177ad3f6941cf24e5f06668af646f776f61c\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4915"
+          "4879"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "85"
+          "121"
         ]
       },
       "body": {
@@ -4271,22 +4428,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"38f2ee9e118f6d1ddb1a63cbc7d93bf28183dc3f50869a4d10cc85c172030a76\""
+          "W/\"c1d98ff6b31b250c719e6dbfe7db177ad3f6941cf24e5f06668af646f776f61c\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4914"
+          "4878"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "86"
+          "122"
         ]
       },
       "body": {
@@ -4304,22 +4461,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"38f2ee9e118f6d1ddb1a63cbc7d93bf28183dc3f50869a4d10cc85c172030a76\""
+          "W/\"c1d98ff6b31b250c719e6dbfe7db177ad3f6941cf24e5f06668af646f776f61c\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4913"
+          "4877"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "87"
+          "123"
         ]
       },
       "body": {
@@ -4337,22 +4494,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"38f2ee9e118f6d1ddb1a63cbc7d93bf28183dc3f50869a4d10cc85c172030a76\""
+          "W/\"c1d98ff6b31b250c719e6dbfe7db177ad3f6941cf24e5f06668af646f776f61c\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4912"
+          "4876"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "88"
+          "124"
         ]
       },
       "body": {
@@ -4363,7 +4520,7 @@
     {
       "operation": "github.audit_log.list",
       "method": "GET",
-      "url": "https://api.github.com/orgs/test-org/audit-log?per_page=100&phrase=created%3A%3E%3D2026-10-25T06%3A19%3A14%2B00%3A00",
+      "url": "https://api.github.com/orgs/test-org/audit-log?per_page=100&phrase=created%3A%3E%3D2026-11-24T06%3A28%3A11%2B00%3A00",
       "status": 404,
       "header": {
         "Content-Type": [
@@ -4376,7 +4533,7 @@
           "1748"
         ],
         "X-Ratelimit-Reset": [
-          "1793517553"
+          "1796110089"
         ],
         "X-Ratelimit-Resource": [
           "audit_log"
@@ -4401,22 +4558,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"41da68fa58848d0b2175ab10b94e4c084e9245bd8a31ecde6472e10f87b77b48\""
+          "W/\"4f7e2b728c7bba3eabdafedc8744077b005f66eedade2942b336c6800b0556f6\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4911"
+          "4875"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "89"
+          "125"
         ]
       },
       "body": {
@@ -4427,9 +4584,9 @@
             "client_id": "client-id-1",
             "account": {
               "login": "test-org",
-              "id": 900000003,
+              "id": 900000004,
               "node_id": "node-1",
-              "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/900000004?v=4",
               "gravatar_id": "",
               "url": "https://api.github.com/users/test-org",
               "html_url": "https://github.com/test-org",
@@ -4452,7 +4609,7 @@
             "html_url": "https://github.com/organizations/test-org/settings/installations/78901234",
             "app_id": 123456,
             "app_slug": "sandbox-app-1",
-            "target_id": 900000003,
+            "target_id": 900000004,
             "target_type": "Organization",
             "permissions": {
               "actions": "read",
@@ -4467,11 +4624,12 @@
               "vulnerability_alerts": "read",
               "secret_scanning_alerts": "read",
               "organization_administration": "read",
+              "organization_custom_org_roles": "read",
               "organization_self_hosted_runners": "read"
             },
             "events": [],
             "created_at": "2026-10-21T15:10:43.000Z",
-            "updated_at": "2026-10-21T19:54:14.000Z",
+            "updated_at": "2026-11-13T19:21:21.000Z",
             "single_file_name": null,
             "has_multiple_single_files": false,
             "single_file_paths": [],
@@ -4494,16 +4652,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4910"
+          "4874"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "90"
+          "126"
         ]
       },
       "body": {
@@ -4522,30 +4680,30 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"ef52920871545d241cc3a1d89a5a39f20b6887059234fa329327bdb7fed051f8\""
+          "W/\"c7a8388133e775ddc118fb25c23e7bf5821dd2e79294b3cd8c292320c523a1be\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4909"
+          "4873"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "91"
+          "127"
         ]
       },
       "body": [
         {
           "login": "member-1",
-          "id": 900000002,
+          "id": 900000003,
           "node_id": "node-9",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000002?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/member-1",
           "html_url": "https://github.com/member-1",
@@ -4565,57 +4723,6 @@
       ]
     },
     {
-      "operation": "github.member_names.list",
-      "method": "POST",
-      "url": "https://api.github.com/graphql?",
-      "request_body": {
-        "query": "query($cursor:String$org:String!){organization(login: $org){membersWithRole(first: 100, after: $cursor){nodes{login,name},pageInfo{hasNextPage,endCursor}}}}",
-        "variables": {
-          "cursor": null,
-          "org": "test-org"
-        }
-      },
-      "status": 200,
-      "header": {
-        "Content-Type": [
-          "application/json; charset=utf-8"
-        ],
-        "X-Ratelimit-Limit": [
-          "5000"
-        ],
-        "X-Ratelimit-Remaining": [
-          "4996"
-        ],
-        "X-Ratelimit-Reset": [
-          "1793517540"
-        ],
-        "X-Ratelimit-Resource": [
-          "graphql"
-        ],
-        "X-Ratelimit-Used": [
-          "4"
-        ]
-      },
-      "body": {
-        "data": {
-          "organization": {
-            "membersWithRole": {
-              "nodes": [
-                {
-                  "login": "member-1",
-                  "name": null
-                }
-              ],
-              "pageInfo": {
-                "hasNextPage": false,
-                "endCursor": "cursor-1"
-              }
-            }
-          }
-        }
-      }
-    },
-    {
       "operation": "github.org_admins.list",
       "method": "GET",
       "url": "https://api.github.com/orgs/test-org/members?per_page=100&role=admin",
@@ -4625,30 +4732,30 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"ef52920871545d241cc3a1d89a5a39f20b6887059234fa329327bdb7fed051f8\""
+          "W/\"c7a8388133e775ddc118fb25c23e7bf5821dd2e79294b3cd8c292320c523a1be\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4908"
+          "4872"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "92"
+          "128"
         ]
       },
       "body": [
         {
           "login": "member-1",
-          "id": 900000002,
+          "id": 900000003,
           "node_id": "node-9",
-          "avatar_url": "https://avatars.githubusercontent.com/u/900000002?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/900000003?v=4",
           "gravatar_id": "",
           "url": "https://api.github.com/users/member-1",
           "html_url": "https://github.com/member-1",
@@ -4677,22 +4784,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4942"
+          "4966"
         ],
         "X-Ratelimit-Reset": [
-          "1793517539"
+          "1796110071"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "58"
+          "34"
         ]
       },
       "body": []
@@ -4707,25 +4814,76 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4907"
+          "4871"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "93"
+          "129"
         ]
       },
       "body": []
+    },
+    {
+      "operation": "github.member_names.list",
+      "method": "POST",
+      "url": "https://api.github.com/graphql?",
+      "request_body": {
+        "query": "query($cursor:String$org:String!){organization(login: $org){membersWithRole(first: 100, after: $cursor){nodes{login,name},pageInfo{hasNextPage,endCursor}}}}",
+        "variables": {
+          "cursor": null,
+          "org": "test-org"
+        }
+      },
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4996"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110071"
+        ],
+        "X-Ratelimit-Resource": [
+          "graphql"
+        ],
+        "X-Ratelimit-Used": [
+          "4"
+        ]
+      },
+      "body": {
+        "data": {
+          "organization": {
+            "membersWithRole": {
+              "nodes": [
+                {
+                  "login": "member-1",
+                  "name": null
+                }
+              ],
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": "cursor-1"
+              }
+            }
+          }
+        }
+      }
     },
     {
       "operation": "github.org_invitations.list",
@@ -4737,25 +4895,274 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"291012e15a35a151f185510afa0601e7d67f73e10b28f1f0a8037ebf639c1b22\""
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4906"
+          "4870"
         ],
         "X-Ratelimit-Reset": [
-          "1793517542"
+          "1796110073"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "94"
+          "130"
         ]
       },
       "body": []
+    },
+    {
+      "operation": "github.org_roles.list",
+      "method": "GET",
+      "url": "https://api.github.com/orgs/test-org/organization-roles?",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "W/\"de97a5dc7a52af1993e160a1238860aea78ad0fa46750f7e5b2f7804438c0613\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4869"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110073"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "131"
+        ]
+      },
+      "body": {
+        "total_count": 10,
+        "roles": [
+          {
+            "id": 8136,
+            "name": "all_repo_admin",
+            "description": "Grants admin access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2023-06-29T16:47:29Z",
+            "updated_at": "2023-06-29T16:47:29Z",
+            "source": "Predefined",
+            "base_role": "admin"
+          },
+          {
+            "id": 8135,
+            "name": "all_repo_maintain",
+            "description": "Grants maintenance access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2023-06-29T16:47:29Z",
+            "updated_at": "2023-06-29T16:47:29Z",
+            "source": "Predefined",
+            "base_role": "maintain"
+          },
+          {
+            "id": 900001,
+            "name": "all_repo_moderate",
+            "description": "Grants Moderate access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2026-11-05T23:09:44Z",
+            "updated_at": "2026-11-05T23:09:44Z",
+            "source": "Predefined",
+            "base_role": "moderate"
+          },
+          {
+            "id": 8132,
+            "name": "all_repo_read",
+            "description": "Grants read access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2023-06-29T16:47:29Z",
+            "updated_at": "2023-06-29T16:47:29Z",
+            "source": "Predefined",
+            "base_role": "read"
+          },
+          {
+            "id": 8133,
+            "name": "all_repo_triage",
+            "description": "Grants triage access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2023-06-29T16:47:29Z",
+            "updated_at": "2023-06-29T16:47:29Z",
+            "source": "Predefined",
+            "base_role": "triage"
+          },
+          {
+            "id": 8134,
+            "name": "all_repo_write",
+            "description": "Grants write access to all repositories in the organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2023-06-29T16:47:29Z",
+            "updated_at": "2023-06-29T16:47:29Z",
+            "source": "Predefined",
+            "base_role": "write"
+          },
+          {
+            "id": 33679,
+            "name": "app_manager",
+            "description": "Grants the ability to manage all GitHub Apps owned by an organization.",
+            "permissions": [],
+            "organization": null,
+            "created_at": "2025-02-11T14:55:18Z",
+            "updated_at": "2025-02-11T14:55:18Z",
+            "source": "Predefined",
+            "base_role": null
+          },
+          {
+            "id": 26237,
+            "name": "ci_cd_admin",
+            "description": "Grants admin access to manage Actions policies, runners, runner groups, network configurations, secrets, variables, and usage metrics for an organization.",
+            "permissions": [
+              "read_organization_actions_usage_metrics",
+              "write_organization_actions_secrets",
+              "write_organization_actions_settings",
+              "write_organization_actions_variables",
+              "write_organization_network_configurations",
+              "write_organization_runner_custom_images",
+              "write_organization_runners_and_runner_groups"
+            ],
+            "organization": null,
+            "created_at": "2024-09-24T17:57:43Z",
+            "updated_at": "2024-09-24T17:57:43Z",
+            "source": "Predefined",
+            "base_role": null
+          },
+          {
+            "id": 82849,
+            "name": "open_source_license_manager",
+            "description": "Grants the ability to review open-source license compliance closure requests and update repository license policies.",
+            "permissions": [
+              "review_license_compliance_closure_requests",
+              "view_license_compliance_closure_requests",
+              "view_repository_license_policy"
+            ],
+            "organization": null,
+            "created_at": "2026-06-05T15:17:33Z",
+            "updated_at": "2026-06-05T15:17:33Z",
+            "source": "Predefined",
+            "base_role": "read"
+          },
+          {
+            "id": 138,
+            "name": "security_manager",
+            "description": "Grants the ability to manage security policies, security alerts, and security configurations for an organization and all its repositories.",
+            "permissions": [
+              "delete_alerts_code_scanning",
+              "org_bypass_code_scanning_dismissal_requests",
+              "org_bypass_dependabot_alert_dismissal_requests",
+              "org_bypass_secret_scanning_closure_requests",
+              "org_review_and_manage_secret_scanning_bypass_requests",
+              "org_review_and_manage_secret_scanning_closure_requests",
+              "publish_repository_advisories",
+              "read_code_quality",
+              "read_code_scanning",
+              "read_repository_advisories",
+              "resolve_dependabot_alerts",
+              "resolve_secret_scanning_alerts",
+              "review_org_code_scanning_dismissal_requests",
+              "review_org_dependabot_alert_dismissal_requests",
+              "triage_repository_advisories",
+              "view_dependabot_alerts",
+              "view_org_code_scanning_dismissal_requests",
+              "view_org_dependabot_alert_dismissal_requests",
+              "view_secret_scanning_alerts",
+              "write_code_quality",
+              "write_code_scanning",
+              "write_repository_advisories"
+            ],
+            "organization": null,
+            "created_at": "2021-09-10T20:03:57Z",
+            "updated_at": "2024-05-15T23:50:27Z",
+            "source": "Predefined",
+            "base_role": "read"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "github.org_role_users.list",
+      "method": "GET",
+      "url": "https://api.github.com/orgs/test-org/organization-roles/8136/users?per_page=100",
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Etag": [
+          "\"04060ceaff593d0fa24e4c49ae2c6e6ef34325ae83ba347dfe180941e20396a8\""
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4868"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110073"
+        ],
+        "X-Ratelimit-Resource": [
+          "core"
+        ],
+        "X-Ratelimit-Used": [
+          "132"
+        ]
+      },
+      "body": []
+    },
+    {
+      "operation": "github.saml_identities.list",
+      "method": "POST",
+      "url": "https://api.github.com/graphql?",
+      "request_body": {
+        "query": "query($cursor:String$org:String!){organization(login: $org){samlIdentityProvider{externalIdentities(first: 100, after: $cursor, membersOnly: true){nodes{samlIdentity{nameId},scimIdentity{groups},user{login}},pageInfo{hasNextPage,endCursor}}}}}",
+        "variables": {
+          "cursor": null,
+          "org": "test-org"
+        }
+      },
+      "status": 200,
+      "header": {
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "X-Ratelimit-Limit": [
+          "5000"
+        ],
+        "X-Ratelimit-Remaining": [
+          "4998"
+        ],
+        "X-Ratelimit-Reset": [
+          "1796110090"
+        ],
+        "X-Ratelimit-Resource": [
+          "graphql"
+        ],
+        "X-Ratelimit-Used": [
+          "2"
+        ]
+      },
+      "body": {
+        "data": {
+          "organization": {
+            "samlIdentityProvider": null
+          }
+        }
+      }
     }
   ]
 }

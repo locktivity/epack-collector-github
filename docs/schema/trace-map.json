@@ -5193,6 +5193,9 @@
         ]
       },
       "/apps/per_installation/*/permissions/organization_custom_org_roles": {
+        "operations": [
+          "github.org_installations.list"
+        ],
         "code": [
           {
             "role": "condition",
@@ -5246,6 +5249,9 @@
             "role": "input",
             "line": "internal/github/surfaces.go:1230"
           }
+        ],
+        "gaps": [
+          "internal/collector/surface_collectors.go:611"
         ]
       },
       "/apps/per_installation/*/permissions/organization_hooks": {

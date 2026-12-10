@@ -166,20 +166,23 @@ var simUnrecorded = map[string]string{
 	"github.org_installations.list installations[].suspended_at: type":                                                "the sandboxes have no suspended App",
 	"github.installation_token.create permissions.members: missing field":                                             "the sandboxes' App has Members",
 	"github.org_installations.list installations[].permissions.members: missing field":                                "the sandboxes' App has Members",
+	"github.installation_token.create permissions.organization_custom_org_roles: missing field":                       "the sandboxes' App has Custom organization roles",
+	"github.org_installations.list installations[].permissions.organization_custom_org_roles: missing field":          "the sandboxes' App has Custom organization roles",
 	"github.installation_token.create permissions.organization_administration: missing field":                         "the sandboxes' App has Organization administration",
 	"github.member_names.list data.organization.membersWithRole: type":                                                "the sandboxes' App has Members, without which GitHub answers FORBIDDEN with null data",
+	"github.saml_identities.list data.organization.samlIdentityProvider: type":                                        simNoSAML,
+	"github.saml_identities.list data.organization.samlIdentityProvider.externalIdentities: unrecorded field":         simNoSAML,
+	"github.saml_identities.list data.organization.samlIdentityProvider: missing field":                               "the sandboxes' App has Members, without which GitHub answers FORBIDDEN with null data",
+	"github.saml_identities.list data.organization.samlIdentityProvider/externalIdentities: unrecorded field":         "the sandboxes' App has Members, without which GitHub answers FORBIDDEN with null data",
+	"github.saml_identities.list errors: unrecorded field":                                                            "the sandboxes' App has Members, without which GitHub answers FORBIDDEN",
+	"github.org_role_users.list []: unrecorded field":                                                                 "no sandbox member holds all_repo_admin; each holder follows GitHub's API reference",
 	"github.member_names.list errors: unrecorded field":                                                               "the sandboxes' App has Members, without which GitHub answers FORBIDDEN",
 	"github.audit_log.list: unrecorded operation":                                                                     "the sandboxes have no GitHub Enterprise Cloud, which the audit log and SAML single sign-on need, so the recordings hold only the 404",
 	"github.outside_collaborators_2fa_disabled.list: unrecorded operation":                                            "the sandboxes have no outside collaborators, so the collector never lists those without two-factor authentication",
-	"github.saml_identities.list: unrecorded operation":                                                               "the sandboxes were recorded before the collector read SAML identities, and kitRecordingAnswers answers github-noncompliant's",
-	"github.org_roles.list: unrecorded operation":                                                                     simRolesUnrecorded,
-	"github.org_role_users.list: unrecorded operation":                                                                simRolesUnrecorded,
-	"github.installation_token.create permissions.organization_custom_org_roles: unrecorded field":                    "the sandboxes' App lacks Custom organization roles",
-	"github.org_installations.list installations[].permissions.organization_custom_org_roles: unrecorded field":       "the sandboxes' App lacks Custom organization roles",
 }
 
-// simRolesUnrecorded is why the recordings hold no organization roles.
-const simRolesUnrecorded = "the sandboxes were recorded before the collector read organization roles, and their App lacks Custom organization roles, which the list of roles needs; the bodies follow GitHub's API reference"
+// simNoSAML is why the recordings hold no SAML identities.
+const simNoSAML = "the sandboxes have no GitHub Enterprise Cloud, which SAML single sign-on needs, so the recordings hold only a null provider; the identities follow GitHub's GraphQL reference"
 
 func init() {
 	for _, field := range simOwnerOnly {
@@ -201,13 +204,6 @@ var simHiddenClassic = simulate.Same(simulate.Gap,
 	"/branch_protection/approving_reviews_pct", "/branch_protection/approving_reviews_repository_count",
 	"/branch_protection/status_checks_pct", "/branch_protection/status_checks_repository_count",
 	"/branch_protection/signed_commits_pct", "/branch_protection/signed_commits_repository_count")
-
-// simAdminsWithoutRoles are the differences when the collector app lacks
-// Custom organization roles, as the sandboxes' does, below the admin base
-// permission.
-var simAdminsWithoutRoles = simulate.Same(simulate.Gap,
-	"permission_denied: lists.go readRoleAdmins and access.go countPeople, below the admin base permission, since a member can be an admin through an organization role, and listing the roles needs Custom organization roles, which the sandboxes' App lacks",
-	simAdminPointers...)
 
 // simAdminPointers are the admin values an organization role can change.
 var simAdminPointers = []string{
@@ -240,7 +236,6 @@ var simStanding = simulate.Same(simulate.Definition,
 		"access-posture:/sign_in/sso_required"),
 	simulate.Same(simulate.Gap, "unsupported: access.go toAccessPosture, since member records carry no sign-in time",
 		"access-posture:/members/inactive_member_count", "access-posture:/members/inactive_pct"),
-	simAdminsWithoutRoles,
 	simulate.Same(simulate.Gap, "permission_denied: access.go accessCredentials, when the collector app lacks Personal access tokens, as the sandboxes' does",
 		"access-posture:/credentials/credentials_present", "access-posture:/credentials/credential_count",
 		"access-posture:/credentials/never_expiring_credential_count", "access-posture:/credentials/never_expiring_pct",
@@ -341,12 +336,11 @@ func withPermission(base *roster.Roster, permissions ...string) *roster.Roster {
 	return r
 }
 
-// withOrgRole gives the collector app Custom organization roles, and the
-// account key one of the organization roles GitHub predefines, through a
+// withOrgRole gives the account key one of the organization roles GitHub predefines, through a
 // team when team is set. All-repository admin maps to admin, and the
 // others to none.
 func withOrgRole(base *roster.Roster, key, role, team string) *roster.Roster {
-	r := withPermission(base, "organization_custom_org_roles")
+	r := base.Clone()
 	r.Terms.Roles = maps.Clone(r.Terms.Roles)
 	for _, predefined := range simOrgRoles {
 		r.Terms.Roles[predefined.name] = roster.RoleNone
@@ -621,6 +615,13 @@ var simRecordingVocabulary = []string{
 // differ from its recording, with why each is left.
 var simRecordingKnown = map[string]map[string]string{
 	"github-compliant": {
+		"GET api.github.com/orgs/test-org/organization-roles roles[].base_role: type (recorded null or string, simulated string)":                                                 simOtherRoles,
+		"GET api.github.com/orgs/test-org/organization-roles roles[].permissions[]: missing (recorded string, simulated nothing)":                                                 simOtherRoles,
+		"GET api.github.com/orgs/test-org/installations?per_page=100 installations[].permissions.actions: extra (recorded nothing, simulated string)":                             simTrustApp,
+		"GET api.github.com/orgs/test-org/installations?per_page=100 installations[].permissions.organization_hooks: extra (recorded nothing, simulated string)":                  simTrustApp,
+		"GET api.github.com/orgs/test-org/installations?per_page=100 installations[].permissions.organization_secrets: extra (recorded nothing, simulated string)":                simTrustApp,
+		"GET api.github.com/orgs/test-org/installations?per_page=100 installations[].permissions.organization_self_hosted_runners: extra (recorded nothing, simulated string)":    simTrustApp,
+		"GET api.github.com/orgs/test-org/installations?per_page=100 installations[].permissions.repository_hooks: extra (recorded nothing, simulated string)":                    simTrustApp,
 		"POST api.github.com/app/installations/78901234/access_tokens permissions.actions: extra (recorded nothing, simulated string)":                                            simTrustApp,
 		"POST api.github.com/app/installations/78901234/access_tokens permissions.organization_hooks: extra (recorded nothing, simulated string)":                                 simTrustApp,
 		"POST api.github.com/app/installations/78901234/access_tokens permissions.organization_secrets: extra (recorded nothing, simulated string)":                               simTrustApp,
@@ -629,6 +630,8 @@ var simRecordingKnown = map[string]map[string]string{
 		"POST api.github.com/graphql?operation=github.repositories.list data.organization.repositories.nodes[].primaryLanguage: type (recorded null or object, simulated object)": simLanguage,
 	},
 	"github-noncompliant": {
+		"GET api.github.com/orgs/test-org/organization-roles roles[].base_role: type (recorded null or string, simulated string)":                                                 simOtherRoles,
+		"GET api.github.com/orgs/test-org/organization-roles roles[].permissions[]: missing (recorded string, simulated nothing)":                                                 simOtherRoles,
 		"GET api.github.com/installation/repositories?per_page=100 repositories[].language: type (recorded null or string, simulated string)":                                     simLanguage,
 		"POST api.github.com/graphql?operation=github.repositories.list data.organization.repositories.nodes[].primaryLanguage: type (recorded null or object, simulated object)": simLanguage,
 		"GET api.github.com/repos/test-org/ruleset-pr-no-approvals/code-scanning/analyses?per_page=1: status (recorded 200, simulated 404)":                                       simWorkflowScan,
@@ -645,6 +648,7 @@ var simRecordingKnown = map[string]map[string]string{
 
 const (
 	simTrustApp     = "github-compliant's App has the trust-level permissions (its checklist step 6), and the simulator's App the audit-level ones, since the roster doesn't list them"
+	simOtherRoles   = "the simulator answers only the predefined roles that grant a repository role on every repository; GitHub also predefines roles such as app_manager and ci_cd_admin, which have permissions and no base role"
 	simLanguage     = "each simulated repository copies a recorded one that has a language, and the roster doesn't say which repositories have none"
 	simWorkflowScan = "ruleset-pr-no-approvals scans with a CodeQL workflow (checklist step 5), and the sandbox's roster gives code scanning as configured without saying how, so the simulator answers with default setup"
 )
