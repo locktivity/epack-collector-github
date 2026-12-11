@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   collector:
-    uses: locktivity/epack/.github/workflows/collector-ci.yaml@c8c4a1cf64b394fc1c6b5008cc62c4f3ad7d715c # v0.14.2
+    uses: locktivity/epack/.github/workflows/collector-ci.yaml@c5b848ecb124f794ca08a588b48b8d1e930c48cd # v0.14.3
     with:
       name: github
       # The simulated organizations' runs take the race suite past Go's
