@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   collector:
-    uses: locktivity/epack/.github/workflows/collector-ci.yaml@c5b848ecb124f794ca08a588b48b8d1e930c48cd # v0.14.3
+    uses: locktivity/epack/.github/workflows/collector-ci.yaml@08371bb3340e40d36be8e20740354542f38ced87 # main, evidence-diff reuses the test job
     with:
       name: github
       # The simulated organizations' runs take the race suite past Go's
