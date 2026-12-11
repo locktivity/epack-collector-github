@@ -6,7 +6,7 @@ toolchain go1.27.5
 
 require (
 	github.com/bradleyfalzon/ghinstallation/v2 v2.19.0
-	github.com/locktivity/epack v0.14.2
+	github.com/locktivity/epack v0.14.3
 	golang.org/x/oauth2 v0.38.0
 )
 

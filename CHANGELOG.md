@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The collector is built on epack v0.14.2.
+- The collector is built on epack v0.14.3.
 
 ## v0.4.11
 
