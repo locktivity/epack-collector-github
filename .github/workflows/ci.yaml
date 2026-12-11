@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   collector:
-    uses: locktivity/epack/.github/workflows/collector-ci.yaml@5be0f40de62566d9141a612583c0bd783aefe160 # main, reuses a passed run for a release
+    uses: locktivity/epack/.github/workflows/collector-ci.yaml@c8c4a1cf64b394fc1c6b5008cc62c4f3ad7d715c # v0.14.2
     with:
       name: github
       # The simulated organizations' runs take the race suite past Go's

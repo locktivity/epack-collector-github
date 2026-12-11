@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The collector is built on epack v0.14.2.
+
 ## v0.4.11
 
 - The collector is built on Go 1.27.5.
