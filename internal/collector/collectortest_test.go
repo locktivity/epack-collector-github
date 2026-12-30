@@ -57,6 +57,10 @@ var kitOperations = []string{
 	"github.saml_identities.list",
 	"github.org_roles.list",
 	"github.org_role_users.list",
+	"github.teams.list",
+	"github.team_members.list",
+	"github.team_repositories.list",
+	"github.direct_collaborators.list",
 }
 
 // kitResultPath is where the kit's runs write their collector result.
@@ -84,6 +88,7 @@ var kitSteps = [][2]string{
 	{"tokens", "Fine-grained personal access tokens"},
 	{"members", "Members and outside collaborators"},
 	{"sso", "SAML single sign-on"},
+	{"repository_access", "Teams and repository access"},
 }
 
 // kitTrustSteps are a trust-level run's steps in order, when it collects
@@ -273,6 +278,31 @@ func kitSuite() collectortest.Suite {
 					"/members/per_member/1/saml_name_id":                        "bob@idp.example.com",
 					"/members/per_member/2/saml_name_id":                        collectortest.Absent,
 					"/members/per_member/2/two_factor_enabled":                  true,
+					// bob is on the parent team through its child team, and
+					// platform's access to the excluded sandbox-test is left
+					// out. The outside collaborator carol was added to one
+					// repository. The Auditor role has no repository role.
+					"/repository_access/team_count":                           2,
+					"/repository_access/per_team/0/slug":                      "engineering",
+					"/repository_access/per_team/0/parent":                    collectortest.Absent,
+					"/repository_access/per_team/0/members/1/login":           "bob",
+					"/repository_access/per_team/0/members/1/inherited":       true,
+					"/repository_access/per_team/0/repositories":              []any{},
+					"/repository_access/per_team/1/parent":                    "engineering",
+					"/repository_access/per_team/1/members/0/role":            "maintainer",
+					"/repository_access/per_team/1/repositories/0/repository": kitOrg + "/repo-ruleset",
+					"/repository_access/per_team/1/repositories/0/role":       "write",
+					"/repository_access/per_team/1/repositories/1":            collectortest.Absent,
+					"/repository_access/direct_collaborator_count":            1,
+					"/repository_access/direct_collaborators/0/repository":    kitOrg + "/classic-only",
+					"/repository_access/direct_collaborators/0/login":         "carol",
+					"/repository_access/direct_collaborators/0/role":          "Release manager",
+					"/repository_access/organization_roles/0/name":            "all_repo_admin",
+					"/repository_access/organization_roles/0/holders":         []any{"bob"},
+					"/repository_access/organization_roles/1/base_role":       "write",
+					"/repository_access/organization_roles/1/holders":         []any{},
+					"/repository_access/organization_roles/2":                 collectortest.Absent,
+					"/repository_access/truncated":                            collectortest.Absent,
 				}, AccessPath: kitCleanAccess(), VulnPath: kitCleanVulns(), kitResultPath: kitStepPins()},
 			},
 			{
@@ -554,6 +584,9 @@ func kitPopulations() []collectortest.Population {
 		{Operation: "github.org_members_2fa_disabled.list", List: "/", Reason: kitRecorded("An organization whose members all have two-factor authentication lists none")},
 		{Operation: "github.outside_collaborators.list", List: "/", Reason: kitRecorded("An organization with no outside collaborators lists none")},
 		{Operation: "github.org_personal_access_tokens.list", List: "/", Reason: "An organization that has approved no fine-grained token lists none: https://docs.github.com/rest/orgs/personal-access-tokens#list-fine-grained-personal-access-tokens-with-access-to-organization-resources"},
+		{Operation: "github.teams.list", List: "/", Reason: "The list holds the organization's teams, so an organization with none lists none: https://docs.github.com/rest/teams/teams#list-teams"},
+		{Operation: "github.team_members.list", List: "/", Reason: "A team can have no members: https://docs.github.com/rest/teams/members#list-team-members"},
+		{Operation: "github.direct_collaborators.list", List: "/", Reason: "With affiliation=direct the list holds the people added to the repository themselves, so a repository that reaches everyone through teams, organization roles or the base permission lists none: https://docs.github.com/rest/collaborators/collaborators#list-repository-collaborators"},
 		{Operation: "github.org_role_users.list", List: "/", Reason: "The list holds the organization members assigned the role, and a member who holds it through a team, so a role no one was assigned lists none: https://docs.github.com/rest/orgs/organization-roles#list-users-that-are-assigned-to-an-organization-role"},
 		{Operation: "github.repositories.list", List: "/data/organization/repositories/nodes", Reason: "An organization with no repositories lists none: Organization.repositories in https://docs.github.com/graphql/reference/repos"},
 		{Operation: "github.rulesets.get", List: "/bypass_actors", Reason: "A ruleset whose bypass list is empty lets no one bypass it. GitHub returns the list only to a caller with write access to the ruleset: https://docs.github.com/rest/repos/rules#get-a-repository-ruleset"},

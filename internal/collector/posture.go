@@ -79,6 +79,8 @@ type OrgPosture struct {
 	Apps         *Apps         `json:"apps,omitempty"`
 	Tokens       *Tokens       `json:"tokens,omitempty"`
 
+	RepositoryAccess *RepositoryAccess `json:"repository_access,omitempty"`
+
 	// access and vulns are the normalized access-posture and vuln-scanning
 	// artifacts, nil when the run does not write them.
 	access *AccessPosture

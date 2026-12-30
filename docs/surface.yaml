@@ -17,13 +17,14 @@ scope:
 # or more not_collected items into a sentence a buyer needs; the coverage
 # reference holds every item.
 overview:
-  - title: Teams and repository permissions
+  - title: Custom role definitions and pending access
     says: >-
-      Teams, their members and the repositories they can reach, each
-      repository's collaborators and their permission, and custom roles. The
-      collector counts members, administrators and outside collaborators for
-      the organization as a whole.
-    items: [Teams, Repository collaborators and roles]
+      What each custom repository role allows, invitations to a team or
+      repository that have not been accepted, and the identity provider groups
+      connected to teams. The collector reads the teams with their members and
+      repositories, the people added to each repository, and who holds each
+      organization role that covers every repository.
+    items: [Team invitations and identity provider groups, Custom repository roles and pending repository invitations]
   - title: Actions configuration and other secrets
     says: >-
       Which actions the organization allows, the default permissions of the
@@ -64,21 +65,20 @@ not_collected:
       secrets and variables, and private registry configurations. The collector
       lists the organization's Actions secrets by name.
     categories: [actions/secrets, actions/variables, codespaces/organization-secrets, codespaces/repository-secrets, codespaces/secrets, dependabot/secrets, agents/secrets, agents/variables, private-registries/organization-configurations]
-  - title: Teams
+  - title: Team invitations and identity provider groups
     says: >-
-      Teams, their members and maintainers, the repositories each team can reach
-      and with what permission, and the identity provider groups connected to
-      teams. The collector counts members, administrators and outside
-      collaborators for the organization as a whole.
+      Pending invitations to a team, and the identity provider groups connected
+      to teams. The collector reads each team's members, maintainers, parent
+      team, and in-scope repositories with its role on each.
     categories: [teams/teams, teams/members, teams/external-groups, teams/team-sync]
     operations: [repos/list-teams]
-  - title: Repository collaborators and roles
+  - title: Custom repository roles and pending repository invitations
     says: >-
-      Each repository's collaborators and their permission, pending repository
-      invitations, custom repository roles, and the organization roles not
-      based on admin with who holds them. The collector reads organization
-      members, administrators, outside collaborators, pending organization
-      invitations, and the holders of each organization role based on admin.
+      The permissions in each custom repository role, invitations to a
+      repository that have not been accepted, and organization roles with no
+      repository role, such as one that manages GitHub Apps. The collector
+      reads the people added to each repository with their role, and the
+      holders of each organization role that covers every repository.
     categories: [collaborators/collaborators, collaborators/invitations, orgs/custom-roles, orgs/organization-roles]
   - title: Code security configurations
     says: >-

@@ -10,7 +10,7 @@ much detail it gathers. There are three levels, and they are cumulative:
 | Level | Question it answers | What's in the artifact |
 |---|---|---|
 | `trust` (default) | Are controls operating effectively? | Organization-level pass/fail and percentage signals only. No repository names, member names, configurations, or findings. |
-| `audit` | Can a reviewer independently verify the controls? | Per-repo configuration and rule detail, member and repository inventories, open security-finding counts, organization access-control settings, CODEOWNERS presence, and deployment-environment protection detail. Members have their two-factor status, and each webhook, deploy key, runner, installed App, and fine-grained token has a row. |
+| `audit` | Can a reviewer independently verify the controls? | Per-repo configuration and rule detail, member and repository inventories, open security-finding counts, organization access-control settings, CODEOWNERS presence, and deployment-environment protection detail. Members have their two-factor status, and each webhook, deploy key, runner, installed App, and fine-grained token has a row. So does each team, with its members and repositories, and each person added to a repository directly. |
 | `internal` | Can someone investigate and remediate issues? | Each member's last activity, when each deploy key and token was last used, full security-finding inventories, CODEOWNERS content hashes, and a seven-day audit-log slice. |
 
 ## Configuration
@@ -194,6 +194,34 @@ reads some of the same lists for that file alone, as
   GitHub's list of outside collaborators without it.
 - **internal**: each member row gains last activity.
 
+### Repository access (`repository_access`)
+
+- **trust**: omitted.
+- **audit**: the ways a person gets access to an in-scope repository besides
+  owning the organization.
+  - `per_team[]`: slug, name, parent team, members (login, team role, and
+    whether they are listed through a child team), and the in-scope
+    repositories the team can use, with its role on each.
+  - `direct_collaborators[]`: each person added to a repository directly, member
+    or outside collaborator, with the repository and their role. GitHub gives
+    the person's highest role on the repository from any source, so an owner
+    added to one has `admin`.
+  - `organization_roles[]`: each organization role that gives its holders a
+    repository role on every repository, such as All-repository read, with
+    that role and the holders' logins.
+  - `team_count` and `direct_collaborator_count`.
+- **internal**: no additions.
+
+Every member also has the organization's base permission on every repository,
+which is `access_control.default_repository_permission`, and an owner has admin.
+To list one person's access, combine those with the rows above that name them.
+
+Teams' repositories that the patterns leave out of scope are not listed. A
+team whose members or repositories cannot be read has `null` for that list,
+with a gap. When any in-scope repository's direct collaborators cannot be
+read, the rows and their count are left out, with a gap that says how many
+repositories were not read.
+
 ### Repositories (`repositories`)
 
 - **trust**: omitted.
@@ -290,6 +318,8 @@ per-collector size limit:
 |---|---|---|
 | Repositories | 5,000 | private first, then most-recently-pushed |
 | Members | 10,000 | role rank (owner first), then login ascending |
+| Teams | 5,000 | slug ascending |
+| Direct collaborators | 10,000 | admins first, then repository, then login |
 | Environments | 5,000 | reviewer-gated first, then repository, then name |
 | Security findings | 5,000 per type, per repo | severity descending, then created-at |
 | Audit log | 5,000 events | API order, most recent first |
@@ -306,9 +336,12 @@ schema's `x-epack-null` saying why, and the rows read are flagged `truncated`:
 
 | List | Read cap |
 |---|---|
-| Members, owners, outside collaborators, the members and outside collaborators without two-factor authentication, and the holders of each organization role based on admin | 50,000 logins per list |
+| Members, owners, outside collaborators, the members and outside collaborators without two-factor authentication, and the holders of each organization role with a repository role | 50,000 logins per list |
 | SAML identities | 50,000 |
 | Webhooks | 200 per list: the organization's, and each repository's |
+| Teams | 10,000 |
+| A team's members, and a team's repositories | 5,000 per team |
+| Direct collaborators | 5,000 per repository |
 | Deploy keys | 1,000 per repository |
 | Fine-grained token grants | 5,000 |
 | Security alerts | 5,001 per type, per repo |

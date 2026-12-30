@@ -7,6 +7,18 @@
     "owner": {"kind": "member", "enabled": true, "roles": ["admin"], "mfa": "two_factor", "logins": "password"}
   },
   "unsettled": {"owner": ["signed_in"]},
+  "groups": {
+    "release-managers": {
+      "members": [],
+      "repositories": {"classic-pr-required": "maintain", "scratch-notes": "write"},
+      "case": "terraform/teams.tf. Team with a repository in scope, one the exclude pattern leaves out, and no member but its child team's."
+    },
+    "release-oncall": {
+      "members": ["owner"],
+      "parent": "release-managers",
+      "case": "terraform/teams.tf. Team nested under release-managers, whose repositories it has. An owner is always a team's maintainer."
+    }
+  },
   "apps": {
     "collector": {"enabled": true, "publisher": "this_organization", "registered": "checklist.md step 8, only on this account"}
   },

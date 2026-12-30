@@ -14,7 +14,8 @@ See [docs/](docs/) for detailed documentation.
 - **Vulnerability scanning**: Dependabot, code scanning, and secret scanning coverage, with open alerts by severity and the overdue ones
 
 At `audit` and `internal` levels the collector also gathers per-repo
-configuration, member and repository inventories, security-finding inventories,
+configuration, member and repository inventories, teams and repository
+access, security-finding inventories,
 CODEOWNERS, webhooks, deploy keys, Actions runners, deployment environments,
 installed GitHub Apps, fine-grained token grants, and a security-relevant
 audit-log slice. See [Collection levels](#collection-levels).
@@ -31,7 +32,8 @@ cumulative. The level it ran at is stamped on the output as
 - **audit**: adds per-repo configuration and rule details, member and repository
   inventories with each member's 2FA status, open security-finding counts,
   CODEOWNERS presence, deployment-environment protection detail, and a row per
-  webhook, deploy key, runner, installed App, and token.
+  webhook, deploy key, runner, installed App, and token. Lists each team's
+  members and repositories, and the people added to each repository directly.
 - **internal**: adds each member's last activity, when each deploy key and
   token was last used, full security-finding inventories, CODEOWNERS content
   hashes, and a seven-day audit-log slice.

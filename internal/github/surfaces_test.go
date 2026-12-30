@@ -207,6 +207,22 @@ func TestListsAtTheCapSayTheyMayHoldMore(t *testing.T) {
 			grants, more, err := c.ListOrgPATs(ctx, "org")
 			return len(grants), more, err
 		}},
+		{"teams", `{"slug":"platform","name":"Platform","parent":null}`, InventoryFetchCap, func(c *Client) (int, bool, error) {
+			teams, more, err := c.ListTeams(ctx, "org")
+			return len(teams), more, err
+		}},
+		{"team members", `{"login":"someone","role":"member","inherited":false}`, AccessFetchCap, func(c *Client) (int, bool, error) {
+			members, more, err := c.ListTeamMembers(ctx, "org", "platform")
+			return len(members), more, err
+		}},
+		{"team repositories", `{"full_name":"org/repo","role_name":"write"}`, AccessFetchCap, func(c *Client) (int, bool, error) {
+			repos, more, err := c.ListTeamRepositories(ctx, "org", "platform")
+			return len(repos), more, err
+		}},
+		{"direct collaborators", `{"login":"someone","role_name":"admin"}`, AccessFetchCap, func(c *Client) (int, bool, error) {
+			people, more, err := c.ListDirectCollaborators(ctx, "org", "repo")
+			return len(people), more, err
+		}},
 		{"organization role holders", `{"login":"someone","assignment":"direct"}`, MemberFetchCap, func(c *Client) (int, bool, error) {
 			logins, more, err := c.ListOrgRoleUsers(ctx, "org", 8136)
 			return len(logins), more, err
@@ -323,17 +339,18 @@ func TestListOrgRolesReadsEachBaseRole(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := []OrgRole{{ID: 8136, BaseRole: "admin"}, {ID: 1001}, {ID: 1002}}
+	want := []OrgRole{{ID: 8136, Name: "all_repo_admin", BaseRole: "admin"}, {ID: 1001, Name: "Auditor"}, {ID: 1002, Name: "Custom Role Manager"}}
 	if !slices.Equal(roles, want) {
 		t.Errorf("roles = %+v, want %+v", roles, want)
 	}
 }
 
 // GitHub's list of roles has no pages, so an answer with fewer roles than
-// its total_count, or a role with no id, is invalid.
+// its total_count, or a role with no id or name, is invalid.
 func TestListOrgRolesNeedsEveryRole(t *testing.T) {
 	for _, body := range []string{
-		`{"total_count":2,"roles":[{"id":1,"base_role":"read"}]}`,
+		`{"total_count":2,"roles":[{"id":1,"name":"Reader","base_role":"read"}]}`,
+		`{"total_count":1,"roles":[{"id":1,"base_role":"read"}]}`,
 		`{"total_count":1,"roles":[{"name":"Auditor","base_role":null}]}`,
 		`{"total_count":1,"roles":[]}`,
 		`{"roles":[]}`,

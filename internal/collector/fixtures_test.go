@@ -510,6 +510,7 @@ func kitAuditResponses() []collectortest.Response {
 		{URL: kitOrgURL("/invitations?per_page=100"), Body: `[{"id":1,"login":"dana"}]`},
 		kitOrgRolesResponse(kitOrgRoles()...),
 		kitRoleHoldersResponse(kitAdminRoleID, kitRoleHolder("bob", "direct")),
+		kitRoleHoldersResponse(kitWriteRoleID),
 		{URL: kitAPI + "/users/carol", Body: `{"login":"carol","name":"Carol Chen"}`},
 		{Operation: "github.member_names.list", Method: http.MethodPost, URL: kitGraphQL, Body: kitJSON(map[string]any{"data": map[string]any{"organization": map[string]any{
 			"membersWithRole": map[string]any{
@@ -518,7 +519,46 @@ func kitAuditResponses() []collectortest.Response {
 			},
 		}}})},
 	}
-	return append(responses, kitSAMLPages()...)
+	return append(append(responses, kitSAMLPages()...), kitRepositoryAccessResponses()...)
+}
+
+// kitRepositoryAccessResponses answer the reads of the teams and of who was
+// added to each repository. The platform team is nested under engineering
+// and has bob as its maintainer, so GitHub lists bob on engineering too. The
+// outside collaborator carol was added to classic-only with a custom role.
+func kitRepositoryAccessResponses() []collectortest.Response {
+	team := func(slug, name string, parent any) map[string]any {
+		return map[string]any{"slug": slug, "name": name, "parent": parent, "type": "organization", "privacy": "closed", "permission": "pull"}
+	}
+	member := func(login, role string, inherited bool) map[string]any {
+		return map[string]any{"login": login, "type": "User", "role": role, "inherited": inherited}
+	}
+	repo := func(name, role string) map[string]any {
+		return map[string]any{"name": name, "full_name": kitOrg + "/" + name, "role_name": role}
+	}
+	engineering := team("engineering", "Engineering", nil)
+	responses := []collectortest.Response{
+		{URL: kitOrgURL("/teams?per_page=100"), Body: kitJSON([]any{engineering, team("platform", "Platform", engineering)})},
+		{URL: kitOrgURL("/teams/engineering/members?per_page=100"), Header: kitNextPage("/organizations/1/team/1/members"),
+			Body: kitJSON([]any{member("alice", "maintainer", false)})},
+		{URL: kitAPI + "/organizations/1/team/1/members?per_page=100&page=2", Body: kitJSON([]any{member("bob", "member", true)})},
+		{URL: kitOrgURL("/teams/platform/members?per_page=100"), Body: kitJSON([]any{member("bob", "maintainer", false)})},
+		{URL: kitOrgURL("/teams/engineering/repos?per_page=100"), Body: `[]`},
+		{URL: kitOrgURL("/teams/platform/repos?per_page=100"), Body: kitJSON([]any{repo("repo-ruleset", "write"), repo("sandbox-test", "admin")})},
+	}
+	for _, name := range kitIncluded {
+		people := []any{}
+		if name == "classic-only" {
+			people = append(people, map[string]any{"login": "carol", "type": "User", "role_name": "Release manager"})
+		}
+		responses = append(responses, collectortest.Response{URL: kitDirectURL(name), Body: kitJSON(people)})
+	}
+	return responses
+}
+
+// kitDirectURL lists the people added to a repository themselves.
+func kitDirectURL(repo string) string {
+	return kitRepoURL(repo, "/collaborators?affiliation=direct&per_page=100")
 }
 
 // codeownersMaxBytesForKit sits at the hashing limit, so the sensitivity
@@ -603,6 +643,8 @@ func kitEmptyTenantResponses() []collectortest.Response {
 		{URL: kitOrgURL("/invitations?per_page=100"), Body: `[]`},
 		kitOrgRolesResponse(kitOrgRoles()...),
 		kitRoleHoldersResponse(kitAdminRoleID),
+		kitRoleHoldersResponse(kitWriteRoleID),
+		{URL: kitOrgURL("/teams?per_page=100"), Body: `[]`},
 		{Operation: "github.member_names.list", Method: http.MethodPost, URL: kitGraphQL, Body: kitJSON(map[string]any{"data": map[string]any{"organization": map[string]any{
 			"membersWithRole": map[string]any{"nodes": []any{}, "pageInfo": map[string]any{"hasNextPage": false, "endCursor": nil}},
 		}}})},
@@ -613,6 +655,10 @@ func kitEmptyTenantResponses() []collectortest.Response {
 // kitAdminRoleID is the ID of All-repository admin, the one role of
 // kitOrgRoles based on admin.
 const kitAdminRoleID = 8136
+
+// kitWriteRoleID is the ID of All-repository write, which no one holds in
+// the clean run.
+const kitWriteRoleID = 8134
 
 // kitOrgRole is an organization role as GitHub lists it. A role GitHub
 // predefines belongs to no organization, and a custom one to the kit's.
@@ -636,7 +682,7 @@ func kitOrgRoles() []any {
 	auditor["permissions"] = []any{"read_audit_logs"}
 	return []any{
 		kitOrgRole(kitAdminRoleID, "all_repo_admin", "Predefined", "admin"),
-		kitOrgRole(8134, "all_repo_write", "Predefined", "write"),
+		kitOrgRole(kitWriteRoleID, "all_repo_write", "Predefined", "write"),
 		auditor,
 	}
 }

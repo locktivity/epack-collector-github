@@ -6,7 +6,7 @@
   },
   "audit": {
     "question": "Can a reviewer independently verify the controls?",
-    "summary": "Per-repository configuration and rule detail, member and repository inventories, open security-finding counts, organization access settings, CODEOWNERS presence, and environment protection detail. Each member has their two-factor status, and each webhook, deploy key, self-hosted runner, installed App, and fine-grained token has a row. It also counts audit-log events by category and gives the counts behind each percentage.",
+    "summary": "Per-repository configuration and rule detail, member and repository inventories, open security-finding counts, organization access settings, CODEOWNERS presence, and environment protection detail. Each member has their two-factor status, and each webhook, deploy key, self-hosted runner, installed App, and fine-grained token has a row. Teams are listed with their members and repositories, beside the people added to a repository directly and the holders of roles that cover every repository. It also counts audit-log events by category and gives the counts behind each percentage.",
     "access": ["repository_hooks: read", "organization_hooks: read", "actions: read", "organization_self_hosted_runners: read", "organization_secrets: read"]
   },
   "internal": {

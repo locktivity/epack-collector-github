@@ -683,11 +683,13 @@ func (c *Client) twoFactorDisabled(ctx context.Context, op, path string) (map[st
 	return set, nil
 }
 
-// OrgRole is one of an organization's roles. BaseRole is the repository
+// OrgRole is one of an organization's roles. Name is what GitHub calls it,
+// such as all_repo_admin for All-repository admin. BaseRole is the repository
 // role it grants on every repository, such as admin, or "" for a role with
 // none.
 type OrgRole struct {
 	ID       int64
+	Name     string
 	BaseRole string
 }
 
@@ -698,7 +700,7 @@ type OrgRole struct {
 // invalid. Requires organization_custom_org_roles:read.
 func (c *Client) ListOrgRoles(ctx context.Context, org string) ([]OrgRole, error) {
 	path := fmt.Sprintf("/orgs/%s/organization-roles", org)
-	raw, total, err := c.getPagedTotal(ctx, "github.org_roles.list", path, "roles", InventoryFetchCap, itemCheck("a role", []string{"id"}))
+	raw, total, err := c.getPagedTotal(ctx, "github.org_roles.list", path, "roles", InventoryFetchCap, itemCheck("a role", []string{"id", "name"}))
 	if err != nil {
 		return nil, err
 	}
@@ -709,12 +711,13 @@ func (c *Client) ListOrgRoles(ctx context.Context, org string) ([]OrgRole, error
 	for _, item := range raw {
 		var r struct {
 			ID       int64  `json:"id"`
+			Name     string `json:"name"`
 			BaseRole string `json:"base_role"`
 		}
 		if err := json.Unmarshal(item, &r); err != nil {
 			return nil, fmt.Errorf("%s: decoding role: %w", path, err)
 		}
-		out = append(out, OrgRole{ID: r.ID, BaseRole: r.BaseRole})
+		out = append(out, OrgRole{ID: r.ID, Name: r.Name, BaseRole: r.BaseRole})
 	}
 	return out, nil
 }

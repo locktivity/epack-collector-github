@@ -24,6 +24,13 @@ type sharedLists struct {
 	membershipRead bool
 	withNames      bool
 
+	// roles is the organization's roles, or rolesErr why they could not be
+	// read. roleHolders holds the holders of each role read, by role ID.
+	roles       []github.OrgRole
+	rolesErr    error
+	rolesRead   bool
+	roleHolders map[int64]roleHolders
+
 	// roleAdmins is the logins that hold an organization role based on
 	// admin, or roleAdminsErr why they could not all be read.
 	roleAdmins     []string
@@ -46,6 +53,13 @@ type sharedLists struct {
 	sso     *github.OrgSSO
 	ssoErr  error
 	ssoRead bool
+}
+
+// roleHolders is the logins of the members who hold an organization role,
+// or err why they could not all be read.
+type roleHolders struct {
+	logins []string
+	err    error
 }
 
 // deployKeyList is the deploy keys of the included repositories. failed
@@ -102,7 +116,7 @@ func (c *Collector) readRoleAdmins(ctx context.Context, m *metricsAggregator, ba
 		return
 	}
 	l.roleAdminsRead = true
-	roles, err := c.client.ListOrgRoles(ctx, c.config.Organization)
+	roles, err := c.readRoles(ctx, m)
 	if err != nil {
 		l.roleAdminsErr = err
 		return
@@ -111,17 +125,45 @@ func (c *Collector) readRoleAdmins(ctx context.Context, m *metricsAggregator, ba
 		if role.BaseRole != "admin" {
 			continue
 		}
-		logins, more, err := c.client.ListOrgRoleUsers(ctx, c.config.Organization, role.ID)
-		switch {
-		case err != nil:
+		logins, err := c.readRoleHolders(ctx, m, role.ID)
+		if err != nil {
 			l.roleAdmins, l.roleAdminsErr = nil, err
-			return
-		case more:
-			l.roleAdmins, l.roleAdminsErr = nil, errRoleHoldersCut
 			return
 		}
 		l.roleAdmins = append(l.roleAdmins, logins...)
 	}
+}
+
+// readRoles lists the organization's roles, once.
+func (c *Collector) readRoles(ctx context.Context, m *metricsAggregator) ([]github.OrgRole, error) {
+	l := &m.lists
+	if !l.rolesRead {
+		l.roles, l.rolesErr = c.client.ListOrgRoles(ctx, c.config.Organization)
+		l.rolesRead = true
+	}
+	return l.roles, l.rolesErr
+}
+
+// readRoleHolders lists the logins of the members who hold the organization
+// role with ID id, once. A list that reached github.MemberFetchCap is an
+// error, since it may leave a holder out.
+func (c *Collector) readRoleHolders(ctx context.Context, m *metricsAggregator, id int64) ([]string, error) {
+	l := &m.lists
+	if held, ok := l.roleHolders[id]; ok {
+		return held.logins, held.err
+	}
+	logins, more, err := c.client.ListOrgRoleUsers(ctx, c.config.Organization, id)
+	if err == nil && more {
+		err = errRoleHoldersCut
+	}
+	if err != nil {
+		logins = nil
+	}
+	if l.roleHolders == nil {
+		l.roleHolders = map[int64]roleHolders{}
+	}
+	l.roleHolders[id] = roleHolders{logins: logins, err: err}
+	return logins, err
 }
 
 // readDeployKeys lists the deploy keys of each included repository, once.

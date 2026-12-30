@@ -66,6 +66,10 @@ var OperationPermissions = map[string]string{
 	"github.saml_identities.list":                    PermMembers,
 	"github.org_roles.list":                          PermCustomOrgRoles,
 	"github.org_role_users.list":                     PermMembers,
+	"github.teams.list":                              PermMembers,
+	"github.team_members.list":                       PermMembers,
+	"github.team_repositories.list":                  PermMembers,
+	"github.direct_collaborators.list":               PermMetadata,
 }
 
 // ReadPermission is the permission the call named op needs, as name:read,

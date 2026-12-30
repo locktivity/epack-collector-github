@@ -199,8 +199,10 @@ grant.
 |---------|-------------------|------------|
 | Org access control, installed Apps, audit log | `organization_administration: read` | audit / internal |
 | Member inventory, SAML NameIDs, per-user 2FA | `members: read` | audit / internal |
+| Teams, their members and repositories, and the holders of organization roles | `members: read` | audit / internal |
+| Organization roles | `organization_custom_org_roles: read` | audit / internal |
 | Branch-protection detail, deploy keys | `administration: read` | audit / internal |
-| Repository inventory | `metadata: read` | audit / internal |
+| Repository inventory, and the people added to each repository directly | `metadata: read` | audit / internal |
 | Rulesets on each default branch (rules, enforcement, bypass list) | `metadata: read` | audit / internal |
 | CODEOWNERS | `contents: read` | audit / internal |
 | Security-finding counts and inventories | `secret_scanning_alerts: read`, `security_events: read` (code scanning alerts), `vulnerability_alerts: read` (Dependabot alerts) | audit / internal |

@@ -133,9 +133,9 @@ Repository and environment Actions secrets and variables, organization Actions v
 - `codespaces/get-secret-for-authenticated-user` (GET /user/codespaces/secrets/{secret_name})
 - `codespaces/list-repositories-for-secret-for-authenticated-user` (GET /user/codespaces/secrets/{secret_name}/repositories)
 
-### Teams
+### Team invitations and identity provider groups
 
-Teams, their members and maintainers, the repositories each team can reach and with what permission, and the identity provider groups connected to teams. The collector counts members, administrators and outside collaborators for the organization as a whole.
+Pending invitations to a team, and the identity provider groups connected to teams. The collector reads each team's members, maintainers, parent team, and in-scope repositories with its role on each.
 
 - `teams/external-idp-group-info-for-org` (GET /orgs/{org}/external-group/{group_id})
 - `teams/list-external-idp-groups-for-org` (GET /orgs/{org}/external-groups)
@@ -153,9 +153,9 @@ Teams, their members and maintainers, the repositories each team can reach and w
 - `repos/list-teams` (GET /repos/{owner}/{repo}/teams)
 - `teams/list-for-authenticated-user` (GET /user/teams)
 
-### Repository collaborators and roles
+### Custom repository roles and pending repository invitations
 
-Each repository's collaborators and their permission, pending repository invitations, custom repository roles, and the organization roles not based on admin with who holds them. The collector reads organization members, administrators, outside collaborators, pending organization invitations, and the holders of each organization role based on admin.
+The permissions in each custom repository role, invitations to a repository that have not been accepted, and organization roles with no repository role, such as one that manages GitHub Apps. The collector reads the people added to each repository with their role, and the holders of each organization role that covers every repository.
 
 - `orgs/list-custom-repo-roles` (GET /orgs/{org}/custom-repository-roles)
 - `orgs/get-custom-repo-role` (GET /orgs/{org}/custom-repository-roles/{role_id})

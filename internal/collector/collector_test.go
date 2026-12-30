@@ -346,6 +346,18 @@ type mockGitHubClient struct {
 	patsMore          bool // the token list reached the fetch cap
 	patsErr           error
 
+	teams             []github.Team
+	teamsMore         bool
+	teamsErr          error
+	teamMembers       map[string][]github.TeamMember // key: team slug
+	teamMembersErr    map[string]error
+	teamRepos         map[string][]github.TeamRepository // key: team slug
+	teamReposErr      map[string]error
+	teamListsMore     bool                             // a team's member list reached the fetch cap
+	collaborators     map[string][]github.Collaborator // key: "owner/repo"
+	collaboratorsMore bool
+	collaboratorsErr  map[string]error
+
 	branchRules     map[string][]github.BranchRule // key: "owner/repo"
 	branchRulesErr  map[string]error               // key: "owner/repo"
 	rulesets        map[int64]*github.Ruleset
@@ -483,6 +495,23 @@ func (m *mockGitHubClient) ListOrgRoleUsers(ctx context.Context, org string, rol
 		return nil, false, m.roleUsersErr
 	}
 	return m.roleUsers[roleID], m.roleUsersMore, nil
+}
+
+func (m *mockGitHubClient) ListTeams(ctx context.Context, org string) ([]github.Team, bool, error) {
+	return m.teams, m.teamsMore, m.teamsErr
+}
+
+func (m *mockGitHubClient) ListTeamMembers(ctx context.Context, org, team string) ([]github.TeamMember, bool, error) {
+	return m.teamMembers[team], m.teamListsMore, m.teamMembersErr[team]
+}
+
+func (m *mockGitHubClient) ListTeamRepositories(ctx context.Context, org, team string) ([]github.TeamRepository, bool, error) {
+	return m.teamRepos[team], false, m.teamReposErr[team]
+}
+
+func (m *mockGitHubClient) ListDirectCollaborators(ctx context.Context, owner, repo string) ([]github.Collaborator, bool, error) {
+	key := owner + "/" + repo
+	return m.collaborators[key], m.collaboratorsMore, m.collaboratorsErr[key]
 }
 
 func (m *mockGitHubClient) FetchOrgSSO(ctx context.Context, org string) (*github.OrgSSO, error) {

@@ -176,6 +176,7 @@ var simUnrecorded = map[string]string{
 	"github.saml_identities.list data.organization.samlIdentityProvider/externalIdentities: unrecorded field":         "the sandboxes' App has Members, without which GitHub answers FORBIDDEN with null data",
 	"github.saml_identities.list errors: unrecorded field":                                                            "the sandboxes' App has Members, without which GitHub answers FORBIDDEN",
 	"github.org_role_users.list []: unrecorded field":                                                                 "no sandbox member holds all_repo_admin; each holder follows GitHub's API reference",
+	"github.direct_collaborators.list []: unrecorded field":                                                           "no one was added to a sandbox repository directly; each collaborator follows GitHub's API reference",
 	"github.member_names.list errors: unrecorded field":                                                               "the sandboxes' App has Members, without which GitHub answers FORBIDDEN",
 	"github.audit_log.list: unrecorded operation":                                                                     "the sandboxes have no GitHub Enterprise Cloud, which the audit log and SAML single sign-on need, so the recordings hold only the 404",
 	"github.outside_collaborators_2fa_disabled.list: unrecorded operation":                                            "the sandboxes have no outside collaborators, so the collector never lists those without two-factor authentication",
@@ -280,6 +281,7 @@ func simScenarios(t testing.TB) []simulate.Scenario {
 		simulate.Scenario{Name: "open alerts", Roster: validated(t, withAlerts(noncompliant))},
 		simulate.Scenario{Name: "All-repository admin", Roster: validated(t, withOrgRole(withPeople(noncompliant), "member_no_2fa", "all_repo_admin", ""))},
 		simulate.Scenario{Name: "All-repository admin through a team", Roster: validated(t, withOrgRole(withPeople(noncompliant), "member_no_2fa", "all_repo_admin", "platform"))},
+		simulate.Scenario{Name: "a team and a direct collaborator", Roster: validated(t, withRepositoryAccess(withPeople(noncompliant)))},
 		simulate.Scenario{Name: "All-repository write", Roster: validated(t, withOrgRole(withPeople(noncompliant), "member_no_2fa", "all_repo_write", ""))},
 		simulate.Scenario{Name: "collector app without Administration", Roster: validated(t, withoutPermission(noncompliant, "administration")), Differences: simHiddenClassic.With(
 			simulate.Same(simulate.Gap, "permission_denied: client.go FetchSecuritySettings and checkDefaultSetup, since GitHub shows security_and_analysis and code scanning default setup only with Administration",
@@ -351,6 +353,22 @@ func withOrgRole(base *roster.Roster, key, role, team string) *roster.Roster {
 		return r
 	}
 	simulate.OnAccount(key, func(a *roster.Account) { a.Roles = append(slices.Clone(a.Roles), role) })(r)
+	return r
+}
+
+// withRepositoryAccess puts the member without two-factor authentication on
+// a team that can write to one repository, the owner on a team nested under
+// it, and adds the outside collaborator to the repository.
+func withRepositoryAccess(base *roster.Roster) *roster.Roster {
+	const repo = "classic-pr-required"
+	r := base.Clone()
+	team := roster.Group{Key: "release_team", Members: []string{"member_no_2fa"}}
+	simulate.SetExtra(&team.Extra, "repositories", map[string]string{repo: "write"})
+	oncall := roster.Group{Key: "release_oncall", Members: []string{"owner"}}
+	simulate.SetExtra(&oncall.Extra, "parent", team.Key)
+	r.Groups = append(slices.Clone(r.Groups), team, oncall)
+	i := slices.IndexFunc(r.VCS.Repositories, func(v roster.Repository) bool { return v.Key == repo })
+	simulate.SetExtra(&r.VCS.Repositories[i].Extra, "collaborators", map[string]string{"contractor": "read"})
 	return r
 }
 
@@ -632,6 +650,9 @@ var simRecordingKnown = map[string]map[string]string{
 	"github-noncompliant": {
 		"GET api.github.com/orgs/test-org/organization-roles roles[].base_role: type (recorded null or string, simulated string)":                                                 simOtherRoles,
 		"GET api.github.com/orgs/test-org/organization-roles roles[].permissions[]: missing (recorded string, simulated nothing)":                                                 simOtherRoles,
+		"GET api.github.com/orgs/test-org/organization-roles/138/users?per_page=100: only recorded (recorded 200, simulated nothing)":                                             simOtherRoles,
+		"GET api.github.com/orgs/test-org/organization-roles/82849/users?per_page=100: only recorded (recorded 200, simulated nothing)":                                           simOtherRoles,
+		"GET api.github.com/orgs/test-org/organization-roles/900001/users?per_page=100: only recorded (recorded 200, simulated nothing)":                                          simOtherRoles,
 		"GET api.github.com/installation/repositories?per_page=100 repositories[].language: type (recorded null or string, simulated string)":                                     simLanguage,
 		"POST api.github.com/graphql?operation=github.repositories.list data.organization.repositories.nodes[].primaryLanguage: type (recorded null or object, simulated object)": simLanguage,
 		"GET api.github.com/repos/test-org/ruleset-pr-no-approvals/code-scanning/analyses?per_page=1: status (recorded 200, simulated 404)":                                       simWorkflowScan,
@@ -648,7 +669,7 @@ var simRecordingKnown = map[string]map[string]string{
 
 const (
 	simTrustApp     = "github-compliant's App has the trust-level permissions (its checklist step 6), and the simulator's App the audit-level ones, since the roster doesn't list them"
-	simOtherRoles   = "the simulator answers only the predefined roles that grant a repository role on every repository; GitHub also predefines roles such as app_manager and ci_cd_admin, which have permissions and no base role"
+	simOtherRoles   = "the simulator answers only five of the roles GitHub predefines, all_repo_read to all_repo_admin; the others include app_manager and ci_cd_admin, which have permissions and no base role, and security_manager and all_repo_moderate, which have a base role"
 	simLanguage     = "each simulated repository copies a recorded one that has a language, and the roster doesn't say which repositories have none"
 	simWorkflowScan = "ruleset-pr-no-approvals scans with a CodeQL workflow (checklist step 5), and the sandbox's roster gives code scanning as configured without saying how, so the simulator answers with default setup"
 )

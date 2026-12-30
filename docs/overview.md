@@ -26,7 +26,7 @@ A value GitHub has no data for, such as when a member last signed in, is left ou
 
 GitHub offers the following through its API, and the collector does not read them.
 
-- **Teams and repository permissions.** Teams, their members and the repositories they can reach, each repository's collaborators and their permission, and custom roles. The collector counts members, administrators and outside collaborators for the organization as a whole.
+- **Custom role definitions and pending access.** What each custom repository role allows, invitations to a team or repository that have not been accepted, and the identity provider groups connected to teams. The collector reads the teams with their members and repositories, the people added to each repository, and who holds each organization role that covers every repository.
 - **Actions configuration and other secrets.** Which actions the organization allows, the default permissions of the GITHUB_TOKEN, runner groups, and secrets and variables other than the organization's Actions secrets, which the collector lists by name.
 - **Security settings beyond the alerts.** Code security configurations, requests to dismiss alerts or bypass push protection, custom secret scanning patterns, and protection of branches other than the default branch. The collector reads each repository's open alerts and the rules in force on its default branch.
 - **Single sign-on and the enterprise.** Identities provisioned through SCIM, credentials members have authorized for SAML single sign-on, and settings of the enterprise that owns the organization. The collector reads one organization.
@@ -49,8 +49,9 @@ The coverage reference lists what the collector reads of the GitHub API, and eve
 3. It queries the GitHub REST API to fetch the rulesets that apply to each default branch and security settings (secret scanning, push protection, Dependabot)
 4. For the access file, it reads the organization's members, owners, outside collaborators, and the members and outside collaborators without two-factor authentication. When the members' base permission is admin, every member counts as an admin. Below it, the admins are the owners and the members who hold an organization role whose base role is admin, such as All-repository admin, directly or through a team. The collector lists the organization roles, which needs the Custom organization roles permission, and the members who hold each role based on admin. It also reads the fine-grained token grants, deploy keys, and installed Apps, and the SAML identities from the GraphQL API
 5. For the vulnerability file, it lists each in-scope repository's open code scanning and Dependabot alerts
-6. Metrics are aggregated into coverage percentages
-7. The output is wrapped in the epack collector protocol envelope and written to stdout, with a collector result artifact that records each value the collector could not read and why
+6. At the audit level and above, it lists the teams with their members and repositories, the people added to each in-scope repository directly, and the holders of each organization role that covers every repository. That adds two calls per team, one per repository, and one per such role
+7. Metrics are aggregated into coverage percentages
+8. The output is wrapped in the epack collector protocol envelope and written to stdout, with a collector result artifact that records each value the collector could not read and why
 
 ## Authentication
 

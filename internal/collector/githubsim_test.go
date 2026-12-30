@@ -35,7 +35,9 @@ import (
 // kind member is a member, listed among the owners when it holds the admin
 // role, and one of kind outside_collaborator an outside collaborator. A
 // member holds one of the organization roles GitHub predefines when its
-// roles name it, and through each group that names it, which is a team. An
+// roles name it, and through each group that names it, which is a team. A
+// team has access to the repositories its repositories extra names, and an
+// account was added to each repository whose collaborators extra names it. An
 // account that is not enabled is an invitation not yet accepted. An account
 // has two-factor authentication when one of its methods maps to MFA, and a
 // linked SAML identity when one of its logins maps to SSO and the
@@ -189,6 +191,7 @@ func (s *githubSim) responses() []collectortest.Response {
 	}
 	s.people()
 	s.orgRoles()
+	s.teams()
 	s.installations()
 	s.tokens()
 	s.surfaces()
@@ -489,6 +492,7 @@ func (s *githubSim) repository(repo roster.Repository) {
 	}
 	s.t.List("github.repo_hooks.list", kitRepoURL(repo.Key, "/hooks?per_page=100"), reads("repository_hooks"), simLinks{Size: simPageSize}, nil)
 	s.deployKeys(repo)
+	s.directCollaborators(repo)
 	s.t.List("github.repo_runners.list", kitRepoURL(repo.Key, "/actions/runners?per_page=100"), reads("administration"),
 		simLinks{Items: "runners", Envelope: map[string]any{"total_count": 0}, Size: simPageSize}, nil)
 	s.t.List("github.environments.list", kitRepoURL(repo.Key, "/environments?per_page=100&page=1"), reads("actions"),
@@ -887,6 +891,112 @@ func (s *githubSim) team(g roster.Group) map[string]any {
 		"privacy": "closed", "notification_setting": "notifications_enabled", "permission": "pull", "type": "organization",
 		"url": u, "members_url": u + "/members{/member}", "repositories_url": u + "/repos", "html_url": "https://github.com/orgs/" + kitOrg + "/teams/" + slug,
 	}
+}
+
+// teams answers the organization's teams, one per group, with each team's
+// members and the repositories in its repositories extra, a repository role
+// by repository key. A team its parent extra nests under another has the
+// parent's repositories too, and GitHub lists its members on the parent. An
+// owner on a team is always its maintainer.
+func (s *githubSim) teams() {
+	page := simLinks{Size: simPageSize}
+	var teams []any
+	for _, g := range s.r.Groups {
+		item := s.team(g)
+		item["parent"] = nil
+		if parent, ok := s.parent(g); ok {
+			item["parent"] = s.team(parent)
+		}
+		teams = append(teams, item)
+
+		var members []any
+		for _, a := range s.r.Accounts {
+			direct := slices.Contains(g.Members, a.Key)
+			if !a.Enabled || !direct && !s.onChildTeam(g, a) {
+				continue
+			}
+			member := s.user(a)
+			member["role"], member["inherited"] = "member", !direct
+			if slices.Contains(a.Roles, "admin") {
+				member["role"] = "maintainer"
+			}
+			members = append(members, member)
+		}
+		roles := s.teamRoles(g)
+		var repos []any
+		for _, repo := range s.r.VCS.Repositories {
+			if role, ok := roles[repo.Key]; ok && !repo.Unreadable {
+				repos = append(repos, map[string]any{
+					"id": simInt("repository", repo.Key), "node_id": "node-" + repo.Key, "name": repo.Key, "full_name": kitOrg + "/" + repo.Key,
+					"private": s.visibility(repo) != "public", "visibility": s.visibility(repo), "archived": s.archived(repo),
+					"role_name": role, "permissions": simRolePermissions(role),
+				})
+			}
+		}
+		slug := item["slug"].(string)
+		s.t.List("github.team_members.list", s.orgURL("/teams/"+slug+"/members?per_page=100"), reads("members"), page, members)
+		s.t.List("github.team_repositories.list", s.orgURL("/teams/"+slug+"/repos?per_page=100"), reads("members"), page, repos)
+	}
+	s.t.List("github.teams.list", s.orgURL("/teams?per_page=100"), reads("members"), page, teams)
+}
+
+// parent is the team a team's parent extra names.
+func (s *githubSim) parent(g roster.Group) (roster.Group, bool) {
+	var key string
+	simulate.Extra(g.Extra, "parent", &key)
+	i := slices.IndexFunc(s.r.Groups, func(other roster.Group) bool { return key != "" && other.Key == key })
+	if i < 0 {
+		return roster.Group{}, false
+	}
+	return s.r.Groups[i], true
+}
+
+// onChildTeam reports whether the account is on a team nested under g.
+func (s *githubSim) onChildTeam(g roster.Group, a roster.Account) bool {
+	return slices.ContainsFunc(s.r.Groups, func(child roster.Group) bool {
+		parent, ok := s.parent(child)
+		return ok && parent.Key == g.Key && (slices.Contains(child.Members, a.Key) || s.onChildTeam(child, a))
+	})
+}
+
+// teamRoles is a team's role on each repository, by repository key: its
+// parent's access and its own.
+func (s *githubSim) teamRoles(g roster.Group) map[string]string {
+	roles := map[string]string{}
+	if parent, ok := s.parent(g); ok {
+		roles = s.teamRoles(parent)
+	}
+	own := map[string]string{}
+	simulate.Extra(g.Extra, "repositories", &own)
+	maps.Copy(roles, own)
+	return roles
+}
+
+// directCollaborators answers the people added to a repository themselves:
+// those in its collaborators extra, a repository role by account key.
+func (s *githubSim) directCollaborators(repo roster.Repository) {
+	roles := map[string]string{}
+	simulate.Extra(repo.Extra, "collaborators", &roles)
+	var people []any
+	for _, a := range s.r.Accounts {
+		if role, ok := roles[a.Key]; ok && a.Enabled {
+			person := s.user(a)
+			person["role_name"], person["permissions"] = role, simRolePermissions(role)
+			people = append(people, person)
+		}
+	}
+	s.t.List("github.direct_collaborators.list", kitDirectURL(repo.Key), reads("metadata"), simLinks{Size: simPageSize}, people)
+}
+
+// simRolePermissions is the permissions block GitHub sends beside a
+// repository role: true for the role and each one below it.
+func simRolePermissions(role string) map[string]any {
+	out, held := map[string]any{}, false
+	for _, p := range []struct{ role, permission string }{{"admin", "admin"}, {"maintain", "maintain"}, {"write", "push"}, {"triage", "triage"}, {"read", "pull"}} {
+		held = held || p.role == role
+		out[p.permission] = held
+	}
+	return out
 }
 
 // installations answers the GitHub Apps installed on the organization.

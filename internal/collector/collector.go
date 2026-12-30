@@ -336,6 +336,10 @@ func (c *Collector) collectSurfaces(steps *stepper, posture *OrgPosture, metrics
 		step("sso", "SAML single sign-on")
 		c.collectSAMLIdentities(p)
 	}
+	if c.config.CollectDetails {
+		step("repository_access", "Teams and repository access")
+		c.collectRepositoryAccess(p)
+	}
 }
 
 // augmentAccessControl adds audit-level org access-control fields (default repo

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.13
+
+- The audit level shows how each person gets access to a repository. `repository_access` lists the organization's teams with their members and the in-scope repositories each one can use, the people added to a repository directly with their role, and the holders of each organization role that gives a repository role on every repository. Owners and the members' base permission are in `members` and `access_control`, as before.
+- An audit run makes two more calls per team, one per in-scope repository, and one per organization role with a repository role. They use the Members, Metadata and Custom organization roles permissions the collector already asks for. A trust run makes the same calls as before.
+- The organization roles are left out with an `invalid_response` gap when GitHub lists one with no `name`.
+
 ## v0.4.12
 
 - The audit level shows who and what has access to the organization. Each member's `two_factor_enabled`, the rows for webhooks, deploy keys, self-hosted runners and fine-grained tokens, the names of the organization's Actions secrets, and each installed App's `repository_selection`, `events`, `created_at` and `updated_at` were at the internal level only. When a deploy key or token was last used stays at internal. An audit run makes the same calls as before and needs no new permission.
