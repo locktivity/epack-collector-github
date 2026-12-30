@@ -27,7 +27,7 @@ epack collect
 
 See [Configuration](configuration.md) for GitHub App setup instructions.
 
-### Using `GITHUB_TOKEN` (Brokered Token or PAT)
+### Using `GITHUB_TOKEN`
 
 ```yaml
 stream: myorg/github-posture
@@ -48,7 +48,7 @@ export GITHUB_TOKEN=ghp_xxxx
 epack collect
 ```
 
-`GITHUB_TOKEN` can be a short-lived installation token injected by the runtime, or a classic PAT for manual use.
+`GITHUB_TOKEN` can be a short-lived GitHub App installation token or a classic personal access token.
 
 ## Filtering Repositories
 
@@ -158,10 +158,9 @@ collectors:
 
 All coverage values are percentages (0-100), rounded down. The `security_features_coverage` is the average of all five security features. Beside each other percentage is the count of repositories it is taken of: `protected_repository_count`, and a `repository_counts` object in `branch_protection_rules` and in `security_features`. The counts appear from the audit level, as do `repository_count` and `included_repository_count` in `scope`. At every level, `repositories_present` records whether any repository is in scope. A count is `null` when its percentage is, except that with no repository in scope the counts are 0. A value is `null` when it could not be determined for every repository, and `artifacts/github.collector-result.json` records a gap with the reason and what to do about it. The percentages are also `null` when no repository is in scope.
 
-The `scope` field records the filters applied during collection. The `repositories_coverage` percentage indicates what proportion of the organization's repositories were assessed (e.g., 79% means 79% of repos matched the include/exclude filters). `repository_count` counts every repository in the organization, archived ones included, and `included_repository_count` counts the ones in scope, which the other percentages are taken over. `repository_selection` is `all` or `selected` for a GitHub App or an installation token, and `null` for any other token. When the App is installed on selected repositories, only those can be in scope, and the organization's other repositories still count toward `repository_count` (see [Selected repositories](configuration.md#selected-repositories)).
+The `scope` field shows which repositories were included. `repositories_coverage` is the percentage of the organization's repositories that were assessed. `repository_count` counts every repository in the organization, archived ones included, and `included_repository_count` counts the ones in scope, which the other percentages are taken over. `repository_selection` is `all` or `selected` for a GitHub App or an installation token, and `null` for any other token. When the App is installed on selected repositories, only those can be in scope, and the organization's other repositories still count toward `repository_count` (see [Selected repositories](configuration.md#selected-repositories)).
 
-The `access_control` section provides organization-level security posture:
-- `two_factor_required`: Whether 2FA is enforced for all org members
+In `access_control`, `two_factor_required` is whether the organization requires two-factor authentication for all members.
 
 **Note:** `two_factor_required` is `null`, with a `permission_denied` gap in the collector result, if the token lacks sufficient permissions (requires `admin:org` scope for PATs, or Organization Administration permission for GitHub Apps). The access file then leaves `sign_in.mfa_required` out rather than reporting it as not required.
 

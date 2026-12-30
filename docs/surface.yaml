@@ -19,11 +19,10 @@ scope:
 overview:
   - title: Custom role definitions and pending access
     says: >-
-      What each custom repository role allows, invitations to a team or
-      repository that have not been accepted, and the identity provider groups
-      connected to teams. The collector reads the teams with their members and
-      repositories, the people added to each repository, and who holds each
-      organization role that covers every repository.
+      The permissions in custom repository roles, pending invitations to teams
+      and repositories, and the identity provider groups connected to teams.
+      Teams, direct collaborators, and organization roles that give access to
+      every repository are collected.
     items: [Team invitations and identity provider groups, Custom repository roles and pending repository invitations]
   - title: Actions configuration and other secrets
     says: >-
@@ -35,14 +34,14 @@ overview:
     says: >-
       Code security configurations, requests to dismiss alerts or bypass push
       protection, custom secret scanning patterns, and protection of branches
-      other than the default branch. The collector reads each repository's
-      open alerts and the rules in force on its default branch.
+      other than the default branch. Open alerts and the default branch's
+      rules are collected.
     items: [Code security configurations, Alert management and scanning settings, Rulesets and protection beyond the default branch]
   - title: Single sign-on and the enterprise
     says: >-
       Identities provisioned through SCIM, credentials members have authorized
       for SAML single sign-on, and settings of the enterprise that owns the
-      organization. The collector reads one organization.
+      organization.
     items: ["Credentials authorized for SAML single sign-on, and provisioned identities", Enterprise settings]
   - title: IP allow list
     items: [IP allow list]
@@ -68,17 +67,17 @@ not_collected:
   - title: Team invitations and identity provider groups
     says: >-
       Pending invitations to a team, and the identity provider groups connected
-      to teams. The collector reads each team's members, maintainers, parent
-      team, and in-scope repositories with its role on each.
+      to teams. The collector reads each team's members, parent team, and
+      repositories.
     categories: [teams/teams, teams/members, teams/external-groups, teams/team-sync]
     operations: [repos/list-teams]
   - title: Custom repository roles and pending repository invitations
     says: >-
-      The permissions in each custom repository role, invitations to a
-      repository that have not been accepted, and organization roles with no
-      repository role, such as one that manages GitHub Apps. The collector
-      reads the people added to each repository with their role, and the
-      holders of each organization role that covers every repository.
+      The permissions in custom repository roles, pending invitations to
+      repositories, and organization roles that give no repository access, such
+      as one that manages GitHub Apps. The collector reads direct
+      collaborators, and the members with an organization role that gives
+      access to every repository.
     categories: [collaborators/collaborators, collaborators/invitations, orgs/custom-roles, orgs/organization-roles]
   - title: Code security configurations
     says: >-
@@ -160,7 +159,7 @@ irrelevant:
     categories: [commits, repos/contents, git, issues, pulls, projects, gists, reactions, releases, repos/forks, repos/issue-types, orgs/issue-fields, orgs/issue-types, users/issue-fields, users/issue-types, search, metrics, migrations, packages, repos/autolinks, codes-of-conduct, licenses, gitignore, emojis, meta, rate-limit, activity, interactions, dependency-graph, code-quality]
   - reason: Social and profile data
     categories: [orgs/blocking, users/blocking, users/followers, users/social-accounts, users/emails, users/users]
-  - reason: Copilot and AI agents, which are usage rather than security posture
+  - reason: Copilot and AI agent usage
     categories: [copilot, copilot-spaces, agent-automations, agent-tasks]
   - reason: Billing and usage
     categories: [billing, orgs/api-insights]

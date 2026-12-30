@@ -1,17 +1,13 @@
 # Collection Levels
 
-The GitHub collector accepts an optional `level` config knob controlling how
-much detail it gathers. There are three levels, and they are cumulative:
-`internal` is a strict superset of `audit`, which is a strict superset of
-`trust`. No level removes a field that a lower level produced.
+The GitHub collector has three collection levels. Each one includes everything
+in the level before it.
 
-## The three levels
-
-| Level | Question it answers | What's in the artifact |
+| Level | Question it answers | What it includes |
 |---|---|---|
-| `trust` (default) | Are controls operating effectively? | Organization-level pass/fail and percentage signals only. No repository names, member names, configurations, or findings. |
-| `audit` | Can a reviewer independently verify the controls? | Per-repo configuration and rule detail, member and repository inventories, open security-finding counts, organization access-control settings, CODEOWNERS presence, and deployment-environment protection detail. Members have their two-factor status, and each webhook, deploy key, runner, installed App, and fine-grained token has a row. So does each team, with its members and repositories, and each person added to a repository directly. |
-| `internal` | Can someone investigate and remediate issues? | Each member's last activity, when each deploy key and token was last used, full security-finding inventories, CODEOWNERS content hashes, and a seven-day audit-log slice. |
+| `trust` (default) | Are controls operating effectively? | Percentages and yes-or-no settings for branch protection, security features, two-factor authentication, members, credentials, and scanner coverage. Does not include repository names, member names, or individual alerts. |
+| `audit` | Can a reviewer independently verify the controls? | Adds your repositories, members, teams, and who has access to each repository. Also adds branch protection rules, two-factor status, open alert counts, webhooks, deploy keys, self-hosted runners, installed Apps, fine-grained tokens, environments, the names of Actions secrets, which repositories have a CODEOWNERS file, audit log event counts, and the counts behind each percentage. |
+| `internal` | Can someone investigate and remediate issues? | Adds individual security alerts, seven days of audit log events, each member's last activity, when each deploy key and fine-grained token was last used, and a hash of each CODEOWNERS file. |
 
 ## Configuration
 
@@ -26,35 +22,35 @@ collectors:
       level: audit
 ```
 
-Default is `trust` when the key is absent or empty. The active level appears in
-the output artifact as the top-level `collected_at_level` field.
+The default is `trust`. The output records the level in `collected_at_level`.
 
 `audit` and `internal` require additional GitHub App permissions beyond `trust`.
 See [Required GitHub App permissions](configuration.md#required-github-app-permissions).
-When a permission is missing or an organization feature is not available, the
-affected surface is skipped, and the run does not fail. Each value left out
-gets a gap in `artifacts/github.collector-result.json`, with a code such as
-`permission_denied`, or `not_licensed` for a feature the organization's plan
-lacks. At every collection level, the gap records what to do, such as a
-permission to grant or a choice of plan. A condition with no gap, such as
-alerts turned off on some repositories, is a run warning in the collector
-result that needs no action. Its message appears from the audit level.
+If a permission is missing, or your GitHub plan doesn't include a feature, the
+run still succeeds and that data is left out. The collector result,
+`artifacts/github.collector-result.json`, records a gap for each missing value
+with the reason and what to do about it. The code is `permission_denied` for a
+missing permission and `not_licensed` for a feature your plan doesn't include.
+
+Other conditions, such as alerts turned off on some repositories, are warnings
+in the collector result and need no action. The warning text is included from
+the audit level.
 
 ## Normalized artifacts
 
 The collector writes three normalized files at every level. Below the audit
-level, they hold present flags and percentages and leave out the counts.
+level, they include percentages and yes-or-no values, and leave out the counts.
 
 - **`artifacts/github.vcs-posture.json`**: branch protection coverage and
   the share of repositories the scan covered. From the audit level it adds
   the repository counts.
 - **`artifacts/github.access-posture.json`**: the two-factor requirement,
-  SAML single sign-on, and present flags and percentages for members,
+  SAML single sign-on, and percentages and yes-or-no values for members,
   admins, credentials, and installed Apps. From the audit level it adds the
   counts behind them. Its members are the organization's members and
-  outside collaborators. Its admins are the owners and the members who hold
-  an organization role whose base role is admin, such as All-repository
-  admin, or every member when the members' base permission is admin. Its
+  outside collaborators. Its admins are the owners and the members with an
+  organization role based on admin, such as All-repository admin, or every
+  member when the members' base permission is admin. Its
   credentials are the fine-grained personal access tokens approved for the
   organization and the deploy keys of the in-scope repositories, less the
   tokens that expired and the deploy keys GitHub disabled.
@@ -100,13 +96,13 @@ gap.
 
 To read these files at trust, the collector lists the members, owners,
 outside collaborators, the members and outside collaborators without
-two-factor authentication, the organization roles and the members who hold
+two-factor authentication, the organization roles and the members with
 each one based on admin, deploy keys, installed Apps, fine-grained token
 grants, SAML identities, and the open code scanning and Dependabot alerts.
 Leaving a kind out of the `collect` config key skips the lists that feed
 only its file.
 
-## What each level adds, per surface
+## What each level adds
 
 ### Posture (`posture`, `scope`)
 
@@ -172,14 +168,13 @@ inventory missing any repository is left out, each with a gap, and a
 repository and type. A repository that reaches that many gets a `null` count,
 since it may have more.
 
-The surfaces below are not in the detailed artifact at trust. They first
-appear at `audit`. A trust run that writes the access or vulnerability file
-reads some of the same lists for that file alone, as
-[Normalized artifacts](#normalized-artifacts) says.
+The sections below start at `audit`. A trust run reads some of the same lists
+for the access and vulnerability files. See
+[Normalized artifacts](#normalized-artifacts).
 
 ### Members (`members`)
 
-- **trust**: omitted.
+- **trust**: not included.
 - **audit**: member / admin / outside-collaborator counts, pending-invitations
   flag, and `per_member[]` rows (login, name, role, SAML NameID, two-factor
   status). `name` is
@@ -192,39 +187,36 @@ reads some of the same lists for that file alone, as
   and an access review can match each member to their identity provider
   account by it. An outside collaborator's two-factor status comes from
   GitHub's list of outside collaborators without it.
-- **internal**: each member row gains last activity.
+- **internal**: adds each member's last activity.
 
 ### Repository access (`repository_access`)
 
-- **trust**: omitted.
-- **audit**: the ways a person gets access to an in-scope repository besides
-  owning the organization.
-  - `per_team[]`: slug, name, parent team, members (login, team role, and
-    whether they are listed through a child team), and the in-scope
-    repositories the team can use, with its role on each.
-  - `direct_collaborators[]`: each person added to a repository directly, member
-    or outside collaborator, with the repository and their role. GitHub gives
-    the person's highest role on the repository from any source, so an owner
-    added to one has `admin`.
-  - `organization_roles[]`: each organization role that gives its holders a
-    repository role on every repository, such as All-repository read, with
-    that role and the holders' logins.
+- **trust**: not included.
+- **audit**: who has access to each in-scope repository.
+  - `per_team[]`: each team's slug, name, and parent team, its members and their
+    team roles, and the repositories it can access with its role on each.
+    Members of child teams are listed too.
+  - `direct_collaborators[]`: people given direct access to a repository, with
+    the repository and their role. GitHub gives their highest role from any
+    source, so an owner with direct access is listed as `admin`.
+  - `organization_roles[]`: organization roles that give access to every
+    repository, such as All-repository read, and the members who have them.
   - `team_count` and `direct_collaborator_count`.
-- **internal**: no additions.
+- **internal**: nothing more.
 
 Every member also has the organization's base permission on every repository,
-which is `access_control.default_repository_permission`, and an owner has admin.
-To list one person's access, combine those with the rows above that name them.
+in `access_control.default_repository_permission`. Owners have admin access to
+every repository. To see everything one person can access, check these as well
+as the rows above.
 
-Teams' repositories that the patterns leave out of scope are not listed. A
-team whose members or repositories cannot be read has `null` for that list,
-with a gap. When any in-scope repository's direct collaborators cannot be
-read, the rows and their count are left out, with a gap that says how many
-repositories were not read.
+If a team's members or repositories can't be read, that list is `null` with a
+gap. If direct collaborators can't be read for any in-scope repository, the
+whole list and its count are left out, with a gap that says how many
+repositories could not be read.
 
 ### Repositories (`repositories`)
 
-- **trust**: omitted.
+- **trust**: not included.
 - **audit**: counts by visibility and default-branch protection, the
   organization's count of archived repositories (which are never in scope), and
   `per_repo[]` rows (name, visibility, archived, default branch, timestamps,
@@ -233,102 +225,101 @@ repositories were not read.
   or null, with the mechanisms that supply it), and the rulesets on the default
   branch (name, source, enforcement, rule types, and the bypass list when the
   token can see it).
-- **internal**: each repo row gains low-sensitivity metadata (description,
-  topics, license SPDX, stargazer count).
+- **internal**: adds each repository's description, topics, license, and star
+  count.
 
 ### CODEOWNERS (`codeowners`)
 
-- **trust**: omitted.
+- **trust**: not included.
 - **audit**: `per_repo[]` presence rows (repository, present, path). The path
   is the file GitHub uses, which is the first CODEOWNERS it finds in
   `.github/`, the root, or `docs/`, in that order.
-- **internal**: each row gains a SHA-256 content hash (computed in-process; file
-  contents are never emitted).
+- **internal**: adds a SHA-256 hash of each file. File contents are never
+  included.
 
 ### Webhooks (`webhooks`)
 
-- **trust**: omitted.
+- **trust**: not included.
 - **audit**: org / repo webhook counts, count-by-event, and per-webhook rows
   (id, active, content type, events, URL host only, last response code /
   status).
-- **internal**: no additions.
+- **internal**: nothing more.
 
 ### Deploy keys (`deploy_keys`)
 
-- **trust**: omitted.
+- **trust**: not included.
 - **audit**: total and read-write counts, and per-key rows (repository, id,
   title, read-only, created-at, fingerprint; the public key is fingerprinted,
   never emitted).
-- **internal**: each key row gains last-used.
+- **internal**: adds when each key was last used.
 
 ### Actions (`actions`)
 
-- **trust**: omitted.
+- **trust**: not included.
 - **audit**: org / repo self-hosted runner counts and org Actions secret
   count, per-runner rows (id, name, OS, status, busy, labels), and org Actions
   secret names (names only, never values).
-- **internal**: no additions.
+- **internal**: nothing more.
 
 ### Environments (`environments`)
 
-- **trust**: omitted.
-- **audit**: environment count, count of environments gated by required
+- **trust**: not included.
+- **audit**: environment count, count of environments with required
   reviewers, and `per_environment[]` rows: repository, name, required
   reviewers (team slugs and user logins), self-review prevention, wait timer,
   deployment branch policy (any / protected branches / custom, with the custom
   branch and tag patterns), administrator bypass, GitHub Apps enforcing custom
   deployment protection rules, and timestamps.
-- **internal**: no additions.
+- **internal**: nothing more.
 
 ### Apps (`apps`)
 
-- **trust**: omitted.
+- **trust**: not included.
 - **audit**: installed-App count and per-installation rows (app slug / id,
   suspended, permissions, timestamps, repository selection, subscribed
   events).
-- **internal**: no additions.
+- **internal**: nothing more.
 
 ### Fine-grained tokens (`tokens`)
 
-- **trust**: omitted.
+- **trust**: not included.
 - **audit**: grant count and per-token rows (id, owner, token name,
   permissions with their access levels, expires-at; token values are never
   emitted).
-- **internal**: each token row gains last-used.
+- **internal**: adds when each token was last used.
 
-Requires a fine-grained personal-access-token policy on the organization; on an
-unavailable feature the surface is omitted, with a gap.
+Requires a fine-grained personal access token policy on the organization.
+Without one, tokens are left out with a gap.
 
 ### Audit log (`audit_log`)
 
-- **trust**: omitted.
+- **trust**: not included.
 - **audit**: `count_by_category` of security-relevant events over the last 7 days.
-- **internal**: `events[]` slice (action, actor, repo, timestamp). Capped; see
-  Truncation.
+- **internal**: adds the events themselves in `events[]` (action, actor, repo,
+  timestamp), up to the limit in [Truncation](#truncation).
 
-Requires GitHub Enterprise Cloud; on an unavailable feature the surface is
-omitted. Its gap gives you the choice of moving to Enterprise Cloud.
+Requires GitHub Enterprise Cloud. Without it, the audit log is left out with a
+gap.
 
 ## Truncation
 
-Inventories are capped for very large orgs to keep artifacts within the
-per-collector size limit:
+Long lists are cut off to keep the files within the collector's size limit:
 
-| Surface | Cap | Sort (most-significant kept) |
+| List | Limit | Kept first |
 |---|---|---|
 | Repositories | 5,000 | private first, then most-recently-pushed |
 | Members | 10,000 | role rank (owner first), then login ascending |
 | Teams | 5,000 | slug ascending |
 | Direct collaborators | 10,000 | admins first, then repository, then login |
-| Environments | 5,000 | reviewer-gated first, then repository, then name |
+| Environments | 5,000 | those with required reviewers, then repository, then name |
 | Security findings | 5,000 per type, per repo | severity descending, then created-at |
 | Audit log | 5,000 events | API order, most recent first |
 | Actions runners and secret names | 10,000 per list | API order |
 | Installed Apps | 10,000 | API order |
 
-When a cap fires, the surface sets a `truncated` flag and a dropped-row count.
-The Actions and Apps counts are GitHub's totals, so they stay whole when the
-rows stop at the cap, and those surfaces set only the flag.
+A list that is cut off sets `truncated` and counts the rows left out. The
+Actions and Apps lists set only `truncated`, because their counts come from
+GitHub and are still complete.
 
 Some lists are also read only up to a cap. A list that reaches its cap may
 hold more than was read, so the counts taken from it are null, with the
@@ -336,7 +327,7 @@ schema's `x-epack-null` saying why, and the rows read are flagged `truncated`:
 
 | List | Read cap |
 |---|---|
-| Members, owners, outside collaborators, the members and outside collaborators without two-factor authentication, and the holders of each organization role with a repository role | 50,000 logins per list |
+| Members, owners, outside collaborators, the members and outside collaborators without two-factor authentication, and the members with each organization role that gives access to every repository | 50,000 logins per list |
 | SAML identities | 50,000 |
 | Webhooks | 200 per list: the organization's, and each repository's |
 | Teams | 10,000 |

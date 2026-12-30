@@ -2,15 +2,11 @@
 
 ## Authentication
 
-The collector supports two authentication methods. **GitHub App is recommended** for manual setups because it provides better security and audit capabilities. For managed or brokered runtimes, the collector can also consume a short-lived `GITHUB_TOKEN`.
+The collector can sign in with a GitHub App or a `GITHUB_TOKEN`. We recommend a GitHub App.
 
 ### GitHub App (Recommended)
 
-GitHub Apps provide the best security posture:
-- Not tied to a user account
-- Better audit logging
-- Higher rate limits
-- Recommended by GitHub for org-level integrations
+A GitHub App is not tied to one person's account and has higher rate limits.
 
 ```yaml
 collectors:
@@ -31,7 +27,7 @@ collectors:
    - **GitHub App name**: `epack-posture-collector` (or your preferred name)
    - **Homepage URL**: Your organization's URL
    - **Webhook**: Uncheck "Active" (not needed)
-3. Set **Permissions**. These are what the default `trust` level reads with, the same as [Required GitHub App Permissions](#required-github-app-permissions). For `audit` or `internal`, also grant the ones in [Additional permissions for audit and internal levels](#additional-permissions-for-audit-and-internal-levels).
+3. Set **Permissions**. The default `trust` level needs the ones below. For `audit` or `internal`, also grant the ones in [Additional permissions for audit and internal levels](#additional-permissions-for-audit-and-internal-levels).
    - **Repository permissions**:
      - Administration: Read-only
      - Code scanning alerts: Read-only
@@ -58,13 +54,13 @@ export GITHUB_APP_PRIVATE_KEY="$(cat /path/to/private-key.pem)"
 epack collect
 ```
 
-### `GITHUB_TOKEN` (Brokered Token or PAT)
+### `GITHUB_TOKEN`
 
-The collector accepts a `GITHUB_TOKEN` for GitHub API access. In practice this can be:
-- a short-lived GitHub installation token injected by a trusted runtime or broker
-- a classic PAT for manual setups
+`GITHUB_TOKEN` can be:
+- a short-lived GitHub App installation token
+- a classic personal access token
 
-Classic PATs still work, but they are not recommended when a short-lived or GitHub App-based flow is available.
+Use an installation token or a GitHub App instead of a classic token when you can.
 
 The collector recognizes an installation token by its `ghs_` prefix and applies the installation's [repository selection](#selected-repositories). The result's `signed_in_as.kind` is `installation_token`. GitHub does not show the token's permissions, so `signed_in_as.scopes` is empty and gaps do not set `missing_permission`.
 
@@ -83,7 +79,7 @@ Create a classic token with these scopes:
 - `read:org` - Members, owners, and SAML single sign-on
 - `admin:org` - (Optional) Read organization settings for 2FA status, and the organization roles
 
-**Note:** Without `admin:org`, the collector will still work but `two_factor_required` will be `null` (unknown) in the output, and `sign_in.mfa_required` and the admin counts and percentages are left out of the access file.
+**Note:** Without `admin:org`, the collector still works, but `two_factor_required` is `null`, and `sign_in.mfa_required` and the admin counts and percentages are left out of the access file.
 
 Only a GitHub App can list the organization's fine-grained personal access tokens. With a token, the access file's credential values are left out with a `permission_denied` gap.
 
@@ -172,13 +168,13 @@ A trust run reads these lists only for `artifacts/github.access-posture.json` an
 | Access | Installed GitHub Apps | `organization_administration: read` |
 | Access | The members' base permission, from the organization | `organization_administration: read` |
 | Access | Organization roles | `organization_custom_org_roles: read` |
-| Access | The members who hold an organization role based on admin, directly or through a team | `members: read` |
+| Access | Members with an organization role based on admin, directly or through a team | `members: read` |
 | Access | Fine-grained personal access tokens | `organization_personal_access_tokens: read` |
 | Access | Deploy keys of each in-scope repository | `administration: read` |
 | Vulnerability | Code scanning alerts of each in-scope repository | `security_events: read` |
 | Vulnerability | Dependabot alerts of each in-scope repository | `vulnerability_alerts: read` |
 
-Below the admin base permission, the access file's admins are the owners and the members who hold an organization role whose base role is admin, such as All-repository admin, directly or through a team. With the admin base permission every member is an admin, and the collector does not list the roles. Without Custom organization roles, the admin counts and percentages, `admin_count`, `admin_share_pct`, `local_admin_count`, `local_mfa_admin_count` and `local_admin_mfa_coverage_pct`, are left out with a `permission_denied` gap that names it. The owners still make `admins_present` and `local_admins_present` true.
+Below the admin base permission, the access file's admins are the owners and the members with an organization role based on admin, such as All-repository admin, directly or through a team. With the admin base permission every member is an admin, and the collector does not list the roles. Without Custom organization roles, the admin counts and percentages, `admin_count`, `admin_share_pct`, `local_admin_count`, `local_mfa_admin_count` and `local_admin_mfa_coverage_pct`, are left out with a `permission_denied` gap that names it. The owners still make `admins_present` and `local_admins_present` true.
 
 With a classic token, the member and SAML lists need `read:org`, the organization roles need `admin:org`, and the alert lists need `security_events`. The SAML read needs no extra plan. An organization without GitHub Enterprise Cloud has no SAML identity provider, so `sign_in.sso_configured` is false. To skip a file and its lists, leave its kind out of the `collect` config key:
 
@@ -190,19 +186,19 @@ config:
 
 ### Additional permissions for audit and internal levels
 
-The `audit` and `internal` [collection levels](levels.md) add the surfaces
-below. A missing permission skips just that surface, so you can grant
-incrementally. The collector result records a gap with the permission to
-grant.
+The `audit` and `internal` [collection levels](levels.md) also need the
+permissions below. You can grant them one at a time. The collector leaves out
+the data for any that are missing and lists the permission to grant in the
+collector result.
 
-| Surface | Gating permission | Needed for |
+| Data | Permission | Needed for |
 |---------|-------------------|------------|
 | Org access control, installed Apps, audit log | `organization_administration: read` | audit / internal |
 | Member inventory, SAML NameIDs, per-user 2FA | `members: read` | audit / internal |
-| Teams, their members and repositories, and the holders of organization roles | `members: read` | audit / internal |
+| Teams, their members and repositories, and the members with each organization role | `members: read` | audit / internal |
 | Organization roles | `organization_custom_org_roles: read` | audit / internal |
 | Branch-protection detail, deploy keys | `administration: read` | audit / internal |
-| Repository inventory, and the people added to each repository directly | `metadata: read` | audit / internal |
+| Repository inventory, and direct collaborators on each repository | `metadata: read` | audit / internal |
 | Rulesets on each default branch (rules, enforcement, bypass list) | `metadata: read` | audit / internal |
 | CODEOWNERS | `contents: read` | audit / internal |
 | Security-finding counts and inventories | `secret_scanning_alerts: read`, `security_events: read` (code scanning alerts), `vulnerability_alerts: read` (Dependabot alerts) | audit / internal |
@@ -216,22 +212,19 @@ grant.
 
 GitHub returns a ruleset's bypass list only to tokens with write access to the
 ruleset. With read-only permissions, `bypass_allowed` is `null` on each ruleset
-row. Its gap gives you a choice between giving the collector write access to
-rulesets and keeping it read-only. Where a repository's admin enforcement
-depends on such a ruleset, `admin_enforcement` is `null` as well.
+row, and `admin_enforcement` is `null` for a repository that depends on that
+ruleset. To collect it, give the collector write access to rulesets.
 
-Some surfaces are left out when the underlying feature simply isn't available.
-Their gaps list no permission. The **audit log** requires GitHub Enterprise
-Cloud, and its gap gives you the choice of moving to it. The **fine-grained
-token** inventory requires a fine-grained personal-access-token policy. The
-**security-finding counts and inventories** stay empty on repositories that
-don't have code scanning, secret scanning, or Dependabot alerts enabled. A run
-warning reports this and needs no action. A genuinely missing permission is
-reported as a gap with the permission instead, so you can tell the two apart.
+Some data is only available with certain GitHub features:
 
-For the legacy classic-PAT auth path, the equivalent scopes are `read:org`,
-`repo`, `admin:org_hook`, `admin:repo_hook`, and `read:audit_log` (Enterprise
-only). The PAT path is fading; migrate to a GitHub App where possible.
+- The audit log requires GitHub Enterprise Cloud.
+- Fine-grained tokens require a fine-grained personal access token policy.
+- Open alerts are only available for repositories with code scanning, secret
+  scanning, or Dependabot alerts turned on. The collector adds a warning for
+  the ones that are off. No action is needed.
+
+With a classic token, the equivalent scopes are `read:org`, `repo`,
+`admin:org_hook`, `admin:repo_hook`, and `read:audit_log` (Enterprise only).
 
 ### Note on Security Features
 
@@ -251,7 +244,7 @@ config:
 **"authentication required"**
 
 You must provide either:
-- `GITHUB_TOKEN` secret (for brokered token or PAT auth), or
+- `GITHUB_TOKEN` secret, or
 - `app_id` in config + `GITHUB_APP_PRIVATE_KEY` secret (for App auth)
 
 **"organization not found"**

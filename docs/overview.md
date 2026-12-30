@@ -1,66 +1,52 @@
 # GitHub Posture Collector
 
-The GitHub Posture Collector gathers security posture metrics from your GitHub organization.
+This collector shows how your GitHub organization protects its code and who has access to it.
 
 ## What It Collects
 
-This collector queries your GitHub organization and aggregates security posture coverage metrics:
+- **Branch protection**: the percentage of repositories whose default branch requires pull requests, reviews, status checks, signed commits, and other rules, from classic branch protection rules and rulesets
+- **Security features**: the percentage of repositories with Dependabot alerts, Dependabot security updates, code scanning, secret scanning, and push protection turned on
+- **Access**: the two-factor requirement, SAML single sign-on, members, admins, outside collaborators, fine-grained tokens, deploy keys, and installed GitHub Apps
+- **Vulnerability scanning**: Dependabot, code scanning, and secret scanning coverage, and whether any Dependabot or code scanning alerts are critical, high, or overdue
+- **Scope**: which repositories were included and the percentage of the organization they cover
 
-- **Scope**: The include/exclude patterns and repositories coverage percentage
-- **Posture Summary**: High-level coverage percentages for branch protection and security features
-- **Access Control**: Organization-level 2FA enforcement status
-- **Branch Protection Rules**: Per-rule coverage percentages from classic branch protection rules and rulesets (PR requirements, reviews, status checks, signed commits, admin enforcement, force pushes, deletions, linear history)
-- **Security Features**: Per-feature coverage percentages (vulnerability alerts, code scanning, secret scanning, push protection, Dependabot)
+At the `audit` level, the collector also lists your repositories, members, teams, and who has access to each repository. See [Collection levels](levels.md) for what each level adds.
 
-All metrics are expressed as coverage percentages (0-100) rather than raw counts, making it easy to track and compare security posture over time. The scope is included in the output, with the repository counts the percentages are taken over, so receivers can understand exactly what was covered.
+The collector writes up to three files in epack's normalized formats:
 
-The collector also writes three files in epack's normalized formats:
+- `artifacts/github.vcs-posture.json` (`evidencepack/vcs-posture@v1`): branch protection and repository coverage
+- `artifacts/github.access-posture.json` (`evidencepack/access-posture@v1`): members, admins, sign-in settings, tokens, deploy keys, and installed Apps
+- `artifacts/github.vuln-scanning.json` (`evidencepack/vuln-scanning@v1`): scanner coverage and open alerts
 
-- **`artifacts/github.vcs-posture.json`** (`evidencepack/vcs-posture@v1`): branch protection coverage and the share of repositories the scan covered
-- **`artifacts/github.access-posture.json`** (`evidencepack/access-posture@v1`): the two-factor requirement, SAML single sign-on, members, outside collaborators, admins and their two-factor authentication, fine-grained personal access tokens, deploy keys, and installed GitHub Apps
-- **`artifacts/github.vuln-scanning.json`** (`evidencepack/vuln-scanning@v1`): Dependabot, code scanning, and secret scanning coverage, with the open Dependabot and code scanning alerts by severity and the overdue ones
-
-A value GitHub has no data for, such as when a member last signed in, is left out with an `unsupported` gap. A value GitHub reports that the collector does not read, such as whether the organization requires SAML single sign-on, is left out with a `not_read` gap. You can leave any of these files out with the `collect` config key. The calls that feed only that file are then skipped.
+Some fields in these formats can't be filled from GitHub, such as when a member last signed in. The collector leaves them out and records a gap with the reason. To skip a file, leave it out of the `collect` config key.
 
 ## Not Collected
 
 GitHub offers the following through its API, and the collector does not read them.
 
-- **Custom role definitions and pending access.** What each custom repository role allows, invitations to a team or repository that have not been accepted, and the identity provider groups connected to teams. The collector reads the teams with their members and repositories, the people added to each repository, and who holds each organization role that covers every repository.
+- **Custom role definitions and pending access.** The permissions in custom repository roles, pending invitations to teams and repositories, and the identity provider groups connected to teams. Teams, direct collaborators, and organization roles that give access to every repository are collected.
 - **Actions configuration and other secrets.** Which actions the organization allows, the default permissions of the GITHUB_TOKEN, runner groups, and secrets and variables other than the organization's Actions secrets, which the collector lists by name.
-- **Security settings beyond the alerts.** Code security configurations, requests to dismiss alerts or bypass push protection, custom secret scanning patterns, and protection of branches other than the default branch. The collector reads each repository's open alerts and the rules in force on its default branch.
-- **Single sign-on and the enterprise.** Identities provisioned through SCIM, credentials members have authorized for SAML single sign-on, and settings of the enterprise that owns the organization. The collector reads one organization.
+- **Security settings beyond the alerts.** Code security configurations, requests to dismiss alerts or bypass push protection, custom secret scanning patterns, and protection of branches other than the default branch. Open alerts and the default branch's rules are collected.
+- **Single sign-on and the enterprise.** Identities provisioned through SCIM, credentials members have authorized for SAML single sign-on, and settings of the enterprise that owns the organization.
 - **IP allow list.** Whether the organization has an IP allow list enabled, and the allowed addresses. GitHub exposes these through its GraphQL API.
 
 The coverage reference lists what the collector reads of the GitHub API, and everything else the API offers with why it is left out, checked against GitHub's published API description: https://github.com/locktivity/epack-collector-github/blob/main/docs/coverage.md
 
-## Use Cases
-
-- **Third-party risk assessments**: Provide evidence of your GitHub security posture to customers and auditors
-- **Continuous assurance**: Automate evidence collection for ongoing compliance monitoring
-- **Security benchmarking**: Track security posture improvements over time
-
 ## How It Works
 
-1. The collector authenticates to GitHub using either:
-   - a GitHub App private key flow, or
-   - a `GITHUB_TOKEN` supplied by the runtime
-2. It queries the GitHub GraphQL API to fetch repository metadata and classic branch protection rules
-3. It queries the GitHub REST API to fetch the rulesets that apply to each default branch and security settings (secret scanning, push protection, Dependabot)
-4. For the access file, it reads the organization's members, owners, outside collaborators, and the members and outside collaborators without two-factor authentication. When the members' base permission is admin, every member counts as an admin. Below it, the admins are the owners and the members who hold an organization role whose base role is admin, such as All-repository admin, directly or through a team. The collector lists the organization roles, which needs the Custom organization roles permission, and the members who hold each role based on admin. It also reads the fine-grained token grants, deploy keys, and installed Apps, and the SAML identities from the GraphQL API
-5. For the vulnerability file, it lists each in-scope repository's open code scanning and Dependabot alerts
-6. At the audit level and above, it lists the teams with their members and repositories, the people added to each in-scope repository directly, and the holders of each organization role that covers every repository. That adds two calls per team, one per repository, and one per such role
-7. Metrics are aggregated into coverage percentages
-8. The output is wrapped in the epack collector protocol envelope and written to stdout, with a collector result artifact that records each value the collector could not read and why
+1. The collector signs in with a GitHub App or a `GITHUB_TOKEN`.
+2. It reads your repositories, their branch protection rules and rulesets, and their security settings.
+3. It reads your members, owners, outside collaborators, organization roles, tokens, deploy keys, and installed Apps for the access file.
+4. It reads each repository's open code scanning and Dependabot alerts for the vulnerability file.
+5. At the `audit` level and above, it reads more detail, including teams and direct collaborators.
+6. It calculates the percentages and writes the files. The collector result lists anything it could not read and why.
+
+Admins are the organization's owners and the members with an organization role based on admin, such as All-repository admin. When the base permission for members is admin, every member counts as an admin.
+
+At `audit`, reading teams and repository access takes two extra API calls per team, one per repository, and one per organization role that gives access to every repository. Long lists take more.
 
 ## Authentication
 
-**GitHub App authentication is recommended** for manual setups:
-- Not tied to a user account
-- Better audit logging
-- Higher rate limits
-- Recommended by GitHub for org-level integrations
-
-When the collector runs under a managed or brokered runtime, `GITHUB_TOKEN` may be a short-lived installation token instead of a user PAT.
+We recommend a GitHub App. It is not tied to one person's account and has higher rate limits. You can also use a `GITHUB_TOKEN`, which can be an App installation token or a classic personal access token.
 
 See [Configuration](configuration.md) for setup instructions.

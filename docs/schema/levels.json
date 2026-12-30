@@ -1,17 +1,17 @@
 {
   "trust": {
     "question": "Are controls operating effectively?",
-    "summary": "Organization-level pass/fail flags and percentages for branch protection, security features, repository coverage, the two-factor requirement, members, credentials, and scanner coverage. No repository names, member names, configurations, or findings.",
+    "summary": "Percentages and yes-or-no settings for branch protection, security features, two-factor authentication, members, credentials, and scanner coverage. Does not include repository names, member names, or individual alerts.",
     "access": ["administration: read", "contents: read", "metadata: read", "security_events: read", "secret_scanning_alerts: read", "vulnerability_alerts: read", "organization_administration: read", "organization_custom_org_roles: read", "members: read", "organization_personal_access_tokens: read"]
   },
   "audit": {
     "question": "Can a reviewer independently verify the controls?",
-    "summary": "Per-repository configuration and rule detail, member and repository inventories, open security-finding counts, organization access settings, CODEOWNERS presence, and environment protection detail. Each member has their two-factor status, and each webhook, deploy key, self-hosted runner, installed App, and fine-grained token has a row. Teams are listed with their members and repositories, beside the people added to a repository directly and the holders of roles that cover every repository. It also counts audit-log events by category and gives the counts behind each percentage.",
+    "summary": "Adds your repositories, members, teams, and who has access to each repository. Also adds branch protection rules, two-factor status, open alert counts, webhooks, deploy keys, self-hosted runners, installed Apps, fine-grained tokens, environments, the names of Actions secrets, which repositories have a CODEOWNERS file, audit log event counts, and the counts behind each percentage.",
     "access": ["repository_hooks: read", "organization_hooks: read", "actions: read", "organization_self_hosted_runners: read", "organization_secrets: read"]
   },
   "internal": {
     "question": "Can someone investigate and remediate issues?",
-    "summary": "Each member's last activity, when each deploy key and fine-grained token was last used, full security-finding inventories, and CODEOWNERS content hashes. It also holds a seven-day slice of audit-log events.",
+    "summary": "Adds individual security alerts, seven days of audit log events, each member's last activity, when each deploy key and fine-grained token was last used, and a hash of each CODEOWNERS file.",
     "access": []
   }
 }

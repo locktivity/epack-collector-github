@@ -39,7 +39,7 @@
       "enum": ["trust", "audit", "internal"],
       "description": "The collection level this artifact was gathered at. trust = org-level aggregates only; audit = per-repo configs + member/repo inventories + alert counts; internal = per-user activity, findings inventories, and the audit-log slice. Levels are cumulative.",
       "x-epack-label": "Collection level",
-      "x-epack-summary": "How deep the collection ran.",
+      "x-epack-summary": "The level this report was collected at: trust, audit, or internal.",
       "x-epack-kind": "enum",
       "x-epack-topic": "context"
     },
@@ -134,7 +134,7 @@
       "type": "object",
       "description": "High-level security posture summary",
       "x-epack-label": "Overall protection summary",
-      "x-epack-summary": "Top-line adoption of branch protection and security features across repositories.",
+      "x-epack-summary": "The share of repositories with branch protection and security features.",
       "required": ["branch_protection_coverage", "security_features_coverage"],
       "properties": {
         "branch_protection_coverage": {
@@ -1196,9 +1196,9 @@
     "repository_access": {
       "type": "object",
       "x-epack-level": "audit",
-      "description": "Audit level and above. How people have access to the in-scope repositories beyond owning the organization and the members' base permission, which is access_control/default_repository_permission: through a team, added to a repository directly, or by holding an organization role that grants a repository role on every repository.",
+      "description": "Audit level and above. Access to the in-scope repositories through teams, direct access, and organization roles. Every member also has the base permission in access_control/default_repository_permission, and owners have admin access.",
       "x-epack-label": "Repository access",
-      "x-epack-summary": "Teams and the repositories they can use, people added to a repository directly, and who holds an organization role that covers every repository.",
+      "x-epack-summary": "Who has access to your repositories through a team, direct access, or an organization role.",
       "properties": {
         "team_count": {
           "type": ["integer", "null"],
@@ -1216,7 +1216,7 @@
           "type": "array",
           "description": "One row per team, up to 5,000. When cut short, it keeps the first by slug.",
           "x-epack-label": "Teams",
-          "x-epack-summary": "One row per team, with its members and the repositories it has access to.",
+          "x-epack-summary": "Each team, its members, and the repositories it can access.",
           "items": {
             "type": "object",
             "required": ["slug", "name", "members", "repositories"],
@@ -1225,7 +1225,7 @@
                 "type": "string",
                 "description": "The team's slug, which GitHub uses in its URLs and API.",
                 "x-epack-label": "Team",
-                "x-epack-summary": "The short name GitHub gives the team in URLs.",
+                "x-epack-summary": "The team's name as it appears in its GitHub URL.",
                 "x-epack-kind": "identifier",
                 "x-epack-topic": "context",
                 "x-epack-source": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams"
@@ -1243,7 +1243,7 @@
                 "type": "string",
                 "description": "The slug of the team this one is nested under. Absent for a top-level team.",
                 "x-epack-label": "Parent team",
-                "x-epack-summary": "The team this one is nested under. A nested team also has its parent's repository access.",
+                "x-epack-summary": "The team above this one. A child team also has its parent's repository access.",
                 "x-epack-kind": "identifier",
                 "x-epack-topic": "identity_access",
                 "x-epack-source": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams"
@@ -1252,7 +1252,7 @@
                 "type": ["array", "null"],
                 "description": "The team's members, up to 5,000. GitHub lists the members of its child teams too. Empty for a team with none, and null with a gap when they could not be read.",
                 "x-epack-label": "Team members",
-                "x-epack-summary": "Who is on the team, with their team role.",
+                "x-epack-summary": "The people on this team.",
                 "items": {
                   "type": "object",
                   "required": ["login", "role", "inherited"],
@@ -1262,7 +1262,7 @@
                       "x-epack-personal": true,
                       "description": "The person's GitHub login.",
                       "x-epack-label": "Login",
-                      "x-epack-summary": "GitHub username of this team member.",
+                      "x-epack-summary": "The team member's GitHub username.",
                       "x-epack-kind": "identifier",
                       "x-epack-topic": "identity_access",
                       "x-epack-source": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams"
@@ -1271,7 +1271,7 @@
                       "type": "string",
                       "description": "The person's role on the team, as GitHub reports it: member or maintainer.",
                       "x-epack-label": "Team role",
-                      "x-epack-summary": "Whether this person is a member of the team or a maintainer, who can add and remove its members.",
+                      "x-epack-summary": "Member or maintainer. Maintainers can add and remove team members.",
                       "x-epack-kind": "enum",
                       "x-epack-topic": "identity_access",
                       "x-epack-source": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams"
@@ -1280,7 +1280,7 @@
                       "type": "boolean",
                       "description": "Whether the person is listed because they are on a child team.",
                       "x-epack-label": "Through a child team",
-                      "x-epack-summary": "Whether this person is on the team through a team nested under it.",
+                      "x-epack-summary": "Whether this person is listed because they are on a child team.",
                       "x-epack-kind": "status",
                       "x-epack-topic": "identity_access",
                       "x-epack-source": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams",
@@ -1294,7 +1294,7 @@
                 "type": ["array", "null"],
                 "description": "The in-scope repositories the team has access to, among the first 5,000 GitHub lists for it. Empty for a team with none in scope, and null with a gap when they could not be read.",
                 "x-epack-label": "Team repositories",
-                "x-epack-summary": "Which repositories the team has access to, and at what role.",
+                "x-epack-summary": "The repositories this team can access, and its role on each.",
                 "items": {
                   "type": "object",
                   "required": ["repository", "role"],
@@ -1303,7 +1303,7 @@
                       "type": "string",
                       "description": "The repository, as owner/name.",
                       "x-epack-label": "Repository",
-                      "x-epack-summary": "A repository the team has access to.",
+                      "x-epack-summary": "A repository the team can access.",
                       "x-epack-kind": "identifier",
                       "x-epack-topic": "identity_access",
                       "x-epack-source": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams"
@@ -1312,7 +1312,7 @@
                       "type": "string",
                       "description": "The team's repository role, as GitHub names it: read, triage, write, maintain, admin, or the name of a custom role.",
                       "x-epack-label": "Repository role",
-                      "x-epack-summary": "What the team's members can do in this repository, from read to admin, or a custom role.",
+                      "x-epack-summary": "The team's role on the repository, such as read, write, or admin.",
                       "x-epack-kind": "enum",
                       "x-epack-topic": "identity_access",
                       "x-epack-source": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
@@ -1323,8 +1323,8 @@
               "truncated": {
                 "type": "boolean",
                 "description": "Present and true when the team has more than 5,000 members or 5,000 repositories, so a list here is cut short.",
-                "x-epack-label": "Team cut short",
-                "x-epack-summary": "True if the team has more members or repositories than the collector lists.",
+                "x-epack-label": "Team details capped",
+                "x-epack-summary": "True if the team has more than 5,000 members or 5,000 repositories, so some are missing.",
                 "x-epack-kind": "status",
                 "x-epack-topic": "context"
               }
@@ -1336,18 +1336,18 @@
           "minimum": 0,
           "x-epack-null": "A repository's list reached the 5,000 direct collaborators the collector reads per repository, so it may have more and the count is not given",
           "x-epack-rollup": { "rows": "direct_collaborators", "as": "count", "truncated": "truncated" },
-          "description": "Entries in direct_collaborators: a person added to two repositories counts twice. Null when any in-scope repository's could not be listed.",
-          "x-epack-label": "Direct repository grants",
-          "x-epack-summary": "How many times a person was added to an in-scope repository directly, without a team.",
+          "description": "Number of rows in direct_collaborators. Null when the direct collaborators of any in-scope repository could not be listed.",
+          "x-epack-label": "Direct access grants",
+          "x-epack-summary": "Number of times someone was given direct access to a repository. A person with direct access to two repositories counts twice.",
           "x-epack-kind": "count",
           "x-epack-topic": "identity_access",
           "x-epack-source": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
         },
         "direct_collaborators": {
           "type": "array",
-          "description": "One row for each person added to an in-scope repository directly, member or outside collaborator, up to 10,000. When cut short, it keeps admins first. Left out when any repository's could not be listed.",
+          "description": "One row for each person given direct access to an in-scope repository, member or outside collaborator, up to 10,000. When there are more, admins are kept first. Left out when the direct collaborators of any repository could not be listed.",
           "x-epack-label": "Direct collaborators",
-          "x-epack-summary": "People added to a repository directly, and their role on it.",
+          "x-epack-summary": "People given direct access to a repository, and their role on it.",
           "items": {
             "type": "object",
             "required": ["repository", "login", "role"],
@@ -1356,7 +1356,7 @@
                 "type": "string",
                 "description": "The repository, as owner/name.",
                 "x-epack-label": "Repository",
-                "x-epack-summary": "The repository this person was added to.",
+                "x-epack-summary": "The repository this person can access.",
                 "x-epack-kind": "identifier",
                 "x-epack-topic": "identity_access",
                 "x-epack-source": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
@@ -1366,16 +1366,16 @@
                 "x-epack-personal": true,
                 "description": "The person's GitHub login.",
                 "x-epack-label": "Login",
-                "x-epack-summary": "GitHub username of the person added to the repository.",
+                "x-epack-summary": "The person's GitHub username.",
                 "x-epack-kind": "identifier",
                 "x-epack-topic": "identity_access",
                 "x-epack-source": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
               },
               "role": {
                 "type": "string",
-                "description": "The person's highest repository role on it from any source, as GitHub names it: read, triage, write, maintain, admin, or the name of a custom role. GitHub does not say which source gives the role, so an owner added to a repository has admin here whatever role they were added with.",
+                "description": "The person's highest role on the repository from any source, as GitHub names it: read, triage, write, maintain, admin, or the name of a custom role. GitHub does not say where the role comes from, so an owner with direct access is always listed as admin.",
                 "x-epack-label": "Repository role",
-                "x-epack-summary": "The highest role this person has on the repository, counting their teams and organization roles too.",
+                "x-epack-summary": "The person's highest role on the repository, including access from teams and organization roles.",
                 "x-epack-kind": "enum",
                 "x-epack-topic": "identity_access",
                 "x-epack-source": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
@@ -1385,9 +1385,9 @@
         },
         "organization_roles": {
           "type": "array",
-          "description": "One row for each organization role with a base role, which gives its holders that repository role on every repository. Left out when the roles could not be listed.",
-          "x-epack-label": "Organization-wide roles",
-          "x-epack-summary": "Roles that give repository access across the whole organization, and who holds them.",
+          "description": "One row for each organization role that gives access to every repository. Left out when the roles could not be listed.",
+          "x-epack-label": "Organization roles",
+          "x-epack-summary": "Organization roles that give access to every repository, and the members who have them.",
           "items": {
             "type": "object",
             "required": ["name", "base_role", "holders"],
@@ -1396,16 +1396,16 @@
                 "type": "string",
                 "description": "The role's name in GitHub's API, such as all_repo_admin for All-repository admin, or the name of a custom role.",
                 "x-epack-label": "Role name",
-                "x-epack-summary": "The organization role, such as all_repo_admin.",
+                "x-epack-summary": "The role's name, such as all_repo_admin.",
                 "x-epack-kind": "identifier",
                 "x-epack-topic": "identity_access",
                 "x-epack-source": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles"
               },
               "base_role": {
                 "type": "string",
-                "description": "The repository role its holders have on every repository, as GitHub names it, such as read, write or admin.",
+                "description": "The repository role members get on every repository, as GitHub names it, such as read, write or admin.",
                 "x-epack-label": "Repository role",
-                "x-epack-summary": "What the role's holders can do in every repository.",
+                "x-epack-summary": "The access this role gives to every repository, such as read, write, or admin.",
                 "x-epack-kind": "enum",
                 "x-epack-topic": "identity_access",
                 "x-epack-source": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles"
@@ -1414,9 +1414,9 @@
                 "type": ["array", "null"],
                 "x-epack-personal": true,
                 "items": { "type": "string" },
-                "description": "The logins of the members who hold the role, directly or through a team. Empty when no one does, and null with a gap when they could not be read.",
-                "x-epack-label": "Holders",
-                "x-epack-summary": "GitHub usernames of the members who hold this role, directly or through a team.",
+                "description": "The logins of the members who have the role, directly or through a team. Empty when no one does, and null with a gap when they could not be read.",
+                "x-epack-label": "Members with this role",
+                "x-epack-summary": "GitHub usernames of the members who have this role, directly or through a team.",
                 "x-epack-kind": "identifier",
                 "x-epack-topic": "identity_access",
                 "x-epack-source": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles"
@@ -1427,8 +1427,8 @@
         "truncated": {
           "type": "boolean",
           "description": "Present and true when per_team was cut short at 5,000 rows, direct_collaborators at 10,000, or a list reached what the collector reads: 10,000 teams, or 5,000 direct collaborators in one repository.",
-          "x-epack-label": "List truncated",
-          "x-epack-summary": "True if the team or direct collaborator rows are partial.",
+          "x-epack-label": "Repository access list capped",
+          "x-epack-summary": "True if some teams or direct collaborators are missing because a list reached its limit.",
           "x-epack-kind": "status",
           "x-epack-topic": "context"
         },
@@ -1436,8 +1436,8 @@
           "type": "integer",
           "minimum": 0,
           "description": "Rows left out when per_team or direct_collaborators was cut short. A list that reached what the collector reads may have more rows than this counts.",
-          "x-epack-label": "Rows dropped",
-          "x-epack-summary": "How many team and direct collaborator rows were left out by the row limits.",
+          "x-epack-label": "Teams and collaborators omitted",
+          "x-epack-summary": "Number of teams and direct collaborators left out because of the row limits. When a list reached its read limit, more were left out than this counts.",
           "x-epack-kind": "count",
           "x-epack-topic": "context"
         }
@@ -1580,7 +1580,7 @@
                 "type": "string",
                 "description": "PUBLIC, PRIVATE, or INTERNAL, as GitHub's GraphQL API names it.",
                 "x-epack-label": "Visibility",
-                "x-epack-summary": "Whether the repository is public, private, or internal. A repository turning public is a material exposure change.",
+                "x-epack-summary": "Whether the repository is public, private, or internal. Anyone can read a public repository.",
                 "x-epack-kind": "enum",
                 "x-epack-topic": "configuration",
                 "x-epack-source": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility"
@@ -2299,7 +2299,7 @@
                 "type": "string",
                 "description": "The repository, as owner/name.",
                 "x-epack-label": "Repository",
-                "x-epack-summary": "Which repository this deploy key unlocks.",
+                "x-epack-summary": "The repository this deploy key can access.",
                 "x-epack-kind": "identifier",
                 "x-epack-topic": "context",
                 "x-epack-source": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys"
@@ -2317,7 +2317,7 @@
                 "type": "string",
                 "description": "The title given to the key when it was added.",
                 "x-epack-label": "Title",
-                "x-epack-summary": "The human-given name of the deploy key.",
+                "x-epack-summary": "The name given to the deploy key.",
                 "x-epack-kind": "identifier",
                 "x-epack-topic": "context",
                 "x-epack-source": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys"
@@ -2978,7 +2978,7 @@
                 "x-epack-personal": true,
                 "description": "Login of the token's owner.",
                 "x-epack-label": "Owner",
-                "x-epack-summary": "The user who owns the token and therefore holds this access into the org.",
+                "x-epack-summary": "The user who owns the token.",
                 "x-epack-kind": "identifier",
                 "x-epack-topic": "identity_access",
                 "x-epack-source": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
@@ -2987,7 +2987,7 @@
                 "type": "string",
                 "description": "The name the owner gave the token.",
                 "x-epack-label": "Token name",
-                "x-epack-summary": "The owner-given name of the token.",
+                "x-epack-summary": "The name the owner gave the token.",
                 "x-epack-kind": "identifier",
                 "x-epack-topic": "context",
                 "x-epack-source": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
@@ -3015,7 +3015,7 @@
                 "type": "string",
                 "description": "When the token expires, as GitHub reports it. Absent when it does not.",
                 "x-epack-label": "Expires",
-                "x-epack-summary": "When the token expires. A token with no expiration is a standing credential and higher risk.",
+                "x-epack-summary": "When the token expires. A token with no expiration is higher risk.",
                 "x-epack-kind": "date",
                 "x-epack-topic": "identity_access",
                 "x-epack-source": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"

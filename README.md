@@ -1,62 +1,50 @@
 # epack-collector-github
 
-An epack collector built with the [Component SDK](https://github.com/locktivity/epack) that gathers GitHub organization security posture metrics.
+An [epack](https://github.com/locktivity/epack) collector for GitHub organizations. It collects branch protection, security features, access, and open security alerts.
 
-See [docs/](docs/) for detailed documentation.
+See [docs/](docs/) for the full documentation.
 
 ## What It Collects
 
-- **Posture Summary**: Branch protection and security features coverage percentages
-- **Access Control**: Organization-level 2FA enforcement status
-- **Branch Protection Rules**: Per-rule coverage from classic branch protection rules and rulesets (PR requirements, reviews, status checks, signed commits, admin enforcement, force pushes, deletions, linear history)
-- **Security Features**: Per-feature coverage (vulnerability alerts, code scanning, secret scanning, push protection, Dependabot)
-- **Access**: The two-factor requirement, SAML single sign-on, members, admins and their two-factor authentication, fine-grained tokens, deploy keys, and installed GitHub Apps
-- **Vulnerability scanning**: Dependabot, code scanning, and secret scanning coverage, with open alerts by severity and the overdue ones
+- **Branch protection**: the percentage of repositories with each rule in place, from classic branch protection rules and rulesets
+- **Security features**: the percentage of repositories with Dependabot alerts, Dependabot security updates, code scanning, secret scanning, and push protection turned on
+- **Access**: the two-factor requirement, SAML single sign-on, members, admins, fine-grained tokens, deploy keys, and installed GitHub Apps
+- **Vulnerability scanning**: Dependabot, code scanning, and secret scanning coverage, and whether any Dependabot or code scanning alerts are critical, high, or overdue
 
-At `audit` and `internal` levels the collector also gathers per-repo
-configuration, member and repository inventories, teams and repository
-access, security-finding inventories,
-CODEOWNERS, webhooks, deploy keys, Actions runners, deployment environments,
-installed GitHub Apps, fine-grained token grants, and a security-relevant
-audit-log slice. See [Collection levels](#collection-levels).
+The `audit` and `internal` levels add more detail.
 
 ## Collection levels
 
-The collector reads the `level` config key (`trust`, `audit`, or `internal`,
-default `trust`) and gathers more detail at higher levels. Levels are
-cumulative. The level it ran at is stamped on the output as
-`collected_at_level`.
+Set `level` in the config to `trust`, `audit`, or `internal`. The default is
+`trust`. Each level includes everything in the one before it.
 
-- **trust**: organization-level pass/fail and percentage signals only. No repo
-  names, member names, configurations, or findings.
-- **audit**: adds per-repo configuration and rule details, member and repository
-  inventories with each member's 2FA status, open security-finding counts,
-  CODEOWNERS presence, deployment-environment protection detail, and a row per
-  webhook, deploy key, runner, installed App, and token. Lists each team's
-  members and repositories, and the people added to each repository directly.
-- **internal**: adds each member's last activity, when each deploy key and
-  token was last used, full security-finding inventories, CODEOWNERS content
-  hashes, and a seven-day audit-log slice.
+- **trust**: percentages and yes-or-no settings for the whole organization. It
+  does not include repository names, member names, or individual alerts.
+- **audit**: adds your repositories, members, teams, and who has access to each
+  repository. Also adds branch protection rules, two-factor status, open alert
+  counts, webhooks, deploy keys, runners, installed Apps, fine-grained tokens,
+  environments, and which repositories have a CODEOWNERS file.
+- **internal**: adds individual security alerts, seven days of audit log events,
+  each member's last activity, when each deploy key and token was last used,
+  and a hash of each CODEOWNERS file.
 
-The collector never emits repository contents, pull request or issue bodies,
-webhook secrets, or token values at any level.
+The collector never includes repository contents, pull request or issue text,
+webhook secrets, or token values.
 
-See [docs/levels.md](docs/levels.md) for the full per-surface breakdown.
+See [docs/levels.md](docs/levels.md) for the full list.
 
 ```yaml
 collectors:
   github:
-    source: locktivity/epack-collector-github@^0.2
+    source: locktivity/epack-collector-github@^0.4
     config:
       organization: myorg
       level: audit
 ```
 
-> **Upgrading to v0.2.x:** the `audit` and `internal` levels require additional
-> GitHub App permissions (see below). Bumping the collector version without
-> granting them does not fail the run. Each affected surface is left out, with
-> a gap that records the permission to grant. The surfaces that need new
-> permissions are simply skipped until the App is re-authorized.
+The `audit` and `internal` levels need more GitHub App permissions than
+`trust`. If one is missing, the run still succeeds. The collector result lists
+what was left out and the permission to grant.
 
 ## Output and exit codes
 
@@ -65,42 +53,38 @@ The collector emits these artifacts:
 - `artifacts/github.details.json`: the detailed posture, described by
   [docs/schema/v1.0.0.json](docs/schema/v1.0.0.json). It is written from the
   audit level.
-- `artifacts/github.vcs-posture.json`: the normalized
-  `evidencepack/vcs-posture@v1` view of branch protection and repository
-  coverage. At every level, its `repositories_present` field records whether
-  any repository was in scope. From the audit level, the artifact also has
-  the repository count for each percentage.
-- `artifacts/github.access-posture.json`: the normalized
-  `evidencepack/access-posture@v1` view of who can get into the
-  organization and how they sign in.
-- `artifacts/github.vuln-scanning.json`: the normalized
-  `evidencepack/vuln-scanning@v1` view of Dependabot, code scanning, and
-  secret scanning.
+- `artifacts/github.vcs-posture.json`: branch protection and repository
+  coverage in epack's `evidencepack/vcs-posture@v1` format. The repository
+  counts behind the percentages are added at the audit level.
+- `artifacts/github.access-posture.json`: members, admins, sign-in settings,
+  tokens, deploy keys, and installed Apps in epack's
+  `evidencepack/access-posture@v1` format.
+- `artifacts/github.vuln-scanning.json`: Dependabot, code scanning, and secret
+  scanning in epack's `evidencepack/vuln-scanning@v1` format.
 - `artifacts/github.collector-result.json`: what the collector could not read
   and why, the GitHub calls it made, and the identity it signed in as.
 
-See [docs/levels.md](docs/levels.md#normalized-artifacts) for what the
-access and vulnerability files hold at each level.
+See [docs/levels.md](docs/levels.md#normalized-artifacts) for what each
+posture file includes at each level.
 
 A value the collector could not read is left out, as `null` or an absent
 field, and the collector result records a gap for it with a code such as
 `permission_denied` or `vendor_error`. The collector never writes 0, `false`,
-or an empty list in its place. A percentage over no repositories is `null`.
-At every level, `scope.repositories_present` records whether any repository is
-in scope. From the audit level, `scope` carries the repository counts the
-percentages are taken over, and `protected_repository_count` and the
-`repository_counts` objects carry the count each percentage is taken of.
+or an empty list in its place. Percentages are `null` when no repositories are
+in scope.
 
-When the collector emits, it checks the detailed artifact against its schema
-and the normalized artifact against epack's schema for its type. Anything that
-does not hold, such as a percentage over no repositories, is listed in the
-collector result under `checks`. A check finding never fails the run.
+The collector checks each file against its schema and lists any problem in the
+collector result under `checks`. These problems do not fail the run.
 
 Once the sign-in works, the run exits 0 even when some values are left out. It
-fails only when the configuration is invalid (exit 2) or the sign-in fails: a
-rejected token or App key exits 3 with `auth_failed`, a refused organization
-read exits 3 with `permission_denied`, an organization GitHub does not find
-exits 2 with `config_invalid`, and GitHub failing during the sign-in exits 4.
+fails only in these cases:
+
+| Exit code | Code | Cause |
+|---|---|---|
+| 2 | `config_invalid` | The configuration is invalid, or GitHub has no organization by that name |
+| 3 | `auth_failed` | GitHub rejected the token or App key |
+| 3 | `permission_denied` | The credential is not allowed to read the organization |
+| 4 | | GitHub returned an error during sign-in |
 
 ## Required GitHub App permissions
 
@@ -111,27 +95,26 @@ permission (read). The organization roles, which can make a member an admin,
 need the organization Custom organization roles permission (read). Without it,
 the access file's admin counts and percentages are left out with a
 `permission_denied` gap.
-`audit` and `internal` add more surfaces, each gated by its own
-read-only permission. A missing permission skips just that surface, so you can
-grant incrementally. The collector result records a gap with the permission to
-grant.
+
+`audit` and `internal` need more read-only permissions. You can grant them one
+at a time. The collector leaves out the data for any that are missing and lists
+the permission to grant in the collector result.
 
 See [docs/configuration.md](docs/configuration.md#required-github-app-permissions)
-for the full reference: the per-surface permission table, which surfaces degrade
-to warnings when an org feature is unavailable, and the classic-PAT equivalents.
+for the full list of permissions and the equivalent scopes for a classic token.
 
 ## Quick Start
 
 ### Using GitHub App (Recommended)
 
-GitHub App authentication provides better security: not tied to a user, better audit logging, higher rate limits.
+A GitHub App is not tied to one person's account and has higher rate limits.
 
 ```yaml
 stream: myorg/github-posture
 
 collectors:
   github:
-    source: locktivity/epack-collector-github@^0.2
+    source: locktivity/epack-collector-github@^0.4
     config:
       organization: myorg
       app_id: 123456
@@ -147,14 +130,14 @@ epack collect
 
 See [docs/configuration.md](docs/configuration.md) for GitHub App setup instructions.
 
-### Using `GITHUB_TOKEN` (Brokered Token or PAT)
+### Using `GITHUB_TOKEN`
 
 ```yaml
 stream: myorg/github-posture
 
 collectors:
   github:
-    source: locktivity/epack-collector-github@^0.2
+    source: locktivity/epack-collector-github@^0.4
     config:
       organization: myorg
     secrets:
@@ -167,8 +150,8 @@ epack collect
 ```
 
 `GITHUB_TOKEN` can be either:
-- a short-lived GitHub installation token injected by a trusted runtime or broker
-- a classic personal access token for manual setups
+- a short-lived GitHub App installation token
+- a classic personal access token
 
 ## Binary Download
 
