@@ -6,8 +6,8 @@ What the collector reads of the GitHub API, and what it leaves out, checked agai
 |---|---|
 | In the description | 1577 |
 | Read operations in scope | 777 |
-| Called by the collector | 27 |
-| Not collected | 276, in 15 items |
+| Called by the collector | 31 |
+| Not collected | 272, in 15 items |
 | Left out as irrelevant | 472 |
 
 ## What the collector reads
@@ -15,12 +15,14 @@ What the collector reads of the GitHub API, and what it leaves out, checked agai
 - **actions:** `actions/list-self-hosted-runners-for-org` (GET /orgs/{org}/actions/runners); `actions/list-org-secrets` (GET /orgs/{org}/actions/secrets); `actions/list-self-hosted-runners-for-repo` (GET /repos/{owner}/{repo}/actions/runners)
 - **apps:** `apps/create-installation-access-token` (POST /app/installations/{installation_id}/access_tokens); `apps/list-repos-accessible-to-installation` (GET /installation/repositories)
 - **code-scanning:** `code-scanning/list-alerts-for-repo` (GET /repos/{owner}/{repo}/code-scanning/alerts); `code-scanning/list-recent-analyses` (GET /repos/{owner}/{repo}/code-scanning/analyses); `code-scanning/get-default-setup` (GET /repos/{owner}/{repo}/code-scanning/default-setup)
+- **collaborators:** `repos/list-collaborators` (GET /repos/{owner}/{repo}/collaborators)
 - **dependabot:** `dependabot/list-alerts-for-repo` (GET /repos/{owner}/{repo}/dependabot/alerts)
 - **deploy-keys:** `repos/list-deploy-keys` (GET /repos/{owner}/{repo}/keys)
 - **deployments:** `repos/get-all-environments` (GET /repos/{owner}/{repo}/environments)
 - **orgs:** `orgs/get` (GET /orgs/{org}); `orgs/get-audit-log` (GET /orgs/{org}/audit-log); `orgs/list-webhooks` (GET /orgs/{org}/hooks); `orgs/list-app-installations` (GET /orgs/{org}/installations); `orgs/list-pending-invitations` (GET /orgs/{org}/invitations); `orgs/list-members` (GET /orgs/{org}/members); `orgs/list-org-roles` (GET /orgs/{org}/organization-roles); `orgs/list-org-role-users` (GET /orgs/{org}/organization-roles/{role_id}/users); `orgs/list-outside-collaborators` (GET /orgs/{org}/outside_collaborators); `orgs/list-pat-grants` (GET /orgs/{org}/personal-access-tokens)
 - **repos:** `repos/get` (GET /repos/{owner}/{repo}); `repos/get-content` (GET /repos/{owner}/{repo}/contents/{path}); `repos/list-webhooks` (GET /repos/{owner}/{repo}/hooks); `repos/get-branch-rules` (GET /repos/{owner}/{repo}/rules/branches/{branch}); `repos/get-repo-ruleset` (GET /repos/{owner}/{repo}/rulesets/{ruleset_id})
 - **secret-scanning:** `secret-scanning/list-alerts-for-repo` (GET /repos/{owner}/{repo}/secret-scanning/alerts)
+- **teams:** `teams/list` (GET /orgs/{org}/teams); `teams/list-members-in-org` (GET /orgs/{org}/teams/{team_slug}/members); `teams/list-repos-in-org` (GET /orgs/{org}/teams/{team_slug}/repos)
 
 ## Not collected
 
@@ -140,13 +142,10 @@ Pending invitations to a team, and the identity provider groups connected to tea
 - `teams/external-idp-group-info-for-org` (GET /orgs/{org}/external-group/{group_id})
 - `teams/list-external-idp-groups-for-org` (GET /orgs/{org}/external-groups)
 - `teams/list-idp-groups-for-org` (GET /orgs/{org}/team-sync/groups)
-- `teams/list` (GET /orgs/{org}/teams)
 - `teams/get-by-name` (GET /orgs/{org}/teams/{team_slug})
 - `teams/list-linked-external-idp-groups-to-team-for-org` (GET /orgs/{org}/teams/{team_slug}/external-groups)
 - `teams/list-pending-invitations-in-org` (GET /orgs/{org}/teams/{team_slug}/invitations)
-- `teams/list-members-in-org` (GET /orgs/{org}/teams/{team_slug}/members)
 - `teams/get-membership-for-user-in-org` (GET /orgs/{org}/teams/{team_slug}/memberships/{username})
-- `teams/list-repos-in-org` (GET /orgs/{org}/teams/{team_slug}/repos)
 - `teams/check-permissions-for-repo-in-org` (GET /orgs/{org}/teams/{team_slug}/repos/{owner}/{repo})
 - `teams/list-idp-groups-in-org` (GET /orgs/{org}/teams/{team_slug}/team-sync/group-mappings)
 - `teams/list-child-in-org` (GET /orgs/{org}/teams/{team_slug}/teams)
@@ -163,7 +162,6 @@ The permissions in each custom repository role, invitations to a repository that
 - `orgs/get-org-role` (GET /orgs/{org}/organization-roles/{role_id})
 - `orgs/list-org-role-teams` (GET /orgs/{org}/organization-roles/{role_id}/teams)
 - `orgs/list-repo-fine-grained-permissions` (GET /orgs/{org}/repository-fine-grained-permissions)
-- `repos/list-collaborators` (GET /repos/{owner}/{repo}/collaborators)
 - `repos/check-collaborator` (GET /repos/{owner}/{repo}/collaborators/{username})
 - `repos/get-collaborator-permission-level` (GET /repos/{owner}/{repo}/collaborators/{username}/permission)
 - `repos/list-invitations` (GET /repos/{owner}/{repo}/invitations)
