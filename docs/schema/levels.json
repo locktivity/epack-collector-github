@@ -2,12 +2,12 @@
   "trust": {
     "question": "Are controls operating effectively?",
     "summary": "Percentages and yes-or-no settings for branch protection, security features, two-factor authentication, members, credentials, and scanner coverage. Does not include repository names, member names, or individual alerts.",
-    "access": ["administration: read", "contents: read", "metadata: read", "security_events: read", "secret_scanning_alerts: read", "vulnerability_alerts: read", "organization_administration: read", "organization_custom_org_roles: read", "members: read", "organization_personal_access_tokens: read"]
+    "access": ["administration: read", "metadata: read", "security_events: read", "vulnerability_alerts: read", "organization_administration: read", "organization_custom_org_roles: read", "members: read", "organization_personal_access_tokens: read"]
   },
   "audit": {
     "question": "Can a reviewer independently verify the controls?",
     "summary": "Adds your repositories, members, teams, and who has access to each repository. Also adds branch protection rules, two-factor status, open alert counts, webhooks, deploy keys, self-hosted runners, installed Apps, fine-grained tokens, environments, the names of Actions secrets, which repositories have a CODEOWNERS file, audit log event counts, and the counts behind each percentage.",
-    "access": ["repository_hooks: read", "organization_hooks: read", "actions: read", "organization_self_hosted_runners: read", "organization_secrets: read"]
+    "access": ["contents: read", "secret_scanning_alerts: read", "repository_hooks: read", "organization_hooks: read", "actions: read", "organization_self_hosted_runners: read", "organization_secrets: read"]
   },
   "internal": {
     "question": "Can someone investigate and remediate issues?",
