@@ -881,16 +881,17 @@ func (s *githubSim) orgRoles() {
 	s.t.Get("github.org_roles.list", s.orgURL("/organization-roles"), reads("organization_custom_org_roles"), map[string]any{"total_count": len(roles), "roles": roles})
 }
 
-// team renders a group as GitHub lists a team.
+// team renders a group as GitHub lists a team, without its parent.
 func (s *githubSim) team(g roster.Group) map[string]any {
 	slug := strings.ReplaceAll(g.Key, "_", "-")
 	id := simInt("team", g.Key)
 	u := fmt.Sprintf("%s/organizations/1/team/%d", kitAPI, id)
-	return map[string]any{
-		"id": id, "node_id": "node-team-" + g.Key, "name": g.Key, "slug": slug, "description": nil,
-		"privacy": "closed", "notification_setting": "notifications_enabled", "permission": "pull", "type": "organization",
-		"url": u, "members_url": u + "/members{/member}", "repositories_url": u + "/repos", "html_url": "https://github.com/orgs/" + kitOrg + "/teams/" + slug,
-	}
+	item := s.rec.Like("github.teams.list", "")
+	delete(item, "parent")
+	item["id"], item["node_id"], item["name"], item["slug"] = id, "node-team-"+g.Key, g.Key, slug
+	item["url"], item["members_url"], item["repositories_url"] = u, u+"/members{/member}", u+"/repos"
+	item["html_url"] = "https://github.com/orgs/" + kitOrg + "/teams/" + slug
+	return item
 }
 
 // teams answers the organization's teams, one per group, with each team's
@@ -926,11 +927,11 @@ func (s *githubSim) teams() {
 		var repos []any
 		for _, repo := range s.r.VCS.Repositories {
 			if role, ok := roles[repo.Key]; ok && !repo.Unreadable {
-				repos = append(repos, map[string]any{
-					"id": simInt("repository", repo.Key), "node_id": "node-" + repo.Key, "name": repo.Key, "full_name": kitOrg + "/" + repo.Key,
-					"private": s.visibility(repo) != "public", "visibility": s.visibility(repo), "archived": s.archived(repo),
-					"role_name": role, "permissions": simRolePermissions(role),
-				})
+				item := s.rec.Like("github.team_repositories.list", "")
+				item["id"], item["node_id"], item["name"], item["full_name"] = simInt("repository", repo.Key), "node-"+repo.Key, repo.Key, kitOrg+"/"+repo.Key
+				item["private"], item["visibility"], item["archived"] = s.visibility(repo) != "public", s.visibility(repo), s.archived(repo)
+				item["role_name"], item["permissions"] = role, simRolePermissions(role)
+				repos = append(repos, item)
 			}
 		}
 		slug := item["slug"].(string)
@@ -972,7 +973,7 @@ func (s *githubSim) teamRoles(g roster.Group) map[string]string {
 	return roles
 }
 
-// directCollaborators answers the people added to a repository themselves:
+// directCollaborators answers the people added to a repository directly:
 // those in its collaborators extra, a repository role by account key.
 func (s *githubSim) directCollaborators(repo roster.Repository) {
 	roles := map[string]string{}
