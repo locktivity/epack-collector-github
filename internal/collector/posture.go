@@ -364,9 +364,9 @@ type CodeownersRow struct {
 	Hash       string `json:"hash,omitempty"`
 }
 
-// Webhooks is the org + repo webhook inventory (audit counts, internal detail).
-// A count is nil when its hooks could not be listed, or when a list reached
-// github.HookFetchCap, which Truncated marks at internal.
+// Webhooks is the org + repo webhook inventory (audit+). A count is nil when its
+// hooks could not be listed, or when a list reached github.HookFetchCap, which
+// Truncated marks.
 type Webhooks struct {
 	OrgCount     *int           `json:"org_count"`
 	RepoCount    *int           `json:"repo_count"`
@@ -388,10 +388,9 @@ type WebhookRow struct {
 	LastResponseStatus string   `json:"last_response_status,omitempty"`
 }
 
-// DeployKeys is the per-repo deploy-key inventory (audit counts, internal detail).
-// The counts are nil when any repository's keys could not be listed, or when
-// a repository's list reached github.DeployKeyFetchCap, which Truncated marks
-// at internal.
+// DeployKeys is the per-repo deploy-key inventory (audit+). The counts are nil
+// when any repository's keys could not be listed, or when a repository's list
+// reached github.DeployKeyFetchCap, which Truncated marks.
 type DeployKeys struct {
 	TotalCount     *int           `json:"total_count"`
 	ReadWriteCount *int           `json:"read_write_count"`
@@ -400,6 +399,7 @@ type DeployKeys struct {
 }
 
 // DeployKeyRow is one deploy key. The public key is fingerprinted, not emitted.
+// LastUsed is emitted at internal.
 type DeployKeyRow struct {
 	Repository  string `json:"repository"`
 	ID          int64  `json:"id"`
@@ -411,9 +411,8 @@ type DeployKeyRow struct {
 }
 
 // Actions is the Actions runners/secrets/workflows surface (audit+). The
-// counts are GitHub's totals. Truncated is set at internal when a list of
-// rows holds fewer than its count, such as one cut short at
-// github.InventoryFetchCap.
+// counts are GitHub's totals. Truncated is set when a list of rows holds fewer
+// than its count, such as one cut short at github.InventoryFetchCap.
 type Actions struct {
 	OrgRunnerCount  *int        `json:"org_runner_count"`
 	RepoRunnerCount *int        `json:"repo_runner_count"`
@@ -517,10 +516,9 @@ type AppRow struct {
 	Events              []string          `json:"events,omitempty"`
 }
 
-// Tokens is the PAT / fine-grained-token surface (audit count, internal detail).
-// Enterprise / FGT-policy orgs only; degrades to a diagnostic otherwise.
-// GrantCount is nil when the list reached github.TokenGrantFetchCap, which
-// Truncated marks at internal.
+// Tokens is the PAT / fine-grained-token surface (audit+). Enterprise /
+// FGT-policy orgs only; degrades to a diagnostic otherwise. GrantCount is nil
+// when the list reached github.TokenGrantFetchCap, which Truncated marks.
 type Tokens struct {
 	GrantCount *int       `json:"grant_count"`
 	PerToken   []TokenRow `json:"per_token,omitempty"`
@@ -528,7 +526,8 @@ type Tokens struct {
 }
 
 // TokenRow is one fine-grained PAT grant. Permissions are name:level, such as
-// contents:write. Token values are never emitted.
+// contents:write. LastUsed is emitted at internal. Token values are never
+// emitted.
 type TokenRow struct {
 	ID          int64    `json:"id"`
 	Owner       string   `json:"owner,omitempty"`

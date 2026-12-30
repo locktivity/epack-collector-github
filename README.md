@@ -29,12 +29,12 @@ cumulative. The level it ran at is stamped on the output as
 - **trust**: organization-level pass/fail and percentage signals only. No repo
   names, member names, configurations, or findings.
 - **audit**: adds per-repo configuration and rule details, member and repository
-  inventories, open security-finding counts, CODEOWNERS presence,
-  deployment-environment protection detail, and webhook / deploy-key / runner /
-  installed-App / token counts.
-- **internal**: adds per-user 2FA and last activity, full security-finding
-  inventories, CODEOWNERS content hashes, per-webhook / per-key / per-runner /
-  per-token detail, and a seven-day audit-log slice.
+  inventories with each member's 2FA status, open security-finding counts,
+  CODEOWNERS presence, deployment-environment protection detail, and a row per
+  webhook, deploy key, runner, installed App, and token.
+- **internal**: adds each member's last activity, when each deploy key and
+  token was last used, full security-finding inventories, CODEOWNERS content
+  hashes, and a seven-day audit-log slice.
 
 The collector never emits repository contents, pull request or issue bodies,
 webhook secrets, or token values at any level.

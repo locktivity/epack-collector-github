@@ -191,8 +191,8 @@ func (c *Collector) collectCodeowners(p *collectionPass) {
 	p.posture.Codeowners = &Codeowners{PerRepo: rows}
 }
 
-// collectWebhooks gathers org + repo webhooks. Audit emits counts + by-event
-// breakdown; internal adds per-hook rows (host only).
+// collectWebhooks gathers org + repo webhooks: counts, the by-event breakdown,
+// and per-hook rows (host only).
 func (c *Collector) collectWebhooks(p *collectionPass) {
 	w := &Webhooks{}
 	countByEvent := map[string]int{}
@@ -203,10 +203,7 @@ func (c *Collector) collectWebhooks(p *collectionPass) {
 
 	orgHooks, orgMore, orgErr := c.client.ListOrgHooks(p.ctx, p.org)
 	if orgErr != nil {
-		c.gaps.leaveOut(orgErr, "/webhooks/org_count", "/webhooks/count_by_event")
-		if p.internal() {
-			c.gaps.leaveOut(orgErr, "/webhooks/org")
-		}
+		c.gaps.leaveOut(orgErr, "/webhooks/org_count", "/webhooks/count_by_event", "/webhooks/org")
 	} else {
 		truncated = orgMore
 		if !orgMore {
@@ -214,16 +211,11 @@ func (c *Collector) collectWebhooks(p *collectionPass) {
 		}
 		for _, h := range orgHooks {
 			tallyHookEvents(countByEvent, h.Events)
-			if p.internal() {
-				w.Org = append(w.Org, toWebhookRow("", h))
-			}
+			w.Org = append(w.Org, toWebhookRow("", h))
 		}
 	}
 
-	repoPointers := []string{"/webhooks/repo_count", "/webhooks/count_by_event"}
-	if p.internal() {
-		repoPointers = append(repoPointers, "/webhooks/repo")
-	}
+	repoPointers := []string{"/webhooks/repo_count", "/webhooks/count_by_event", "/webhooks/repo"}
 	failed := perRepoFailures{}
 	if !c.reposUnknown(p, repoPointers...) {
 		repoCount, repoMore := 0, false
@@ -238,9 +230,7 @@ func (c *Collector) collectWebhooks(p *collectionPass) {
 			repoKey := r.Owner.Login + "/" + r.Name
 			for _, h := range hooks {
 				tallyHookEvents(countByEvent, h.Events)
-				if p.internal() {
-					w.Repo = append(w.Repo, toWebhookRow(repoKey, h))
-				}
+				w.Repo = append(w.Repo, toWebhookRow(repoKey, h))
 			}
 		}
 		switch {
@@ -257,10 +247,7 @@ func (c *Collector) collectWebhooks(p *collectionPass) {
 	if orgErr == nil && p.metrics.reposErr == nil && failed.count == 0 && !truncated && len(countByEvent) > 0 {
 		w.CountByEvent = countByEvent
 	}
-	// The flag describes the rows, which only internal emits.
-	if p.internal() {
-		w.Truncated = truncated
-	}
+	w.Truncated = truncated
 	p.posture.Webhooks = w
 }
 
@@ -303,28 +290,25 @@ func (c *Collector) collectDeployKeys(p *collectionPass) {
 		if !k.ReadOnly {
 			readWrite++
 		}
-		if p.internal() {
-			dk.PerKey = append(dk.PerKey, DeployKeyRow{
-				Repository:  k.Repository,
-				ID:          k.ID,
-				Title:       k.Title,
-				ReadOnly:    k.ReadOnly,
-				CreatedAt:   k.CreatedAt,
-				LastUsed:    k.LastUsed,
-				Fingerprint: k.Fingerprint,
-			})
+		row := DeployKeyRow{
+			Repository:  k.Repository,
+			ID:          k.ID,
+			Title:       k.Title,
+			ReadOnly:    k.ReadOnly,
+			CreatedAt:   k.CreatedAt,
+			Fingerprint: k.Fingerprint,
 		}
+		if p.internal() {
+			row.LastUsed = k.LastUsed
+		}
+		dk.PerKey = append(dk.PerKey, row)
 	}
 	switch {
 	case failed.count > 0:
 		dk.PerKey = nil
-		c.gaps.partial(failed.count, failed.err, "/deploy_keys/total_count", "/deploy_keys/read_write_count")
-		if p.internal() {
-			c.gaps.partial(failed.count, failed.err, "/deploy_keys/per_key")
-		}
+		c.gaps.partial(failed.count, failed.err, "/deploy_keys/total_count", "/deploy_keys/read_write_count", "/deploy_keys/per_key")
 	case truncated:
-		// The flag describes the rows, which only internal emits.
-		dk.Truncated = p.internal()
+		dk.Truncated = true
 	default:
 		dk.TotalCount = ptr(total)
 		dk.ReadWriteCount = ptr(readWrite)
@@ -332,8 +316,8 @@ func (c *Collector) collectDeployKeys(p *collectionPass) {
 	p.posture.DeployKeys = dk
 }
 
-// collectActions gathers self-hosted runners + org Actions secret names. Audit
-// emits counts; internal adds per-runner rows + secret names.
+// collectActions gathers self-hosted runners + org Actions secret names:
+// counts, per-runner rows, and the names.
 func (c *Collector) collectActions(p *collectionPass) {
 	a := &Actions{}
 	// truncated reports a list read short of the count GitHub gives for it.
@@ -344,38 +328,25 @@ func (c *Collector) collectActions(p *collectionPass) {
 
 	if orgRunners, total, err := c.client.ListOrgRunners(p.ctx, p.org); err != nil {
 		unknown = err
-		c.gaps.leaveOut(err, "/actions/org_runner_count")
-		if p.internal() {
-			c.gaps.leaveOut(err, "/actions/org_runners")
-		}
+		c.gaps.leaveOut(err, "/actions/org_runner_count", "/actions/org_runners")
 	} else {
 		a.OrgRunnerCount = ptr(total)
 		truncated = total > len(orgRunners)
-		if p.internal() {
-			for _, r := range orgRunners {
-				a.OrgRunners = append(a.OrgRunners, toRunnerRow("", r))
-			}
+		for _, r := range orgRunners {
+			a.OrgRunners = append(a.OrgRunners, toRunnerRow("", r))
 		}
 	}
 
 	if names, total, err := c.client.ListOrgActionsSecretNames(p.ctx, p.org); err != nil {
 		unknown = cmp.Or(unknown, err)
-		c.gaps.leaveOut(err, "/actions/org_secret_count")
-		if p.internal() {
-			c.gaps.leaveOut(err, "/actions/org_secret_names")
-		}
+		c.gaps.leaveOut(err, "/actions/org_secret_count", "/actions/org_secret_names")
 	} else {
 		a.OrgSecretCount = ptr(total)
 		truncated = truncated || total > len(names)
-		if p.internal() {
-			a.OrgSecretNames = names
-		}
+		a.OrgSecretNames = names
 	}
 
-	repoPointers := []string{"/actions/repo_runner_count"}
-	if p.internal() {
-		repoPointers = append(repoPointers, "/actions/repo_runners")
-	}
+	repoPointers := []string{"/actions/repo_runner_count", "/actions/repo_runners"}
 	if c.reposUnknown(p, repoPointers...) {
 		unknown = cmp.Or(unknown, p.metrics.reposErr)
 	} else {
@@ -389,11 +360,9 @@ func (c *Collector) collectActions(p *collectionPass) {
 			}
 			repoRunners += total
 			repoTruncated = repoTruncated || total > len(runners)
-			if p.internal() {
-				repoKey := r.Owner.Login + "/" + r.Name
-				for _, rn := range runners {
-					a.RepoRunners = append(a.RepoRunners, toRunnerRow(repoKey, rn))
-				}
+			repoKey := r.Owner.Login + "/" + r.Name
+			for _, rn := range runners {
+				a.RepoRunners = append(a.RepoRunners, toRunnerRow(repoKey, rn))
 			}
 		}
 		if failed.count > 0 {
@@ -406,12 +375,9 @@ func (c *Collector) collectActions(p *collectionPass) {
 		}
 	}
 
-	// The flag describes the rows, which only internal emits.
-	if p.internal() {
-		a.Truncated = truncated
-		if !truncated {
-			c.gaps.leaveOut(unknown, "/actions/truncated")
-		}
+	a.Truncated = truncated
+	if !truncated {
+		c.gaps.leaveOut(unknown, "/actions/truncated")
 	}
 	p.posture.Actions = a
 }
@@ -603,8 +569,8 @@ func categoryOf(action string) string {
 	return action
 }
 
-// collectApps gathers GitHub Apps installed in the org. Audit emits count +
-// per-installation summary; internal adds timestamps + repo selection + events.
+// collectApps gathers GitHub Apps installed in the org: the count and a row per
+// installation.
 func (c *Collector) collectApps(p *collectionPass) {
 	installs, total, err := c.readInstallations(p.ctx, p.metrics)
 	if err != nil {
@@ -613,25 +579,23 @@ func (c *Collector) collectApps(p *collectionPass) {
 	}
 	apps := &Apps{InstallationCount: total, Truncated: total > len(installs)}
 	for _, i := range installs {
-		row := AppRow{
-			AppSlug:     i.AppSlug,
-			AppID:       i.AppID,
-			Suspended:   i.Suspended,
-			Permissions: i.Permissions,
-		}
-		if p.internal() {
-			row.CreatedAt = i.CreatedAt
-			row.UpdatedAt = i.UpdatedAt
-			row.RepositorySelection = i.RepositorySelection
-			row.Events = i.Events
-		}
-		apps.PerInstallation = append(apps.PerInstallation, row)
+		apps.PerInstallation = append(apps.PerInstallation, AppRow{
+			AppSlug:             i.AppSlug,
+			AppID:               i.AppID,
+			Suspended:           i.Suspended,
+			Permissions:         i.Permissions,
+			CreatedAt:           i.CreatedAt,
+			UpdatedAt:           i.UpdatedAt,
+			RepositorySelection: i.RepositorySelection,
+			Events:              i.Events,
+		})
 	}
 	p.posture.Apps = apps
 }
 
 // collectTokens gathers fine-grained PAT grants (Enterprise / FGT-policy orgs
-// only). Audit emits the count; internal adds per-token metadata (no values).
+// only): the count and per-token metadata (no values). Internal adds when each
+// token was last used.
 func (c *Collector) collectTokens(p *collectionPass) {
 	grants, more, err := c.readGrants(p.ctx, p.metrics)
 	if err != nil {
@@ -644,24 +608,25 @@ func (c *Collector) collectTokens(p *collectionPass) {
 	if !more {
 		tokens.GrantCount = ptr(len(grants))
 	}
-	if p.internal() {
-		for _, g := range grants {
-			tokens.PerToken = append(tokens.PerToken, TokenRow{
-				ID:          g.ID,
-				Owner:       g.Owner,
-				TokenName:   g.TokenName,
-				Permissions: g.Permissions,
-				LastUsed:    g.LastUsed,
-				ExpiresAt:   g.ExpiresAt,
-			})
+	for _, g := range grants {
+		row := TokenRow{
+			ID:          g.ID,
+			Owner:       g.Owner,
+			TokenName:   g.TokenName,
+			Permissions: g.Permissions,
+			ExpiresAt:   g.ExpiresAt,
 		}
-		tokens.Truncated = more
+		if p.internal() {
+			row.LastUsed = g.LastUsed
+		}
+		tokens.PerToken = append(tokens.PerToken, row)
 	}
+	tokens.Truncated = more
 	p.posture.Tokens = tokens
 }
 
 // collectMembers builds the member inventory. Audit emits counts + per-member
-// login/name/role; internal adds per-member 2FA + last-activity. The activity map
+// login/name/role/2FA; internal adds per-member last-activity. The activity map
 // (login → most recent audit-log event, in epoch milliseconds) comes from collectAuditLog;
 // activityErr is why a login missing from it has unknown last activity.
 func (c *Collector) collectMembers(p *collectionPass, activity map[string]int64, activityErr error) {
@@ -720,11 +685,11 @@ func (c *Collector) collectMembers(p *collectionPass, activity map[string]int64,
 		if membership.AdminsErr == nil || ocSet[login] {
 			row.Role = roleFor(login, adminSet, ocSet)
 		}
+		if disabled := twoFactorRoster(membership, memberSet[login]); disabled != nil {
+			enabled := !disabled[login]
+			row.TwoFactorEnabled = &enabled
+		}
 		if p.internal() {
-			if disabled := twoFactorRoster(membership, memberSet[login]); disabled != nil {
-				enabled := !disabled[login]
-				row.TwoFactorEnabled = &enabled
-			}
 			if ts, ok := activity[login]; ok && ts > 0 {
 				row.LastActivity = time.UnixMilli(ts).UTC().Format(time.RFC3339)
 			}
@@ -750,16 +715,14 @@ func (c *Collector) collectMembers(p *collectionPass, activity map[string]int64,
 		case !member && unnamed[row.Login]:
 			c.gaps.leaveOut(membership.NameLookupErr, rowPointer("/members/per_member", i, "name"))
 		}
-		if p.internal() {
-			switch {
-			case member && membership.TwoFADisabled == nil:
-				c.gaps.leaveOut(membership.TwoFAErr, rowPointer("/members/per_member", i, "two_factor_enabled"))
-			case !member && membership.CollaboratorsTwoFADisabled == nil:
-				c.gaps.leaveOut(membership.CollaboratorsTwoFAErr, rowPointer("/members/per_member", i, "two_factor_enabled"))
-			}
-			if row.LastActivity == "" {
-				c.gaps.leaveOut(activityErr, rowPointer("/members/per_member", i, "last_activity"))
-			}
+		switch {
+		case member && membership.TwoFADisabled == nil:
+			c.gaps.leaveOut(membership.TwoFAErr, rowPointer("/members/per_member", i, "two_factor_enabled"))
+		case !member && membership.CollaboratorsTwoFADisabled == nil:
+			c.gaps.leaveOut(membership.CollaboratorsTwoFAErr, rowPointer("/members/per_member", i, "two_factor_enabled"))
+		}
+		if p.internal() && row.LastActivity == "" {
+			c.gaps.leaveOut(activityErr, rowPointer("/members/per_member", i, "last_activity"))
 		}
 	}
 	m.PerMember = kept

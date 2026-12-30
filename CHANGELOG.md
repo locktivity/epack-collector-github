@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## v0.4.12
 
+- The audit level shows who and what has access to the organization. Each member's `two_factor_enabled`, the rows for webhooks, deploy keys, self-hosted runners and fine-grained tokens, the names of the organization's Actions secrets, and each installed App's `repository_selection`, `events`, `created_at` and `updated_at` were at the internal level only. When a deploy key or token was last used stays at internal. An audit run makes the same calls as before and needs no new permission.
+- The schema marks a token's owner as personal data.
 - The collector is built on epack v0.14.3.
 
 ## v0.4.11

@@ -90,7 +90,7 @@ func richMock() *mockGitHubClient {
 			{Action: "org.add_member", Actor: "bob", CreatedAt: 1700000100000},
 		},
 		installations: []github.Installation{
-			{AppSlug: "dependabot", AppID: 99, Permissions: map[string]string{"metadata": "read"}, CreatedAt: "2026-01-01T00:00:00Z"},
+			{AppSlug: "dependabot", AppID: 99, Permissions: map[string]string{"metadata": "read"}, CreatedAt: "2026-01-01T00:00:00Z", RepositorySelection: "selected"},
 		},
 		pats: []github.PATGrant{
 			{ID: 5, Owner: "alice", TokenName: "ci-token", Permissions: []string{"contents:read"}, ExpiresAt: "2026-12-01T00:00:00Z"},
@@ -127,7 +127,7 @@ func TestSurfaces_TrustOmitsAllNewSurfaces(t *testing.T) {
 	}
 }
 
-func TestSurfaces_AuditPopulatesNoInternalDetail(t *testing.T) {
+func TestSurfaces_AuditPopulatesRowsWithoutInternalDetail(t *testing.T) {
 	p := collectAt(t, componentsdk.LevelAudit)
 
 	if p.CollectedAtLevel != "audit" {
@@ -136,11 +136,14 @@ func TestSurfaces_AuditPopulatesNoInternalDetail(t *testing.T) {
 	if p.Members == nil || p.Members.MemberCount == nil || *p.Members.MemberCount != 2 || p.Members.AdminCount == nil || *p.Members.AdminCount != 1 {
 		t.Fatalf("members audit counts wrong: %+v", p.Members)
 	}
-	// Audit has per-member login/name/role but no 2FA flag.
+	// Audit has per-member login/name/role/2FA but no last activity.
 	names := map[string]string{}
 	for _, m := range p.Members.PerMember {
-		if m.TwoFactorEnabled != nil {
-			t.Error("audit must not include per-member 2FA")
+		if m.TwoFactorEnabled == nil {
+			t.Errorf("audit must include the two-factor status of %s", m.Login)
+		}
+		if m.LastActivity != "" {
+			t.Errorf("audit must not include the last activity of %s", m.Login)
 		}
 		names[m.Login] = m.Name
 	}
@@ -162,8 +165,17 @@ func TestSurfaces_AuditPopulatesNoInternalDetail(t *testing.T) {
 	if p.SecurityFeatures.Findings != nil {
 		t.Error("audit must not populate findings inventory")
 	}
-	if p.Webhooks == nil || p.Webhooks.OrgCount == nil || *p.Webhooks.OrgCount != 1 || len(p.Webhooks.Org) != 0 {
-		t.Errorf("audit webhooks should have counts but no rows: %+v", p.Webhooks)
+	if p.Webhooks == nil || p.Webhooks.OrgCount == nil || *p.Webhooks.OrgCount != 1 || len(p.Webhooks.Org) != 1 || len(p.Webhooks.Repo) != 1 {
+		t.Errorf("audit webhooks should have counts and rows: %+v", p.Webhooks)
+	}
+	if p.DeployKeys == nil || len(p.DeployKeys.PerKey) != 1 || p.DeployKeys.PerKey[0].Fingerprint == "" {
+		t.Errorf("audit deploy keys should have rows: %+v", p.DeployKeys)
+	}
+	if p.Actions == nil || len(p.Actions.OrgRunners) != 1 || len(p.Actions.RepoRunners) != 1 || len(p.Actions.OrgSecretNames) != 1 {
+		t.Errorf("audit actions should have runner rows and secret names: %+v", p.Actions)
+	}
+	if p.Apps == nil || len(p.Apps.PerInstallation) != 1 || p.Apps.PerInstallation[0].RepositorySelection != "selected" {
+		t.Errorf("audit apps should have each installation's repository selection: %+v", p.Apps)
 	}
 	if p.Codeowners == nil || len(p.Codeowners.PerRepo) == 0 {
 		t.Fatal("audit should populate codeowners presence")
@@ -171,8 +183,9 @@ func TestSurfaces_AuditPopulatesNoInternalDetail(t *testing.T) {
 	if p.Codeowners.PerRepo[0].Hash != "" {
 		t.Error("audit must not include CODEOWNERS hash (internal-only)")
 	}
-	if p.Tokens == nil || p.Tokens.GrantCount == nil || *p.Tokens.GrantCount != 1 || len(p.Tokens.PerToken) != 0 {
-		t.Errorf("audit tokens should have count but no rows: %+v", p.Tokens)
+	if p.Tokens == nil || p.Tokens.GrantCount == nil || *p.Tokens.GrantCount != 1 || len(p.Tokens.PerToken) != 1 ||
+		p.Tokens.PerToken[0].Owner != "alice" {
+		t.Errorf("audit tokens should have the count and rows: %+v", p.Tokens)
 	}
 	if p.Environments == nil || p.Environments.TotalCount == nil || *p.Environments.TotalCount != 2 ||
 		p.Environments.WithRequiredReviewersCount == nil || *p.Environments.WithRequiredReviewersCount != 1 {
@@ -246,6 +259,31 @@ func TestSurfaces_InternalIncludesEverything(t *testing.T) {
 	}
 	if len(p.DeployKeys.PerKey) == 0 {
 		t.Error("internal should include deploy-key rows")
+	}
+}
+
+func TestSurfaces_LastUseIsInternal(t *testing.T) {
+	const used = "2026-10-01T00:00:00Z"
+	mock := richMock()
+	for repo, keys := range mock.deployKeys {
+		for i := range keys {
+			mock.deployKeys[repo][i].LastUsed = used
+		}
+	}
+	for i := range mock.pats {
+		mock.pats[i].LastUsed = used
+	}
+	for level, want := range map[componentsdk.Level]string{componentsdk.LevelAudit: "", componentsdk.LevelInternal: used} {
+		p, err := NewWithClient(Config{Organization: "test-org", IncludePatterns: []string{"*"}}, mock).Collect(context.Background(), level)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := p.DeployKeys.PerKey[0].LastUsed; got != want {
+			t.Errorf("%s: deploy key last used = %q, want %q", level, got, want)
+		}
+		if got := p.Tokens.PerToken[0].LastUsed; got != want {
+			t.Errorf("%s: token last used = %q, want %q", level, got, want)
+		}
 	}
 }
 
@@ -468,8 +506,8 @@ func TestSurfaces_InventoryListsAtTheCapLeaveTheirCountsOut(t *testing.T) {
 	if p.Webhooks.OrgCount != nil || p.DeployKeys.TotalCount != nil || p.Tokens.GrantCount != nil {
 		t.Errorf("audit counts = %v, %v, %v; want null", p.Webhooks.OrgCount, p.DeployKeys.TotalCount, p.Tokens.GrantCount)
 	}
-	if p.Webhooks.Truncated || p.DeployKeys.Truncated || p.Tokens.Truncated {
-		t.Error("audit emits no webhook, deploy key, or token rows, so it should flag none")
+	if !p.Webhooks.Truncated || !p.DeployKeys.Truncated || !p.Tokens.Truncated {
+		t.Error("audit should flag the webhook, deploy key, and token rows as cut short")
 	}
 }
 
@@ -619,8 +657,8 @@ func TestSurfaces_InventoryCountsAreGitHubTotals(t *testing.T) {
 	}
 
 	p = collect(componentsdk.LevelAudit)
-	if a := p.Actions; a.OrgRunnerCount == nil || *a.OrgRunnerCount != 12000 || a.Truncated {
-		t.Errorf("audit actions = %+v, want the total, and no flag for rows audit does not emit", a)
+	if a := p.Actions; a.OrgRunnerCount == nil || *a.OrgRunnerCount != 12000 || len(a.OrgRunners) != 1 || !a.Truncated {
+		t.Errorf("audit actions = %+v, want the total of 12000 over 1 row, flagged", a)
 	}
 }
 

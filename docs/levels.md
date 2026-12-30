@@ -9,9 +9,9 @@ much detail it gathers. There are three levels, and they are cumulative:
 
 | Level | Question it answers | What's in the artifact |
 |---|---|---|
-| `trust` (default) | Do they pass? | Organization-level pass/fail and percentage signals only. No repository names, member names, configurations, or findings. |
-| `audit` | Where is the gap? | Per-repo configuration and rule detail, member and repository inventories, open security-finding counts, organization access-control settings, CODEOWNERS presence, deployment-environment protection detail, and webhook / deploy-key / runner / installed-App / token counts. |
-| `internal` | Who or what specifically? | Per-user two-factor status and last activity, full security-finding inventories, CODEOWNERS content hashes, per-webhook / per-key / per-runner / per-token detail, and a seven-day audit-log slice. |
+| `trust` (default) | Are controls operating effectively? | Organization-level pass/fail and percentage signals only. No repository names, member names, configurations, or findings. |
+| `audit` | Can a reviewer independently verify the controls? | Per-repo configuration and rule detail, member and repository inventories, open security-finding counts, organization access-control settings, CODEOWNERS presence, and deployment-environment protection detail. Members have their two-factor status, and each webhook, deploy key, runner, installed App, and fine-grained token has a row. |
+| `internal` | Can someone investigate and remediate issues? | Each member's last activity, when each deploy key and token was last used, full security-finding inventories, CODEOWNERS content hashes, and a seven-day audit-log slice. |
 
 ## Configuration
 
@@ -181,7 +181,8 @@ reads some of the same lists for that file alone, as
 
 - **trust**: omitted.
 - **audit**: member / admin / outside-collaborator counts, pending-invitations
-  flag, and `per_member[]` rows (login, name, role, SAML NameID). `name` is
+  flag, and `per_member[]` rows (login, name, role, SAML NameID, two-factor
+  status). `name` is
   the public GitHub profile display name: user-set, so it is empty for anyone
   who has not set one. Member names arrive in one bulk query;
   outside-collaborator names are looked up per login, capped at 200 lookups
@@ -189,10 +190,9 @@ reads some of the same lists for that file alone, as
   profile, the collector result includes a run warning. `saml_name_id` is the
   NameID of a member's linked SAML identity. The identity provider sets it,
   and an access review can match each member to their identity provider
-  account by it.
-- **internal**: each member row gains two-factor status and last activity.
-  An outside collaborator's two-factor status comes from GitHub's list of
-  outside collaborators without it.
+  account by it. An outside collaborator's two-factor status comes from
+  GitHub's list of outside collaborators without it.
+- **internal**: each member row gains last activity.
 
 ### Repositories (`repositories`)
 
@@ -220,23 +220,26 @@ reads some of the same lists for that file alone, as
 ### Webhooks (`webhooks`)
 
 - **trust**: omitted.
-- **audit**: org / repo webhook counts and count-by-event.
-- **internal**: per-webhook rows (id, active, content type, events, URL host only,
-  last response code / status).
+- **audit**: org / repo webhook counts, count-by-event, and per-webhook rows
+  (id, active, content type, events, URL host only, last response code /
+  status).
+- **internal**: no additions.
 
 ### Deploy keys (`deploy_keys`)
 
 - **trust**: omitted.
-- **audit**: total and read-write counts.
-- **internal**: per-key rows (repository, id, title, read-only, timestamps,
-  fingerprint; the public key is fingerprinted, never emitted).
+- **audit**: total and read-write counts, and per-key rows (repository, id,
+  title, read-only, created-at, fingerprint; the public key is fingerprinted,
+  never emitted).
+- **internal**: each key row gains last-used.
 
 ### Actions (`actions`)
 
 - **trust**: omitted.
-- **audit**: org / repo self-hosted runner counts and org Actions secret count.
-- **internal**: per-runner rows (id, name, OS, status, busy, labels) and org
-  Actions secret names (names only, never values).
+- **audit**: org / repo self-hosted runner counts and org Actions secret
+  count, per-runner rows (id, name, OS, status, busy, labels), and org Actions
+  secret names (names only, never values).
+- **internal**: no additions.
 
 ### Environments (`environments`)
 
@@ -252,16 +255,18 @@ reads some of the same lists for that file alone, as
 ### Apps (`apps`)
 
 - **trust**: omitted.
-- **audit**: installed-App count.
-- **internal**: per-installation rows (app slug / id, suspended, permissions,
-  timestamps, repository selection, subscribed events).
+- **audit**: installed-App count and per-installation rows (app slug / id,
+  suspended, permissions, timestamps, repository selection, subscribed
+  events).
+- **internal**: no additions.
 
 ### Fine-grained tokens (`tokens`)
 
 - **trust**: omitted.
-- **audit**: grant count.
-- **internal**: per-token rows (id, owner, token name, permissions with their
-  access levels, last-used, expires-at; token values are never emitted).
+- **audit**: grant count and per-token rows (id, owner, token name,
+  permissions with their access levels, expires-at; token values are never
+  emitted).
+- **internal**: each token row gains last-used.
 
 Requires a fine-grained personal-access-token policy on the organization; on an
 unavailable feature the surface is omitted, with a gap.
@@ -278,8 +283,8 @@ omitted. Its gap gives you the choice of moving to Enterprise Cloud.
 
 ## Truncation
 
-Internal-level inventories are capped for very large orgs to keep artifacts
-within the per-collector size limit:
+Inventories are capped for very large orgs to keep artifacts within the
+per-collector size limit:
 
 | Surface | Cap | Sort (most-significant kept) |
 |---|---|---|

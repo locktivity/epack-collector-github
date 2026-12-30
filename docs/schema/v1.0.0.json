@@ -1155,8 +1155,7 @@
               },
               "two_factor_enabled": {
                 "type": "boolean",
-                "x-epack-level": "internal",
-                "description": "Internal level only. Whether the person has two-factor authentication on. It comes from GitHub's roster of members without it, or for an outside collaborator from its roster of outside collaborators without it. GitHub returns the members' roster only to organization owners. Absent for everyone a roster covers when that roster reaches the 50,000 logins the collector reads.",
+                "description": "Whether the person has two-factor authentication on. It comes from GitHub's roster of members without it, or for an outside collaborator from its roster of outside collaborators without it. GitHub returns the members' roster only to organization owners. Absent for everyone a roster covers when that roster reaches the 50,000 logins the collector reads.",
                 "x-epack-label": "Two-factor enabled",
                 "x-epack-summary": "Whether this person has two-factor authentication turned on. Not collected without organization owner rights.",
                 "x-epack-kind": "status",
@@ -1931,7 +1930,7 @@
     "webhooks": {
       "type": "object",
       "x-epack-level": "audit",
-      "description": "Audit level and above. Organization and repository webhooks: counts and a count per event at audit; a row per webhook at internal, with only the host of its URL. A webhook's full URL, query, and secret are never emitted.",
+      "description": "Audit level and above. Organization and repository webhooks: counts, a count per event, and a row per webhook with only the host of its URL. A webhook's full URL, query, and secret are never emitted.",
       "x-epack-label": "Outbound connections",
       "x-epack-summary": "Automated connections that send activity to outside systems. Only the destination host is retained.",
       "properties": {
@@ -1970,8 +1969,7 @@
         },
         "org": {
           "type": "array",
-          "x-epack-level": "internal",
-          "description": "Internal level only. The organization's webhooks.",
+          "description": "The organization's webhooks.",
           "x-epack-label": "Organization webhook rows",
           "x-epack-summary": "One row per organization-level webhook, with destination host and subscribed events.",
           "items": { "$ref": "#/$defs/webhook" },
@@ -1980,8 +1978,7 @@
         },
         "repo": {
           "type": "array",
-          "x-epack-level": "internal",
-          "description": "Internal level only. Webhooks on in-scope repositories. Left out when any repository's could not be listed.",
+          "description": "Webhooks on in-scope repositories. Left out when any repository's could not be listed.",
           "x-epack-label": "Repository webhook rows",
           "x-epack-summary": "One row per repository-level webhook, with destination host and subscribed events.",
           "items": { "$ref": "#/$defs/webhook" },
@@ -1990,8 +1987,7 @@
         },
         "truncated": {
           "type": "boolean",
-          "x-epack-level": "internal",
-          "description": "Internal level only. Present and true when the organization's or a repository's webhook list reached the 200 webhooks the collector reads, so org or repo may hold fewer rows than there are webhooks.",
+          "description": "Present and true when the organization's or a repository's webhook list reached the 200 webhooks the collector reads, so org or repo may hold fewer rows than there are webhooks.",
           "x-epack-label": "Webhook list capped",
           "x-epack-summary": "True if the organization's or a repository's webhook list reached the 200-webhook limit, so the webhook rows may be partial.",
           "x-epack-kind": "status",
@@ -2007,7 +2003,7 @@
     "deploy_keys": {
       "type": "object",
       "x-epack-level": "audit",
-      "description": "Audit level and above. Deploy key totals across in-scope repositories at audit. Internal adds a row per key with its public key fingerprint. The key itself is never included.",
+      "description": "Audit level and above. Deploy key totals across in-scope repositories, and a row per key with its public key fingerprint. The key itself is never included.",
       "x-epack-label": "Repository access keys",
       "x-epack-summary": "Standalone SSH keys that grant direct access to repositories. Key material is never included.",
       "properties": {
@@ -2042,8 +2038,7 @@
         },
         "per_key": {
           "type": "array",
-          "x-epack-level": "internal",
-          "description": "Internal level only. One row per deploy key on an in-scope repository. Left out when any repository's could not be listed.",
+          "description": "One row per deploy key on an in-scope repository. Left out when any repository's could not be listed.",
           "x-epack-label": "Per-key rows",
           "x-epack-summary": "One row per deploy key, with its repository, access level, and key fingerprint.",
           "items": {
@@ -2099,7 +2094,8 @@
               },
               "last_used": {
                 "type": "string",
-                "description": "When the key was last used, as GitHub reports it. Absent when GitHub reports none.",
+                "x-epack-level": "internal",
+                "description": "Internal level only. When the key was last used, as GitHub reports it. Absent when GitHub reports none.",
                 "x-epack-label": "Last used",
                 "x-epack-summary": "When the deploy key was last used, if known.",
                 "x-epack-kind": "date",
@@ -2122,8 +2118,7 @@
         },
         "truncated": {
           "type": "boolean",
-          "x-epack-level": "internal",
-          "description": "Internal level only. Present and true when a repository's deploy key list reached the 1,000 keys the collector reads, so per_key may hold fewer rows than there are keys.",
+          "description": "Present and true when a repository's deploy key list reached the 1,000 keys the collector reads, so per_key may hold fewer rows than there are keys.",
           "x-epack-label": "Deploy key list capped",
           "x-epack-summary": "True if a repository's deploy key list reached the 1,000-key limit, so the per-key rows may be partial.",
           "x-epack-kind": "status",
@@ -2139,7 +2134,7 @@
     "actions": {
       "type": "object",
       "x-epack-level": "audit",
-      "description": "Audit level and above. Self-hosted runner and org Actions-secret counts at audit; per-runner rows and secret names (never values) at internal. The counts are GitHub's totals, and each list of rows stops at 10,000.",
+      "description": "Audit level and above. Self-hosted runner and org Actions-secret counts, per-runner rows, and secret names (never values). The counts are GitHub's totals, and each list of rows stops at 10,000.",
       "x-epack-label": "Automation runners and secrets",
       "x-epack-summary": "Self-hosted machines that run automated jobs and the named secrets available to them. Secret values are never read.",
       "properties": {
@@ -2178,8 +2173,7 @@
         },
         "org_runners": {
           "type": "array",
-          "x-epack-level": "internal",
-          "description": "Internal level only. The organization's self-hosted runners.",
+          "description": "The organization's self-hosted runners.",
           "x-epack-label": "Organization runner rows",
           "x-epack-summary": "One row per org-level self-hosted runner. Self-hosted runners execute workflow code on your own machines.",
           "items": { "$ref": "#/$defs/runner" },
@@ -2188,8 +2182,7 @@
         },
         "repo_runners": {
           "type": "array",
-          "x-epack-level": "internal",
-          "description": "Internal level only. Self-hosted runners on in-scope repositories. Left out when any repository's could not be listed.",
+          "description": "Self-hosted runners on in-scope repositories. Left out when any repository's could not be listed.",
           "x-epack-label": "Repository runner rows",
           "x-epack-summary": "One row per repository-level self-hosted runner.",
           "items": { "$ref": "#/$defs/runner" },
@@ -2198,8 +2191,7 @@
         },
         "org_secret_names": {
           "type": "array",
-          "x-epack-level": "internal",
-          "description": "Internal level only. Names of the organization's Actions secrets. Their values are never read.",
+          "description": "Names of the organization's Actions secrets. Their values are never read.",
           "x-epack-label": "Organization secret names",
           "x-epack-summary": "Names of the organization's Actions secrets. The secret values are never read.",
           "items": { "type": "string", "x-epack-kind": "identifier" },
@@ -2208,7 +2200,6 @@
         },
         "truncated": {
           "type": "boolean",
-          "x-epack-level": "internal",
           "description": "Present and true when org_runners, repo_runners, or org_secret_names holds fewer rows than its count, as when a list stops at 10,000 rows.",
           "x-epack-label": "Runner and secret lists capped",
           "x-epack-summary": "True if a runner list or the secret names hold fewer rows than their count, as when a list stops at 10,000 rows.",
@@ -2577,7 +2568,7 @@
     "apps": {
       "type": "object",
       "x-epack-level": "audit",
-      "description": "Audit level and above. GitHub Apps installed in the org: count and per-installation permissions summary at audit; timestamps, repo selection, and subscribed events at internal. The count is GitHub's total, and per_installation stops at 10,000 rows.",
+      "description": "Audit level and above. GitHub Apps installed in the org: count, and per installation its permissions, timestamps, repo selection, and subscribed events. The count is GitHub's total, and per_installation stops at 10,000 rows.",
       "x-epack-label": "Installed apps",
       "x-epack-summary": "GitHub Apps installed in the organization and the permissions each one has.",
       "properties": {
@@ -2652,8 +2643,7 @@
               },
               "created_at": {
                 "type": "string",
-                "x-epack-level": "internal",
-                "description": "Internal level only. When the App was installed, as GitHub reports it.",
+                "description": "When the App was installed, as GitHub reports it.",
                 "x-epack-label": "Installed",
                 "x-epack-summary": "When the app was installed.",
                 "x-epack-kind": "date",
@@ -2662,8 +2652,7 @@
               },
               "updated_at": {
                 "type": "string",
-                "x-epack-level": "internal",
-                "description": "Internal level only. When the installation last changed, as GitHub reports it.",
+                "description": "When the installation last changed, as GitHub reports it.",
                 "x-epack-label": "Updated",
                 "x-epack-summary": "When the installation was last changed (for example a permission update).",
                 "x-epack-kind": "date",
@@ -2672,8 +2661,7 @@
               },
               "repository_selection": {
                 "type": "string",
-                "x-epack-level": "internal",
-                "description": "Internal level only. all when the App can reach every repository, or selected when it can reach only the ones chosen for it.",
+                "description": "all when the App can reach every repository, or selected when it can reach only the ones chosen for it.",
                 "x-epack-label": "Repository scope",
                 "x-epack-summary": "Whether the app can reach all repositories or only selected ones. Access to all repositories exposes more code if the app is compromised.",
                 "x-epack-kind": "enum",
@@ -2682,8 +2670,7 @@
               },
               "events": {
                 "type": "array",
-                "x-epack-level": "internal",
-                "description": "Internal level only. Events the App subscribes to.",
+                "description": "Events the App subscribes to.",
                 "x-epack-label": "Subscribed events",
                 "x-epack-summary": "Which webhook events the app receives.",
                 "items": { "type": "string", "x-epack-kind": "identifier" },
@@ -2702,7 +2689,7 @@
     "tokens": {
       "type": "object",
       "x-epack-level": "audit",
-      "description": "Audit level and above. Fine-grained personal access tokens granted access to the organization: the count at audit, a row per token at internal. Token values are never read. Needs a fine-grained personal access token policy, and is left out with a not_licensed gap otherwise.",
+      "description": "Audit level and above. Fine-grained personal access tokens granted access to the organization: the count, and a row per token. Token values are never read. Needs a fine-grained personal access token policy, and is left out with a not_licensed gap otherwise.",
       "x-epack-label": "Personal access grants",
       "x-epack-summary": "Fine-grained personal access tokens with access to the org. Token values are never exposed.",
       "properties": {
@@ -2720,8 +2707,7 @@
         },
         "per_token": {
           "type": "array",
-          "x-epack-level": "internal",
-          "description": "Internal level only. One row per token, up to 5,000.",
+          "description": "One row per token, up to 5,000.",
           "x-epack-label": "Per-token rows",
           "x-epack-summary": "One row per token grant, with owner, permissions, last used, and expiry.",
           "items": {
@@ -2739,6 +2725,7 @@
               },
               "owner": {
                 "type": "string",
+                "x-epack-personal": true,
                 "description": "Login of the token's owner.",
                 "x-epack-label": "Owner",
                 "x-epack-summary": "The user who owns the token and therefore holds this access into the org.",
@@ -2766,7 +2753,8 @@
               },
               "last_used": {
                 "type": "string",
-                "description": "When the token was last used, as GitHub reports it. Absent when it never was.",
+                "x-epack-level": "internal",
+                "description": "Internal level only. When the token was last used, as GitHub reports it. Absent when it never was.",
                 "x-epack-label": "Last used",
                 "x-epack-summary": "When the token was last used, if known.",
                 "x-epack-kind": "date",
@@ -2789,8 +2777,7 @@
         },
         "truncated": {
           "type": "boolean",
-          "x-epack-level": "internal",
-          "description": "Internal level only. Present and true when the token list reached the 5,000 grants the collector reads, so per_token may hold fewer rows than there are tokens.",
+          "description": "Present and true when the token list reached the 5,000 grants the collector reads, so per_token may hold fewer rows than there are tokens.",
           "x-epack-label": "Token list capped",
           "x-epack-summary": "True if the token list reached the 5,000-grant limit, so the per-token rows may be partial.",
           "x-epack-kind": "status",
