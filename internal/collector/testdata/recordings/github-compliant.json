@@ -1,6 +1,6 @@
 {
   "name": "recording",
-  "recorded_at": "2026-12-01T06:28:24Z",
+  "recorded_at": "2027-01-01T06:18:33Z",
   "collector": "github",
   "collector_version": "record",
   "config": {
@@ -21,12 +21,12 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"0f351cd6c70e3c0764e231e3447260964bd7a227c7484eb394e82e0c5b76c9a3\""
+          "\"f6a09f9406bf35b4284820cbcf75d6630d42378d5f3f9abeab4606356c41ae8f\""
         ]
       },
       "body": {
         "token": "REDACTED",
-        "expires_at": "2026-12-01T07:28:24Z",
+        "expires_at": "2027-01-01T07:18:33Z",
         "permissions": {
           "members": "read",
           "organization_administration": "read",
@@ -51,22 +51,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"5a23ff8f7f9daf8a4d39534c70cd7e21aceff672f98642bacd427fbd20f976b0\""
+          "W/\"1d58a648201e87d43730819d68ffdce7597dedd6833e77ff2f132a957efb68a0\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4990"
+          "4977"
         ],
         "X-Ratelimit-Reset": [
-          "1796110098"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "10"
+          "23"
         ]
       },
       "body": {
@@ -160,16 +160,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4997"
+          "4998"
         ],
         "X-Ratelimit-Reset": [
-          "1796110098"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "graphql"
         ],
         "X-Ratelimit-Used": [
-          "3"
+          "2"
         ]
       },
       "body": {
@@ -288,22 +288,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+          "\"4c63faff94ed09770515006da5ded589f215f11d4ae3bcc7eb9a2a24deb7d143\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4989"
+          "4976"
         ],
         "X-Ratelimit-Reset": [
-          "1796110098"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "11"
+          "24"
         ]
       },
       "body": []
@@ -318,22 +318,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"11f6dd2b86e8510807526e3234d1c7d3ba66ea1a03ecf8121ff32f7c5c358e59\""
+          "W/\"fb1a0dc98b218005a84c6edafc1c9636c58e017b44004f3ca797944cc827f086\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4988"
+          "4975"
         ],
         "X-Ratelimit-Reset": [
-          "1796110098"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "12"
+          "25"
         ]
       },
       "body": [
@@ -406,22 +406,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"0e78e5848ac9963aabf363e6687b4f954a2de273c833c3fb3b8a3af9c8314094\""
+          "W/\"c6e50c6d6eae6c286b3712606ea452ae651cbb6f5199c51c8ff18b6e65ac6683\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4987"
+          "4974"
         ],
         "X-Ratelimit-Reset": [
-          "1796110098"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "13"
+          "26"
         ]
       },
       "body": {
@@ -507,22 +507,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"9479c22feed3ac92db8e819af4904c78b08c1ce8281c0bff761d91b3ae31b638\""
+          "W/\"cc51959b50434200e3049cf39e65b42fb78961c0d8864c9b41cab390d57e0e66\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4986"
+          "4973"
         ],
         "X-Ratelimit-Reset": [
-          "1796110098"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "14"
+          "27"
         ]
       },
       "body": {
@@ -635,6 +635,23 @@
           "pull": false
         },
         "temp_clone_token": "",
+        "security_and_analysis": {
+          "secret_scanning": {
+            "status": "enabled"
+          },
+          "secret_scanning_push_protection": {
+            "status": "enabled"
+          },
+          "dependabot_security_updates": {
+            "status": "enabled"
+          },
+          "secret_scanning_non_provider_patterns": {
+            "status": "disabled"
+          },
+          "secret_scanning_validity_checks": {
+            "status": "disabled"
+          }
+        },
         "custom_properties": {},
         "organization": {
           "login": "test-org",
@@ -657,23 +674,6 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "security_and_analysis": {
-          "secret_scanning": {
-            "status": "enabled"
-          },
-          "secret_scanning_push_protection": {
-            "status": "enabled"
-          },
-          "dependabot_security_updates": {
-            "status": "enabled"
-          },
-          "secret_scanning_non_provider_patterns": {
-            "status": "disabled"
-          },
-          "secret_scanning_validity_checks": {
-            "status": "disabled"
-          }
-        },
         "network_count": 0,
         "subscribers_count": 0
       }
@@ -688,22 +688,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"98f36981ce274fa082f41a824945959e9ebc50b40708c6dee20bc417319ab6fc\""
+          "W/\"2f11ae3f3542649b782a5f6f94a1481096de16c491868ff40c81409ee2792ad2\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4986"
+          "4972"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "14"
+          "28"
         ]
       },
       "body": {
@@ -729,22 +729,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"38fa26486f995109ebe8cf83877c9807834389160ef0ae2db1c1c5070e7baf09\""
+          "W/\"2e55ccf75d5910d22fe49cb85eeb76df75755dc0b661ca48e2b33f4ab5424efd\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4985"
+          "4971"
         ],
         "X-Ratelimit-Reset": [
-          "1796110098"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "15"
+          "29"
         ]
       },
       "body": {
@@ -857,6 +857,23 @@
           "pull": false
         },
         "temp_clone_token": "",
+        "security_and_analysis": {
+          "secret_scanning": {
+            "status": "enabled"
+          },
+          "secret_scanning_push_protection": {
+            "status": "enabled"
+          },
+          "dependabot_security_updates": {
+            "status": "enabled"
+          },
+          "secret_scanning_non_provider_patterns": {
+            "status": "disabled"
+          },
+          "secret_scanning_validity_checks": {
+            "status": "disabled"
+          }
+        },
         "custom_properties": {},
         "organization": {
           "login": "test-org",
@@ -879,23 +896,6 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "security_and_analysis": {
-          "secret_scanning": {
-            "status": "enabled"
-          },
-          "secret_scanning_push_protection": {
-            "status": "enabled"
-          },
-          "dependabot_security_updates": {
-            "status": "enabled"
-          },
-          "secret_scanning_non_provider_patterns": {
-            "status": "disabled"
-          },
-          "secret_scanning_validity_checks": {
-            "status": "disabled"
-          }
-        },
         "network_count": 0,
         "subscribers_count": 0
       }
@@ -910,22 +910,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"864fabadcd8ada825eaa7ceda848d709aa01d180c801ff53b3f6acce839c1ba5\""
+          "W/\"c3e3df4164a13f6a71ea4b207647235e9668bd20fa29e5131b1af37ba9f023d4\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4985"
+          "4970"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "15"
+          "30"
         ]
       },
       "body": {
@@ -951,22 +951,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+          "\"4c63faff94ed09770515006da5ded589f215f11d4ae3bcc7eb9a2a24deb7d143\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4984"
+          "4969"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "16"
+          "31"
         ]
       },
       "body": []
@@ -981,22 +981,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+          "\"4c63faff94ed09770515006da5ded589f215f11d4ae3bcc7eb9a2a24deb7d143\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4984"
+          "4968"
         ],
         "X-Ratelimit-Reset": [
-          "1796110098"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "16"
+          "32"
         ]
       },
       "body": []
@@ -1011,22 +1011,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+          "\"4c63faff94ed09770515006da5ded589f215f11d4ae3bcc7eb9a2a24deb7d143\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4983"
+          "4967"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "17"
+          "33"
         ]
       },
       "body": []
@@ -1041,22 +1041,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+          "\"4c63faff94ed09770515006da5ded589f215f11d4ae3bcc7eb9a2a24deb7d143\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4983"
+          "4966"
         ],
         "X-Ratelimit-Reset": [
-          "1796110098"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "17"
+          "34"
         ]
       },
       "body": []
@@ -1071,22 +1071,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+          "\"4c63faff94ed09770515006da5ded589f215f11d4ae3bcc7eb9a2a24deb7d143\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4982"
+          "4965"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "18"
+          "35"
         ]
       },
       "body": []
@@ -1101,22 +1101,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+          "\"4c63faff94ed09770515006da5ded589f215f11d4ae3bcc7eb9a2a24deb7d143\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4981"
+          "4964"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "19"
+          "36"
         ]
       },
       "body": []
@@ -1131,22 +1131,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"c2319a7fbfc93df09e315943eb0a24402b7e92ad6e3f882fe410b5750ffb2609\""
+          "W/\"1041b7d9cdd423d0415fa04d1cad387ba5d45a97bbd1ed95a47d46b852042d24\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4980"
+          "4963"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "20"
+          "37"
         ]
       },
       "body": {
@@ -1220,16 +1220,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4979"
+          "4962"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "21"
+          "38"
         ]
       },
       "body": {
@@ -1248,22 +1248,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"fa72be7eef7fe6f4d87900599047315617292b0742a6ef8822510fd6383330d3\""
+          "W/\"eee4c8a8d3dc1dc8738637bd0103bd34345fffe63b8420d7c962efe7f74534ce\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4978"
+          "4961"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "22"
+          "39"
         ]
       },
       "body": [
@@ -1300,22 +1300,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"fa72be7eef7fe6f4d87900599047315617292b0742a6ef8822510fd6383330d3\""
+          "W/\"eee4c8a8d3dc1dc8738637bd0103bd34345fffe63b8420d7c962efe7f74534ce\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4977"
+          "4960"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "23"
+          "40"
         ]
       },
       "body": [
@@ -1352,22 +1352,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+          "\"4c63faff94ed09770515006da5ded589f215f11d4ae3bcc7eb9a2a24deb7d143\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4982"
+          "4959"
         ],
         "X-Ratelimit-Reset": [
-          "1796110098"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "18"
+          "41"
         ]
       },
       "body": []
@@ -1382,22 +1382,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+          "\"4c63faff94ed09770515006da5ded589f215f11d4ae3bcc7eb9a2a24deb7d143\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4976"
+          "4958"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "24"
+          "42"
         ]
       },
       "body": []
@@ -1412,22 +1412,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "W/\"a4f11070535671f2031b4cf128fb42575cc2f1a2e3f5f4252e158ff3f5b7a82b\""
+          "W/\"bc23bc55c5da385085e65a2aec7a7d9fad7895e358b5b2771d12055ceba6a9a8\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4975"
+          "4957"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "25"
+          "43"
         ]
       },
       "body": {
@@ -1591,22 +1591,22 @@
           "application/json; charset=utf-8"
         ],
         "Etag": [
-          "\"d92cd372e614f95218ee2e8b49ed1a0173f4f3e54e02ba52d6a0a216745da4e9\""
+          "\"4c63faff94ed09770515006da5ded589f215f11d4ae3bcc7eb9a2a24deb7d143\""
         ],
         "X-Ratelimit-Limit": [
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4974"
+          "4956"
         ],
         "X-Ratelimit-Reset": [
-          "1796110099"
+          "1798787908"
         ],
         "X-Ratelimit-Resource": [
           "core"
         ],
         "X-Ratelimit-Used": [
-          "26"
+          "44"
         ]
       },
       "body": []
@@ -1631,16 +1631,16 @@
           "5000"
         ],
         "X-Ratelimit-Remaining": [
-          "4996"
+          "4998"
         ],
         "X-Ratelimit-Reset": [
-          "1796110098"
+          "1798787912"
         ],
         "X-Ratelimit-Resource": [
           "graphql"
         ],
         "X-Ratelimit-Used": [
-          "4"
+          "2"
         ]
       },
       "body": {
